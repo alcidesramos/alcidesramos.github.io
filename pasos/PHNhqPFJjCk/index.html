@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leer varios datos por el puerto serial y graficar con MATLAB App Designer · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Complemento del video anterior: cómo recibir tres datos separados por comas en una misma línea y graficarlos juntos, en colores distintos, en la misma gráfica de MATLAB App Designer.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/PHNhqPFJjCk/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Leer varios datos por el puerto serial y graficar con MATLAB App Designer · Paso a paso">
+  <meta property="og:description" content="Complemento del video anterior: cómo recibir tres datos separados por comas en una misma línea y graficarlos juntos, en colores distintos, en la misma gráfica de MATLAB App Designer.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/PHNhqPFJjCk/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/PHNhqPFJjCk/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#matlab">&larr; Volver al curso</a>
+    <span class="etiqueta">// MATLAB y Simulink · Paso a paso</span>
+    <h1>Graficar <span>varios datos</span> seriales en App Designer</h1>
+    <p class="lead">Se envían tres números flotantes separados por comas y terminados en retorno de carro y fin de línea. MATLAB los lee de una vez con fscanf, guarda cada uno en su vector y, con hold activado, dibuja las tres curvas en la misma gráfica.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=PHNhqPFJjCk" target="_blank" rel="noopener">&#9654; Ver el video completo (3:30)</a>
+      <a class="btn btn-sec" href="https://github.com/alcidesramos/archivos-youtube/tree/main/MATLAB_APP_DESIGNER_SERIAL" target="_blank" rel="noopener">Descargar archivos</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/205.webp" alt="Leer varios datos por el puerto serial y graficar con MATLAB App Designer"></figure>
+    <ul class="materiales"><li>MATLAB con App Designer</li><li>Emulador de puertos seriales virtuales (COM1 y COM2)</li><li>Terminal serial Hercules</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Código</a><a href="#f2">2 · Prueba</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Cambios al programa</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Leer tres datos</h3><a class="min" href="https://youtu.be/PHNhqPFJjCk?t=32" target="_blank" rel="noopener">&#9654; 0:32</a></div><p>La configuración del puerto es similar a la del video anterior. Lo nuevo: hold(app.monitor) para que la gráfica conserve las curvas y se puedan dibujar varias, y fscanf con el formato '%f,%f,%f\r\n' para leer los tres flotantes de una línea.</p><p>Cada valor se muestra en su campo (muestra1, muestra2, muestra3) y se guarda en su propio vector.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>function inicioButtonPushed(app, event)
+delete(instrfind({&#x27;Port&#x27;},{&#x27;COM1&#x27;}));
+device=serial(&#x27;COM1&#x27;,&#x27;BaudRate&#x27;,9600,&#x27;Terminator&#x27;,&#x27;CR/LF&#x27;);
+fopen(device);
+mat=zeros(1,1000);
+i=1;
+hold(app.monitor);
+while(1)
+    a=fscanf(device,&#x27;%f,%f,%f\r\n&#x27;);
+    app.muestra1.Value=a(1);
+    app.muestra2.Value=a(2);
+    app.muestra3.Value=a(3);
+    data(i)=a(1);
+    T(i) = a(2);
+    Ouput(i)=a(3);</code></pre></div><div class="uno"><figure class="cap"><a href="img/88.webp" target="_blank"><img src="img/88.webp" alt="Leer varios datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Una curva por dato</h3><a class="min" href="https://youtu.be/PHNhqPFJjCk?t=99" target="_blank" rel="noopener">&#9654; 1:39</a></div><p>Ya no basta un solo plot: se grafica cada vector en app.monitor, el segundo en rojo y el tercero en azul.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>    plot(app.monitor,data);
+    plot(app.monitor,T,&#x27;r&#x27;);
+    plot(app.monitor,Ouput,&#x27;b&#x27;);
+    i=i+1;
+    pause(0.1);
+end</code></pre></div><div class="uno"><figure class="cap"><a href="img/100.webp" target="_blank"><img src="img/100.webp" alt="Leer varios datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Prueba</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Enviar datos desde Hercules</h3><a class="min" href="https://youtu.be/PHNhqPFJjCk?t=132" target="_blank" rel="noopener">&#9654; 2:12</a></div><p>El PC queda en COM1 y Hercules en COM2 del puerto virtual. Se ejecuta la aplicación, se pulsa inicio y desde Hercules se envían líneas como 1.5,2.5,6.0 seguidas de &lt;CR&gt;&lt;LF&gt;: aparecen las tres señales en la misma ventana.</p><div class="dos"><figure class="cap"><a href="img/180.webp" target="_blank"><img src="img/180.webp" alt="Leer varios datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure><figure class="cap"><a href="img/205.webp" target="_blank"><img src="img/205.webp" alt="Leer varios datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=PHNhqPFJjCk" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

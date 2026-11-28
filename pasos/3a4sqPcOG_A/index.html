@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leer datos por el puerto serial y graficar con MATLAB App Designer · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Una aplicación de MATLAB App Designer que lee lo que llega por el puerto serial, lo muestra en un campo de texto y lo grafica en tiempo real; primero se prueba con Hercules y un puerto virtual, y luego con un PIC16F873A en Proteus que envía los datos.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/3a4sqPcOG_A/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Leer datos por el puerto serial y graficar con MATLAB App Designer · Paso a paso">
+  <meta property="og:description" content="Una aplicación de MATLAB App Designer que lee lo que llega por el puerto serial, lo muestra en un campo de texto y lo grafica en tiempo real; primero se prueba con Hercules y un puerto virtual, y luego con un PIC16F873A en Proteus que envía los datos.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/3a4sqPcOG_A/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/3a4sqPcOG_A/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#matlab">&larr; Volver al curso</a>
+    <span class="etiqueta">// MATLAB y Simulink · Paso a paso</span>
+    <h1>Graficar datos <span>seriales</span> con MATLAB App Designer</h1>
+    <p class="lead">App Designer reemplaza a GUIDE y trae controles como LabVIEW. Se arma una ventana con una gráfica, un campo de texto y los botones INICIO y SALIR; en el callback de INICIO se abre el puerto con serialport, se lee línea por línea con readline y se grafica dentro de un while que no bloquea los botones. Un emulador de puertos virtuales conecta MATLAB con Hercules o con Proteus.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=3a4sqPcOG_A" target="_blank" rel="noopener">&#9654; Ver el video completo (18:02)</a>
+      <a class="btn btn-sec" href="https://github.com/alcidesramos/archivos-youtube/tree/main/MATLAB_APP_DESIGNER_SERIAL" target="_blank" rel="noopener">Descargar archivos</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1077.webp" alt="Leer datos por el puerto serial y graficar con MATLAB App Designer"></figure>
+    <ul class="materiales"><li>MATLAB con App Designer</li><li>Emulador de puertos seriales virtuales (VSPE)</li><li>Terminal serial Hercules</li><li>MikroC PRO for PIC y Proteus (PIC16F873A con COMPIM)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · App</a><a href="#f2">2 · Gráfica</a><a href="#f3">3 · Micro</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>La aplicación</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Un puerto serial virtual</h3><a class="min" href="https://youtu.be/3a4sqPcOG_A?t=31" target="_blank" rel="noopener">&#9654; 0:31</a></div><p>Para comunicar MATLAB con otra aplicación del mismo computador (Proteus, LabVIEW, Hercules, el monitor de Arduino) se crea un puerto virtual con un emulador de puertos seriales. Lo que manda una aplicación por un extremo lo recibe la otra.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Diseñar la ventana</h3><a class="min" href="https://youtu.be/3a4sqPcOG_A?t=95" target="_blank" rel="noopener">&#9654; 1:35</a></div><p>En MATLAB, App Designer (lo que antes era GUIDE) se abre con una aplicación en blanco. Se arrastra un Axes para la gráfica (se le cambia título y ejes con doble clic y se renombra «grafica» con clic derecho), dos botones, INICIO y SALIR, y un Edit Field de texto que se renombra «monitor».</p><p>Con clic derecho sobre el botón INICIO, en Callbacks, se agrega la función que se ejecuta al pulsarlo.</p><div class="dos"><figure class="cap"><a href="img/174.webp" target="_blank"><img src="img/174.webp" alt="Leer datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure><figure class="cap"><a href="img/256.webp" target="_blank"><img src="img/256.webp" alt="Leer datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Configurar el puerto</h3><a class="min" href="https://youtu.be/3a4sqPcOG_A?t=237" target="_blank" rel="noopener">&#9654; 3:57</a></div><p>En el callback de INICIO se crea el puerto con serialport (aquí COM1 a 9600 baudios) y se indica que cada dato termina con retorno de carro y fin de línea (CR/LF). Esta forma nueva evita que el puerto quede abierto como pasaba con la antigua.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>% Button pushed function: INIICOButton
+function INIICOButtonPushed(app, event)
+device = serialport(&quot;COM1&quot;,9600);
+configureTerminator(device,&quot;CR/LF&quot;);</code></pre></div><div class="uno"><figure class="cap"><a href="img/290.webp" target="_blank"><img src="img/290.webp" alt="Leer datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Leer y mostrar</h3><a class="min" href="https://youtu.be/3a4sqPcOG_A?t=370" target="_blank" rel="noopener">&#9654; 6:10</a></div><p>Dentro de un while(1) se asigna app.monitor.Value = readline(device): cada línea que llega se muestra en el campo de texto. El while no bloquea los botones de la aplicación.</p><p>Se prueba enviando desde Hercules por el otro extremo del puerto virtual, terminando cada dato con &lt;CR&gt;&lt;LF&gt;.</p><div class="uno"><figure class="cap"><a href="img/502.webp" target="_blank"><img src="img/502.webp" alt="Leer datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>La gráfica</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Graficar lo que llega</h3><a class="min" href="https://youtu.be/3a4sqPcOG_A?t=470" target="_blank" rel="noopener">&#9654; 7:50</a></div><p>El botón SALIR cierra la aplicación con app.delete.</p><p>Para graficar se crea un contador i que arranca en 1 (en MATLAB los vectores empiezan en 1). Cada línea leída se convierte a número con str2double, se guarda en data(i) y se grafica en app.grafica; la pausa de 0,1 s marca el muestreo y se puede cambiar.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>i=1;
+while(1)
+    % app.monitor.Value=readline(device);
+    data(i)=str2double(readline(device));
+    plot(app.grafica,data);
+    i=i+1;
+    pause(0.1);
+end</code></pre></div><div class="uno"><figure class="cap"><a href="img/584.webp" target="_blank"><img src="img/584.webp" alt="Leer datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Con un microcontrolador</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Programa en MikroC</h3><a class="min" href="https://youtu.be/3a4sqPcOG_A?t=671" target="_blank" rel="noopener">&#9654; 11:11</a></div><p>Proyecto nuevo para el PIC16F873A con cristal de 4 MHz (XT). RC6 es el pin de transmisión y RC7 el de recepción; se inicia la UART a 9600 baudios, igual que en MATLAB. Como prueba se envían 0.5, 0.8 y 1, cada uno con \r\n, cada 300 ms; lo normal sería enviar la lectura de un sensor.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void main() {
+  TRISC6_bit = 0;    // TX
+  TRISC7_bit = 1;    // RX
+  UART1_Init(9600);
+  while(1) {
+    UART1_Write_Text(&quot;0.5\r\n&quot;);
+    Delay_ms(300);
+    UART1_Write_Text(&quot;0.8\r\n&quot;);
+    Delay_ms(300);
+    UART1_Write_Text(&quot;1\r\n&quot;);
+    Delay_ms(300);
+  }
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/912.webp" target="_blank"><img src="img/912.webp" alt="Leer datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Simular en Proteus</h3><a class="min" href="https://youtu.be/3a4sqPcOG_A?t=955" target="_blank" rel="noopener">&#9654; 15:55</a></div><p>En Proteus se pone el PIC16F873A con su alimentación y el COMPIM. En el COMPIM no se cruzan las líneas: TX del micro con TX del COMPIM y RX con RX. Se le pone el puerto (COM1) y 9600 baudios tanto en la parte física como en la virtual.</p><p>Se cierra Hercules (el puerto lo usa ahora Proteus), se carga el .hex, se inicia la simulación y en la aplicación de MATLAB se pulsa INICIO: la gráfica muestra los datos que envía el micro.</p><div class="dos"><figure class="cap"><a href="img/994.webp" target="_blank"><img src="img/994.webp" alt="Leer datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure><figure class="cap"><a href="img/1077.webp" target="_blank"><img src="img/1077.webp" alt="Leer datos por el puerto serial y graficar con MATLAB App Designer" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=3a4sqPcOG_A" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
