@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solucionar el problema de visualización de iconos en Proteus y Windows 11 en pantallas 2K · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Con pantalla 2K y escala al 125 %, Proteus muestra los iconos mal y en PCB Layout desaparece una barra. Se arregla en las propiedades del acceso directo, en la configuración de PPP alta, con escalado Sistema (mejorado).">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/TiQW7cBWO8c/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Solucionar el problema de visualización de iconos en Proteus y Windows 11 en pantallas 2K · Paso a paso">
+  <meta property="og:description" content="Con pantalla 2K y escala al 125 %, Proteus muestra los iconos mal y en PCB Layout desaparece una barra. Se arregla en las propiedades del acceso directo, en la configuración de PPP alta, con escalado Sistema (mejorado).">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/TiQW7cBWO8c/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/TiQW7cBWO8c/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#proteus">&larr; Volver al curso</a>
+    <span class="etiqueta">// Proteus: primeros pasos, versiones y trucos · Paso a paso</span>
+    <h1>Iconos de Proteus en <span>pantallas 2K</span></h1>
+    <p class="lead">En pantallas de alta resolución con la escala de Windows al 125 %, algunos programas no se ajustan bien. Con la escala al 100 % se ve correcto pero todo muy pequeño; la solución es que Windows haga el escalado del programa.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=TiQW7cBWO8c" target="_blank" rel="noopener">&#9654; Ver el video completo (3:01)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/160.webp" alt="Solucionar el problema de visualización de iconos en Proteus y Windows 11 en pantallas 2K"></figure>
+    <ul class="materiales"><li>Proteus 8</li><li>Windows 11 con pantalla de alta resolución</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Solución</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Problema y solución</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El problema</h3><a class="min" href="https://youtu.be/TiQW7cBWO8c?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Con la pantalla en 2K y la escala al 125 %, en el esquemático los iconos se ven pixelados, y en PCB Layout desaparece la barra de la izquierda.</p><div class="uno"><figure class="cap"><a href="img/70.webp" target="_blank"><img src="img/70.webp" alt="Solucionar el problema de visualización de iconos en Proteus y Windows 11 en pantallas 2K" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Al 100 % se ve, pero pequeño</h3><a class="min" href="https://youtu.be/TiQW7cBWO8c?t=33" target="_blank" rel="noopener">&#9654; 0:33</a></div><p>Si se pone la escala de Windows al 100 % la barra aparece, pero los iconos y las letras quedan muy pequeños para trabajar cómodo.</p><div class="uno"><figure class="cap"><a href="img/110.webp" target="_blank"><img src="img/110.webp" alt="Solucionar el problema de visualización de iconos en Proteus y Windows 11 en pantallas 2K" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Cambiar la configuración de PPP alta</h3><a class="min" href="https://youtu.be/TiQW7cBWO8c?t=100" target="_blank" rel="noopener">&#9654; 1:40</a></div><p>En el acceso directo de Proteus (el PDS.EXE): clic derecho, Propiedades, Compatibilidad, Cambiar configuración de PPP alta. Se marca Invalidar el comportamiento de ajuste con valores altos de PPP y se escoge que lo realice Sistema (mejorado).</p><div class="uno"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="Solucionar el problema de visualización de iconos en Proteus y Windows 11 en pantallas 2K" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Resultado</h3><a class="min" href="https://youtu.be/TiQW7cBWO8c?t=132" target="_blank" rel="noopener">&#9654; 2:12</a></div><p>Con la pantalla en 2K y al 125 %, Proteus se ve más grande y nítido, y la barra de PCB Layout vuelve a aparecer. Sirve para otros programas que no se ajustan bien a pantallas de alta resolución.</p><div class="uno"><figure class="cap"><a href="img/160.webp" target="_blank"><img src="img/160.webp" alt="Solucionar el problema de visualización de iconos en Proteus y Windows 11 en pantallas 2K" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=TiQW7cBWO8c" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

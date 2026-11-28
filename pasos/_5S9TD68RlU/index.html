@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo imprimir un PCB en negativo usando Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Dos formas de sacar el negativo de las pistas en Proteus para hacer la película del método de insolado (luz ultravioleta): exportar a PDF con colores invertidos, o crear un juego de colores &quot;negativo&quot; e imprimir directo.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/_5S9TD68RlU/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Cómo imprimir un PCB en negativo usando Proteus · Paso a paso">
+  <meta property="og:description" content="Dos formas de sacar el negativo de las pistas en Proteus para hacer la película del método de insolado (luz ultravioleta): exportar a PDF con colores invertidos, o crear un juego de colores &quot;negativo&quot; e imprimir directo.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/_5S9TD68RlU/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/_5S9TD68RlU/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#proteus">&larr; Volver al curso</a>
+    <span class="etiqueta">// Proteus: primeros pasos, versiones y trucos · Paso a paso</span>
+    <h1>Imprimir el PCB en <span>negativo</span></h1>
+    <p class="lead">Para fabricar un PCB por insolado se necesita la película con las pistas en negativo. Proteus lo puede hacer exportando a PDF, aunque con pads muy juntos a veces no encaja exacto, o imprimiendo directamente con un esquema de colores propio, que resulta más preciso.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=_5S9TD68RlU" target="_blank" rel="noopener">&#9654; Ver el video completo (2:30)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/90.webp" alt="Cómo imprimir un PCB en negativo usando Proteus"></figure>
+    <ul class="materiales"><li>Proteus (PCB Layout)</li><li>Impresora</li><li>Papel film para insolado</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Negativo</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Dos formas</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Exportar a PDF invertido</h3><a class="min" href="https://youtu.be/_5S9TD68RlU?t=1" target="_blank" rel="noopener">&#9654; 0:01</a></div><p>En Output, Export Graphics, se exporta a PDF solo la capa que interesa (Top Copper) y se marca Invert Colours. El PDF sale en negativo.</p><p>Ojo: cuando hay pads muy pegados, a veces el PDF no queda 100 % a escala; hay que verificarlo antes de insolar.</p><div class="dos"><figure class="cap"><a href="img/15.webp" target="_blank"><img src="img/15.webp" alt="Cómo imprimir un PCB en negativo usando Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/30.webp" target="_blank"><img src="img/30.webp" alt="Cómo imprimir un PCB en negativo usando Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Crear un juego de colores negativo</h3><a class="min" href="https://youtu.be/_5S9TD68RlU?t=60" target="_blank" rel="noopener">&#9654; 1:00</a></div><p>En la configuración de colores de capas (Edit Layer Colours) se crea un esquema nuevo llamado, por ejemplo, Negativo: se ponen en blanco Bottom Copper, Top Copper, Top Pads y Thru Vias (y el resaltado).</p><div class="uno"><figure class="cap"><a href="img/90.webp" target="_blank"><img src="img/90.webp" alt="Cómo imprimir un PCB en negativo usando Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Imprimir directo</h3><a class="min" href="https://youtu.be/_5S9TD68RlU?t=101" target="_blank" rel="noopener">&#9654; 1:41</a></div><p>En File, Print Layout se escoge la impresora, se marca solo la capa de pistas que se va a imprimir (por ejemplo Bottom Copper) y se selecciona el esquema Negativo. Al ir directo a la impresora, sin pasar por PDF, la escala es más exacta.</p><div class="uno"><figure class="cap"><a href="img/120.webp" target="_blank"><img src="img/120.webp" alt="Cómo imprimir un PCB en negativo usando Proteus" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=_5S9TD68RlU" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

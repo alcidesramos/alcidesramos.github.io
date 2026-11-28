@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bug: error de simulación en Proteus 8.10 · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Un caso donde la simulación no se parece a la realidad: en Proteus 8.10 SP3 un LED se prende con solo poner una resistencia, sin cerrar el circuito a tierra.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/EejmO1m56Y0/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Bug: error de simulación en Proteus 8.10 · Paso a paso">
+  <meta property="og:description" content="Un caso donde la simulación no se parece a la realidad: en Proteus 8.10 SP3 un LED se prende con solo poner una resistencia, sin cerrar el circuito a tierra.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/EejmO1m56Y0/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/EejmO1m56Y0/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#proteus">&larr; Volver al curso</a>
+    <span class="etiqueta">// Proteus: primeros pasos, versiones y trucos · Paso a paso</span>
+    <h1>Un <span>error</span> de simulación en Proteus</h1>
+    <p class="lead">Hay que tener cuidado de confiar ciegamente en la simulación. Con un LED alimentado a 5 V el LED no prende (correcto, falta la tierra), pero al poner una resistencia de 1k suelta, sin conectar nada más, el LED se prende.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=EejmO1m56Y0" target="_blank" rel="noopener">&#9654; Ver el video completo (1:39)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/60.webp" alt="Bug: error de simulación en Proteus 8.10"></figure>
+    <ul class="materiales"><li>Proteus 8.10 SP3</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Error</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El error</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>LED sin tierra</h3><a class="min" href="https://youtu.be/EejmO1m56Y0?t=1" target="_blank" rel="noopener">&#9654; 0:01</a></div><p>Se pone un LED amarillo con su ánodo a +5 V y se simula: el LED no prende, porque no tiene retorno a tierra. Hasta aquí todo bien.</p><div class="uno"><figure class="cap"><a href="img/45.webp" target="_blank"><img src="img/45.webp" alt="Bug: error de simulación en Proteus 8.10" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Con una resistencia suelta</h3><a class="min" href="https://youtu.be/EejmO1m56Y0?t=42" target="_blank" rel="noopener">&#9654; 0:42</a></div><p>Se agrega una resistencia de 1k al cátodo, sin conectar su otro extremo a tierra ni a nada, y al dar Play el LED se prende. En la realidad eso no pasa: es un error de esa versión (8.10 SP3).</p><p>La recomendación es probar con otra versión y, sobre todo, no confiarse: lo que funciona en la simulación hay que verificarlo en el montaje real.</p><div class="uno"><figure class="cap"><a href="img/60.webp" target="_blank"><img src="img/60.webp" alt="Bug: error de simulación en Proteus 8.10" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=EejmO1m56Y0" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

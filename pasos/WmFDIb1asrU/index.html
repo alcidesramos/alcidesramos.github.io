@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creación básica de paquetes en Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo crear en Proteus paquetes DIL de 8, 18 y 28 pines con pads más grandes, cómo asignarlos a los integrados sin errores de pines, y cómo hacer un conector ICSP de 6 pines con su símbolo y su huella.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/WmFDIb1asrU/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Creación básica de paquetes en Proteus · Paso a paso">
+  <meta property="og:description" content="Cómo crear en Proteus paquetes DIL de 8, 18 y 28 pines con pads más grandes, cómo asignarlos a los integrados sin errores de pines, y cómo hacer un conector ICSP de 6 pines con su símbolo y su huella.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/WmFDIb1asrU/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/WmFDIb1asrU/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pcb-proteus">&larr; Volver al curso</a>
+    <span class="etiqueta">// Diseño PCB con Proteus · Paso a paso</span>
+    <h1>Crear <span>paquetes</span> en Proteus</h1>
+    <p class="lead">Los paquetes que trae Proteus a veces tienen muy poco cobre alrededor de los pads, y al soldar sin experiencia la pista se levanta. Se crean paquetes propios con pads más grandes, se guardan en la librería de usuario y se asignan con Package Tool.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=WmFDIb1asrU" target="_blank" rel="noopener">&#9654; Ver el video completo (14:20)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/120.webp" alt="Creación básica de paquetes en Proteus"></figure>
+    <ul class="materiales"><li>Proteus (ISIS y ARES)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · DIL</a><a href="#f2">2 · ICSP</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Paquetes DIL con más cobre</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El paquete original</h3><a class="min" href="https://youtu.be/WmFDIb1asrU?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Un 555 trae el paquete DIL08. Funciona, pero tiene poco cobre alrededor de cada pin; con un cautín grueso o poca práctica la pista se levanta fácil.</p><div class="uno"><figure class="cap"><a href="img/80.webp" target="_blank"><img src="img/80.webp" alt="Creación básica de paquetes en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Pads más grandes</h3><a class="min" href="https://youtu.be/WmFDIb1asrU?t=67" target="_blank" rel="noopener">&#9654; 1:07</a></div><p>En PCB Layout se colocan pads uno por uno con la herramienta de pads (de mayor tamaño, por ejemplo ovalados), respetando la separación de 0,1 pulgadas. Se seleccionan todos, clic derecho, Make Package: se le da un nombre (por ejemplo DIL08 con una letra al final), una categoría, y se guarda en USERPKG.</p><div class="uno"><figure class="cap"><a href="img/120.webp" target="_blank"><img src="img/120.webp" alt="Creación básica de paquetes en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>DIL18 y DIL28</h3><a class="min" href="https://youtu.be/WmFDIb1asrU?t=135" target="_blank" rel="noopener">&#9654; 2:15</a></div><p>Igual se hace para un PIC de 18 pines y para el ATmega328P de 28. En el esquemático se cambia el paquete del componente por el creado.</p><div class="uno"><figure class="cap"><a href="img/300.webp" target="_blank"><img src="img/300.webp" alt="Creación básica de paquetes en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Error con el ATmega328P</h3><a class="min" href="https://youtu.be/WmFDIb1asrU?t=204" target="_blank" rel="noopener">&#9654; 3:24</a></div><p>Con el ATmega328P, al cambiar el paquete sale un error de pines (pide pines que el paquete no tiene). La forma correcta es no cambiarlo desde el componente sino con Package Tool: clic derecho en el componente, Package Tool, Add, y se agrega el paquete creado como una opción más. Así ya se puede escoger sin errores.</p><div class="uno"><figure class="cap"><a href="img/500.webp" target="_blank"><img src="img/500.webp" alt="Creación básica de paquetes en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Conector ICSP de 6 pines</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>La huella</h3><a class="min" href="https://youtu.be/WmFDIb1asrU?t=462" target="_blank" rel="noopener">&#9654; 7:42</a></div><p>No existe un CONN-DIL de 6 pines, pero sí de 8. Se pone un CONN-DIL8, clic derecho, Decompose, se borran los pads que sobran y se numeran los que quedan. Se seleccionan y con Make Package se guarda como ICSP en USERPKG, categoría Connectors.</p><div class="uno"><figure class="cap"><a href="img/560.webp" target="_blank"><img src="img/560.webp" alt="Creación básica de paquetes en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>El símbolo y la relación</h3><a class="min" href="https://youtu.be/WmFDIb1asrU?t=601" target="_blank" rel="noopener">&#9654; 10:01</a></div><p>En el esquemático se hace lo mismo con el símbolo del conector de 8: Decompose, se dejan 6 pines y se les ponen los mismos números. Con Make Device se le da el nombre, se agrega el paquete ICSP con Add (los pines se asocian solos porque tienen el mismo número) y se guarda en USERDVC.</p><div class="uno"><figure class="cap"><a href="img/760.webp" target="_blank"><img src="img/760.webp" alt="Creación básica de paquetes en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Incluirlo en el PCB</h3><a class="min" href="https://youtu.be/WmFDIb1asrU?t=776" target="_blank" rel="noopener">&#9654; 12:56</a></div><p>Si el componente no aparece en el PCB, en sus propiedades se revisa que tenga el paquete seleccionado y que no esté marcado Exclude from PCB Layout. Ya en el PCB aparece y se conecta automáticamente según el esquemático.</p><div class="uno"><figure class="cap"><a href="img/820.webp" target="_blank"><img src="img/820.webp" alt="Creación básica de paquetes en Proteus" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=WmFDIb1asrU" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
