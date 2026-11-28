@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usando MATLAB para un controlador difuso · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="El mismo controlador difuso de error y derivada del error que se hizo en LabVIEW, ahora con el nuevo Fuzzy Logic Designer de MATLAB: entradas, funciones de membresía, salida para un servo de 0 a 90°, visor de reglas, y su uso en Simulink con indicadores y sliders del Dashboard.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/F28q5Wqq-uk/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Usando MATLAB para un controlador difuso · Paso a paso">
+  <meta property="og:description" content="El mismo controlador difuso de error y derivada del error que se hizo en LabVIEW, ahora con el nuevo Fuzzy Logic Designer de MATLAB: entradas, funciones de membresía, salida para un servo de 0 a 90°, visor de reglas, y su uso en Simulink con indicadores y sliders del Dashboard.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/F28q5Wqq-uk/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/F28q5Wqq-uk/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#matlab">&larr; Volver al curso</a>
+    <span class="etiqueta">// MATLAB y Simulink · Paso a paso</span>
+    <h1>Controlador <span>difuso</span> en MATLAB</h1>
+    <p class="lead">La app Fuzzy Logic Designer reemplaza al antiguo comando fuzzy. Se crea un sistema Mamdani de dos entradas (error y derivada del error) y una salida (servo), se ajustan rangos y funciones de membresía, se revisa con el visor de reglas y se guarda y exporta. Luego se usa en Simulink con el bloque Fuzzy Logic Controller, y se ve que MATLAB puede llevar el controlador a un microcontrolador.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=F28q5Wqq-uk" target="_blank" rel="noopener">&#9654; Ver el video completo (16:28)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/874.webp" alt="Usando MATLAB para un controlador difuso"></figure>
+    <ul class="materiales"><li>MATLAB con Fuzzy Logic Toolbox</li><li>Simulink (bloques Dashboard)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Diseño</a><a href="#f2">2 · Simulink</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Diseño del controlador</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Abrir Fuzzy Logic Designer</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Primero se escoge como carpeta actual de MATLAB la carpeta de trabajo. Antes se escribía fuzzy en la ventana de comandos; ahora la herramienta está en la pestaña Apps, en el grupo de control: Fuzzy Logic Designer.</p><p>Permite partir de datos (columnas de entradas y salidas) para que identifique las reglas, o de modelos ya hechos; aquí se empieza desde cero.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Dos entradas y una salida</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=97" target="_blank" rel="noopener">&#9654; 1:37</a></div><p>Se le da el nombre (difuso), el número de entradas (2) y de salidas (1). Aparece el sistema Mamdani con sus entradas, el bloque de reglas y la salida.</p><div class="uno"><figure class="cap"><a href="img/118.webp" target="_blank"><img src="img/118.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Entradas: error y derivada</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=128" target="_blank" rel="noopener">&#9654; 2:08</a></div><p>Con doble clic en cada entrada se le pone el nombre y el rango: error de −10 a 10 y derivada del error de −4 a 4. Al cambiar el rango las funciones de membresía se desordenan; el botón para distribuirlas las organiza de nuevo.</p><div class="dos"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure><figure class="cap"><a href="img/210.webp" target="_blank"><img src="img/210.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Forma y nombres de las funciones</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=194" target="_blank" rel="noopener">&#9654; 3:14</a></div><p>Cada función de membresía puede ser triangular, trapezoidal, gaussiana, etc. Las gaussianas consumen más recursos, así que conviene usarlas solo en el computador y no en un microcontrolador.</p><p>Se les ponen nombres: baja, neutro y alto, tanto para el error como para la derivada.</p><div class="uno"><figure class="cap"><a href="img/226.webp" target="_blank"><img src="img/226.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.5</span><h3>Salida del servo</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=262" target="_blank" rel="noopener">&#9654; 4:22</a></div><p>La salida se llama servo y va de 0 a 90. Con clic derecho se agregan funciones hasta tener cinco, con nombres como cer3, cer2, cer1, ab1 y ab2 (más o menos cerrado y abierto); la lógica difusa permite estos niveles. También se puede ver la superficie de control.</p><div class="uno"><figure class="cap"><a href="img/334.webp" target="_blank"><img src="img/334.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.6</span><h3>Visor de reglas</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=365" target="_blank" rel="noopener">&#9654; 6:05</a></div><p>En la inferencia de reglas se ve cuánto aporta cada regla a la salida según las entradas: con error 0 y derivada 0 la salida vale 6,13; si el error sube a 4, se activa otra regla y la salida pasa a 7,24. Sirve para revisar y corregir las reglas que no deben activarse.</p><div class="dos"><figure class="cap"><a href="img/390.webp" target="_blank"><img src="img/390.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure><figure class="cap"><a href="img/442.webp" target="_blank"><img src="img/442.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.7</span><h3>Guardar y exportar</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=432" target="_blank" rel="noopener">&#9654; 7:12</a></div><p>Se guarda el sistema (difuso.fis) y se exporta al área de trabajo de MATLAB para usarlo en Simulink.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>En Simulink</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Bloque Fuzzy Logic Controller</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=502" target="_blank" rel="noopener">&#9654; 8:22</a></div><p>En un modelo nuevo se agrega Fuzzy Logic Controller with Ruleviewer y se le escribe el nombre del sistema (difuso), que ya está en el área de trabajo. Como tiene dos entradas, se unen con un Mux; para probar se ponen dos constantes en 0 y un Display.</p><p>Con tiempo de simulación infinito y Run, el display muestra 6,132, el mismo valor del visor de reglas.</p><div class="dos"><figure class="cap"><a href="img/620.webp" target="_blank"><img src="img/620.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure><figure class="cap"><a href="img/658.webp" target="_blank"><img src="img/658.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Dashboard: aguja y sliders</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=676" target="_blank" rel="noopener">&#9654; 11:16</a></div><p>En la biblioteca Dashboard hay indicadores más vistosos. Se pone un indicador circular de 0 a 90 asociado a la salida y dos sliders asociados a las constantes: uno de −10 a 10 para el error y otro de −4 a 4 para la derivada. Al moverlos durante la simulación la aguja y el display cambian en tiempo real, igual que en LabVIEW.</p><div class="dos"><figure class="cap"><a href="img/830.webp" target="_blank"><img src="img/830.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure><figure class="cap"><a href="img/874.webp" target="_blank"><img src="img/874.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Llevarlo a un microcontrolador</h3><a class="min" href="https://youtu.be/F28q5Wqq-uk?t=851" target="_blank" rel="noopener">&#9654; 14:11</a></div><p>Con los paquetes de soporte de Simulink para STM32 o para Arduino se puede poner el controlador, el sensor y la salida en el modelo y programar el micro desde MATLAB sin escribir código. Con Embedded Coder se genera el código en C (.c y .h) para llevarlo a cualquier microcontrolador. También se podría leer el micro por puerto serial, aplicar el controlador en MATLAB y devolverle la salida.</p><div class="uno"><figure class="cap"><a href="img/983.webp" target="_blank"><img src="img/983.webp" alt="Usando MATLAB para un controlador difuso" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=F28q5Wqq-uk" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

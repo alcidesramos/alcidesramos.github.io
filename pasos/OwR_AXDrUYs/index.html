@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Un tanque de control de nivel simulado en Factory IO se maneja desde LabVIEW por Modbus TCP; LabVIEW guarda en un archivo la entrada (válvula de llenado) y la salida (nivel) con un tiempo de muestreo fijo, y MATLAB, con System Identification, obtiene la función de transferencia de la planta.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/OwR_AXDrUYs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB · Paso a paso">
+  <meta property="og:description" content="Un tanque de control de nivel simulado en Factory IO se maneja desde LabVIEW por Modbus TCP; LabVIEW guarda en un archivo la entrada (válvula de llenado) y la salida (nivel) con un tiempo de muestreo fijo, y MATLAB, con System Identification, obtiene la función de transferencia de la planta.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/OwR_AXDrUYs/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/OwR_AXDrUYs/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#matlab">&larr; Volver al curso</a>
+    <span class="etiqueta">// MATLAB y Simulink · Paso a paso</span>
+    <h1>Identificar una planta de <span>Factory IO</span> con LabVIEW y MATLAB</h1>
+    <p class="lead">Factory IO simula la planta y se comunica con LabVIEW por Modbus TCP (puerto 502). En LabVIEW se escriben los actuadores, se lee el nivel, se mide el tiempo de muestreo y se guardan los datos en un archivo de texto mientras se dan escalones a la válvula. En MATLAB se importan, se separan en entrada y salida, y la app System Identification estima la función de transferencia, que queda lista para diseñar un PID o un controlador difuso.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=OwR_AXDrUYs" target="_blank" rel="noopener">&#9654; Ver el video completo (23:40)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1100.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB"></figure>
+    <ul class="materiales"><li>Factory IO (escena de control de nivel)</li><li>LabVIEW con la librería Modbus de NI (VI Package Manager)</li><li>MATLAB con System Identification Toolbox</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Planta</a><a href="#f2">2 · LabVIEW</a><a href="#f3">3 · MATLAB</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>La planta</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Escena de control de nivel</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=31" target="_blank" rel="noopener">&#9654; 0:31</a></div><p>En Factory IO, en escenas, se abre la de control de nivel. Con el icono de sensores se muestran los actuadores (válvula de llenado y de descarga) y las medidas (flujo y nivel). Se puede manejar a mano para probar.</p><div class="dos"><figure class="cap"><a href="img/75.webp" target="_blank"><img src="img/75.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure><figure class="cap"><a href="img/137.webp" target="_blank"><img src="img/137.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Driver Modbus TCP</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=132" target="_blank" rel="noopener">&#9654; 2:12</a></div><p>Para que la maneje LabVIEW se quitan los forzados y en File, Drivers se escoge Modbus TCP Server, que usa el puerto 502. La IP que aparece es la de cada computador; esa es la que hay que poner luego en LabVIEW.</p><p>En la configuración se pone una escala de 10 para el nivel, para tener decimales.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>LabVIEW</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Instalar la librería Modbus</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=198" target="_blank" rel="noopener">&#9654; 3:18</a></div><p>LabVIEW no trae Modbus por defecto. En VI Package Manager se busca «modbus» y se instala la librería original de National Instruments. Aparece en Data Communication, Modbus, Modbus Master.</p><div class="uno"><figure class="cap"><a href="img/265.webp" target="_blank"><img src="img/265.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Escribir y leer registros</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=265" target="_blank" rel="noopener">&#9654; 4:25</a></div><p>Se crea la instancia del maestro TCP con la IP del computador. Con Build Array se juntan los dos actuadores (llenado y vaciado) y se escriben con la función de escribir múltiples Holding Registers; con Read Input Registers se leen nivel y flujo. El nivel se divide entre 10 para tener decimales.</p><p>Al abrir la válvula de llenado en LabVIEW se abre en Factory IO y el nivel se ve en el tanque del panel.</p><div class="dos"><figure class="cap"><a href="img/280.webp" target="_blank"><img src="img/280.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure><figure class="cap"><a href="img/520.webp" target="_blank"><img src="img/520.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Guardar los datos</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=460" target="_blank" rel="noopener">&#9654; 7:40</a></div><p>Un diálogo de archivo (datos.txt, reemplazar o crear) y Open/Create File crean el archivo. En cada ciclo se arma con Build Array la entrada (llenado) y la salida (nivel entre 10), se pasa a texto con Array To Spreadsheet String en formato flotante y se escribe con Write Text File. Al salir se cierran el Modbus y el archivo y se limpian los errores.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Tiempo de muestreo</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=656" target="_blank" rel="noopener">&#9654; 10:56</a></div><p>Con Wait Until Next ms Multiple se fija el periodo. Para medirlo se lee el contador de milisegundos, se pasa por un shift register y se resta el valor anterior al actual en un indicador «muestreo».</p><p>Con 2 ms el computador no alcanza y el valor varía; con 50 ms ya se mantiene. Se deja en 100 ms, suficiente para este proceso, y ese valor se usará en la identificación y en el PID.</p><div class="uno"><figure class="cap"><a href="img/770.webp" target="_blank"><img src="img/770.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Tomar datos con escalones</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=822" target="_blank" rel="noopener">&#9654; 13:42</a></div><p>Con el tanque vacío se inicia la toma de datos y se le dan escalones a la válvula de llenado: 40, 60, 80, 90 y 100, dejando que el nivel responda en cada uno. Al llegar a 10 se detiene. El archivo datos.txt queda con dos columnas: entrada y salida.</p><div class="uno"><figure class="cap"><a href="img/904.webp" target="_blank"><img src="img/904.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Identificación en MATLAB</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Importar y separar</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=957" target="_blank" rel="noopener">&#9654; 15:57</a></div><p>Se pone como carpeta actual la de trabajo, se arrastra datos.txt a MATLAB y se importa. Luego se separan las dos columnas en variables de punto flotante.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>entrada = table2array(datos(:, 1));
+salida = table2array(datos(:, 2));</code></pre></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>System Identification</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=1056" target="_blank" rel="noopener">&#9654; 17:36</a></div><p>En Apps, System Identification, se importan datos en el dominio del tiempo: entrada, salida, tiempo inicial 0 y tiempo de muestreo 0,1 s. Con Time plot se ven los escalones y la respuesta.</p><p>Lo ideal es tomar dos series de datos, una para identificar y otra para validar. Aquí, con Select Range, se usa la primera mitad para estimar y la segunda como validación.</p><div class="uno"><figure class="cap"><a href="img/1100.webp" target="_blank"><img src="img/1100.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Estimar la función de transferencia</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=1190" target="_blank" rel="noopener">&#9654; 19:50</a></div><p>En Estimate, Transfer Function Models, continua, con 2 polos y 1 cero y condiciones iniciales en cero. La estimación da un ajuste del 97,06 %. Con Model output se compara con los datos y con doble clic en el modelo se ve la función de transferencia.</p><div class="dos"><figure class="cap"><a href="img/1210.webp" target="_blank"><img src="img/1210.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure><figure class="cap"><a href="img/1240.webp" target="_blank"><img src="img/1240.webp" alt="Usando LabVIEW para tomar datos de una planta de Factory IO e identificarla después con MATLAB" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Llevarla al área de trabajo</h3><a class="min" href="https://youtu.be/OwR_AXDrUYs?t=1287" target="_blank" rel="noopener">&#9654; 21:27</a></div><p>Arrastrando el modelo al área de trabajo queda como tf1, y de ahí se sacan numerador y denominador para usarla en Simulink o diseñar el controlador. En el siguiente video se usa para el PID.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>numerador = tf1.Numerator;
+denominador = tf1.Denominator;</code></pre></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=OwR_AXDrUYs" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

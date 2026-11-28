@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Con los datos de entrada y salida del tanque de Factory IO, el PID Tuner de MATLAB identifica la planta y calcula las ganancias del PID; luego el PID se implementa en LabVIEW con su tiempo de muestreo y se prueba con un cambio de set point y una perturbación.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/jl0b63mCuoQ/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW · Paso a paso">
+  <meta property="og:description" content="Con los datos de entrada y salida del tanque de Factory IO, el PID Tuner de MATLAB identifica la planta y calcula las ganancias del PID; luego el PID se implementa en LabVIEW con su tiempo de muestreo y se prueba con un cambio de set point y una perturbación.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/jl0b63mCuoQ/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/jl0b63mCuoQ/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#matlab">&larr; Volver al curso</a>
+    <span class="etiqueta">// MATLAB y Simulink · Paso a paso</span>
+    <h1><span>PID Tuner</span> de MATLAB con LabVIEW y Factory IO</h1>
+    <p class="lead">El PID Tuner también identifica la planta a partir de datos: al pasar de uno a dos polos el ajuste sube al 97 %. Con el deslizador de tiempo de respuesta se escoge qué tan agresivo es el controlador y entrega las ganancias. En LabVIEW se usa el bloque PID con el tiempo de muestreo medido, el set point, el nivel como variable de proceso y la salida a la válvula de llenado.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=jl0b63mCuoQ" target="_blank" rel="noopener">&#9654; Ver el video completo (11:06)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/620.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW"></figure>
+    <ul class="materiales"><li>MATLAB con Control System Toolbox (PID Tuner)</li><li>LabVIEW con PID y Modbus</li><li>Factory IO (escena de control de nivel)</li><li>Los datos entrada y salida del video anterior</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · MATLAB</a><a href="#f2">2 · LabVIEW</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Sintonizar en MATLAB</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Identificar la planta en PID Tuner</h3><a class="min" href="https://youtu.be/jl0b63mCuoQ?t=33" target="_blank" rel="noopener">&#9654; 0:33</a></div><p>En PID Tuner, en identificación de planta, se escogen los datos: como la entrada cambia, se indica que es una señal arbitraria y se dan las variables entrada y salida (ya en el área de trabajo del video anterior) con tiempo de muestreo 0,1 s.</p><div class="uno"><figure class="cap"><a href="img/90.webp" target="_blank"><img src="img/90.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Mejorar la estimación</h3><a class="min" href="https://youtu.be/jl0b63mCuoQ?t=100" target="_blank" rel="noopener">&#9654; 1:40</a></div><p>Con autoestimar llega al 66 % y, si se sigue, al 81 %. Al cambiar la estructura a dos polos reales y usar inicializar y estimar, sube al 97 %. Se aplica y queda la función de transferencia de la planta.</p><div class="dos"><figure class="cap"><a href="img/103.webp" target="_blank"><img src="img/103.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW" loading="lazy"></a></figure><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Diseñar el PID</h3><a class="min" href="https://youtu.be/jl0b63mCuoQ?t=166" target="_blank" rel="noopener">&#9654; 2:46</a></div><p>Se escoge PID completo. Con el deslizador de tiempo de respuesta se hace el controlador más o menos agresivo; se ajusta para que responda en pocos segundos con un sobrepaso pequeño. Abajo y en Show Parameters aparecen las ganancias: Kp = 922, Ki = 276,6 y Kd = 768,4.</p><div class="dos"><figure class="cap"><a href="img/196.webp" target="_blank"><img src="img/196.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW" loading="lazy"></a></figure><figure class="cap"><a href="img/250.webp" target="_blank"><img src="img/250.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>PID en LabVIEW</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Bloque PID y tiempo de muestreo</h3><a class="min" href="https://youtu.be/jl0b63mCuoQ?t=270" target="_blank" rel="noopener">&#9654; 4:30</a></div><p>En Control & Simulation, PID, se pone el bloque PID dentro del ciclo. Se mide el tiempo de muestreo como en el video anterior (contador de milisegundos, shift register y resta) con Wait Until Next ms Multiple de 100 ms, y se conecta a la entrada de tiempo del PID.</p><div class="uno"><figure class="cap"><a href="img/450.webp" target="_blank"><img src="img/450.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Conectar ganancias, set point y nivel</h3><a class="min" href="https://youtu.be/jl0b63mCuoQ?t=367" target="_blank" rel="noopener">&#9654; 6:07</a></div><p>Con clic derecho se crean controles para las ganancias y se ponen los valores de MATLAB (en el video 922, 276 y 768), el rango de salida de 0 a 100 y un control de set point. La variable de proceso es el nivel leído y la salida del PID va a la válvula de llenado en lugar del control manual.</p><p class="ojo">El PID de LabVIEW pide Kc, Ti y Td (en minutos), no Ki y Kd; si se quieren equivalentes exactos se convierten: Ti = Kc/Ki y Td = Kd/Kc.</p><div class="dos"><figure class="cap"><a href="img/590.webp" target="_blank"><img src="img/590.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW" loading="lazy"></a></figure><figure class="cap"><a href="img/661.webp" target="_blank"><img src="img/661.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Prueba con perturbación</h3><a class="min" href="https://youtu.be/jl0b63mCuoQ?t=569" target="_blank" rel="noopener">&#9654; 9:29</a></div><p>Con set point 5 se abre la válvula y el tanque sube hasta 5,3 o 5,4: como el PID solo maneja la válvula de llenado y no puede vaciar, se pasa un poco, como mostraba la gráfica de MATLAB.</p><p>Si se abre a propósito la válvula de descarga, el nivel baja y el controlador vuelve a llenar para recuperar el set point.</p><div class="uno"><figure class="cap"><a href="img/620.webp" target="_blank"><img src="img/620.webp" alt="PID Tuner con MATLAB, aplicado a una planta simulada en Factory IO e implementado en LabVIEW" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=jl0b63mCuoQ" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
