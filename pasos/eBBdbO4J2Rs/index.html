@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo expandir más canales análogos a un PLC utilizando multiplexores · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="En vez de comprar módulos de expansión analógica, una entrada analógica del PLC puede leer 8 o 16 señales con un multiplexor analógico manejado con salidas digitales. Se comparan el CD4051, el ADG726 y el TMUX1108, con simulación en Proteus.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/eBBdbO4J2Rs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Cómo expandir más canales análogos a un PLC utilizando multiplexores · Paso a paso">
+  <meta property="og:description" content="En vez de comprar módulos de expansión analógica, una entrada analógica del PLC puede leer 8 o 16 señales con un multiplexor analógico manejado con salidas digitales. Se comparan el CD4051, el ADG726 y el TMUX1108, con simulación en Proteus.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/eBBdbO4J2Rs/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/eBBdbO4J2Rs/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#control-automatico">&larr; Volver al curso</a>
+    <span class="etiqueta">// Control automático · Paso a paso</span>
+    <h1>Más canales <span>análogos</span> para un PLC con multiplexores</h1>
+    <p class="lead">Un multiplexor analógico deja pasar una de varias señales según un código digital: con 3 bits, 8 canales; con 4 bits, 16. El PLC pone el código con sus salidas digitales y lee la señal por una sola entrada analógica. Hay que escoger el integrado según si las señales tienen parte negativa y según la resistencia de encendido.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=eBBdbO4J2Rs" target="_blank" rel="noopener">&#9654; Ver el video completo (10:01)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/480.webp" alt="Cómo expandir más canales análogos a un PLC utilizando multiplexores"></figure>
+    <ul class="materiales"><li>Proteus</li><li>Multiplexores analógicos: CD4051, ADG726 (o ADG732) y TMUX1108</li><li>Hojas de datos de cada integrado</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Idea</a><a href="#f2">2 · Integrados</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>La idea</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El problema</h3><a class="min" href="https://youtu.be/eBBdbO4J2Rs?t=1" target="_blank" rel="noopener">&#9654; 0:01</a></div><p>Un PLC suele traer pocos canales analógicos (por ejemplo dos) y los módulos de expansión son costosos. Una solución económica es multiplexar: varias señales (sensores de temperatura, corriente, etc.) entran a un multiplexor y solo una pasa a la entrada analógica del PLC.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Cómo funciona un multiplexor</h3><a class="min" href="https://youtu.be/eBBdbO4J2Rs?t=68" target="_blank" rel="noopener">&#9654; 1:08</a></div><p>Con un código digital se escoge qué entrada pasa a la salida: con 3 bits, 000 deja pasar la primera señal y 111 la octava. El PLC pone el código con salidas digitales y lee la salida; si hace falta, se pone un seguidor de voltaje antes de la entrada del PLC.</p><div class="uno"><figure class="cap"><a href="img/180.webp" target="_blank"><img src="img/180.webp" alt="Cómo expandir más canales análogos a un PLC utilizando multiplexores" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Opciones de integrados</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>CD4051: el más sencillo</h3><a class="min" href="https://youtu.be/eBBdbO4J2Rs?t=101" target="_blank" rel="noopener">&#9654; 1:41</a></div><p>El CD4051 tiene 8 entradas, 3 bits de selección y un pin de habilitación (INH en 0 para habilitar). En la simulación, con distintos códigos pasan la senoidal o las cuadradas de diferentes frecuencias.</p><p>Desventajas: con fuente simple solo sirve para señales positivas (las negativas se recortan) y su resistencia de encendido es de unos 125 Ω, que puede afectar sensores de precisión. Sirve para aplicaciones básicas con señales positivas.</p><div class="dos"><figure class="cap"><a href="img/156.webp" target="_blank"><img src="img/156.webp" alt="Cómo expandir más canales análogos a un PLC utilizando multiplexores" loading="lazy"></a></figure><figure class="cap"><a href="img/220.webp" target="_blank"><img src="img/220.webp" alt="Cómo expandir más canales análogos a un PLC utilizando multiplexores" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>ADG726: 16 canales y baja resistencia</h3><a class="min" href="https://youtu.be/eBBdbO4J2Rs?t=267" target="_blank" rel="noopener">&#9654; 4:27</a></div><p>El ADG726 es doble: dos multiplexores de 16 entradas (salidas DA y DB) con 4 bits de selección, y se le da un pulso en la entrada de escritura para cargar el código, algo que haría el PLC. Su resistencia de encendido es de unos 4 Ω y se usa en adquisición de datos, automatización y equipos médicos.</p><p>Para que no recorte la parte negativa de la señal hay que alimentarlo también con el voltaje negativo en VSS (en la simulación, ±2,5 V).</p><div class="dos"><figure class="cap"><a href="img/376.webp" target="_blank"><img src="img/376.webp" alt="Cómo expandir más canales análogos a un PLC utilizando multiplexores" loading="lazy"></a></figure><figure class="cap"><a href="img/450.webp" target="_blank"><img src="img/450.webp" alt="Cómo expandir más canales análogos a un PLC utilizando multiplexores" loading="lazy"></a></figure><figure class="cap"><a href="img/480.webp" target="_blank"><img src="img/480.webp" alt="Cómo expandir más canales análogos a un PLC utilizando multiplexores" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>TMUX1108: moderno y económico</h3><a class="min" href="https://youtu.be/eBBdbO4J2Rs?t=502" target="_blank" rel="noopener">&#9654; 8:22</a></div><p>El TMUX1108 de Texas Instruments tiene 8 entradas, 3 bits de selección y habilitación, igual que el 4051, pero con una resistencia de encendido de unos 2,5 Ω, así que casi no afecta la señal. En su hoja de datos aparece como solución para PLC y automatización, y es muy económico.</p><p>Con una tarjeta bien hecha con estos integrados se expande el número de entradas analógicas del PLC por mucho menos que un módulo comercial.</p><div class="uno"><figure class="cap"><a href="img/83.webp" target="_blank"><img src="img/83.webp" alt="Cómo expandir más canales análogos a un PLC utilizando multiplexores" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=eBBdbO4J2Rs" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de Factory IO con LabVIEW usando Modbus TCP Server · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo manejar una escena de Factory IO (ensamblador con ejes X y Z) desde LabVIEW por Modbus TCP: configurar el driver, escribir los holding registers y las bobinas, leer los registros de entrada y las entradas discretas, y pasar a la escena de control de nivel con el mismo programa.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/vOe0HFUlLRc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Control de Factory IO con LabVIEW usando Modbus TCP Server · Paso a paso">
+  <meta property="og:description" content="Cómo manejar una escena de Factory IO (ensamblador con ejes X y Z) desde LabVIEW por Modbus TCP: configurar el driver, escribir los holding registers y las bobinas, leer los registros de entrada y las entradas discretas, y pasar a la escena de control de nivel con el mismo programa.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/vOe0HFUlLRc/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/vOe0HFUlLRc/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#control-automatico">&larr; Volver al curso</a>
+    <span class="etiqueta">// Control automático · Paso a paso</span>
+    <h1>Factory IO con <span>LabVIEW</span> por Modbus TCP</h1>
+    <p class="lead">Factory IO simula plantas industriales y trae drivers para PLC y para Modbus. Con el driver Modbus TCP/IP Server en el mismo computador (127.0.0.1, puerto 502), LabVIEW actúa como maestro: escribe las salidas analógicas y digitales de la planta y lee sus sensores. Es la base para hacer luego un PID o un controlador difuso desde LabVIEW.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=vOe0HFUlLRc" target="_blank" rel="noopener">&#9654; Ver el video completo (21:20)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/940.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server"></figure>
+    <ul class="materiales"><li>Factory IO</li><li>LabVIEW con la librería Modbus de NI</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Factory IO</a><a href="#f2">2 · LabVIEW</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Factory IO</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>La escena</h3><a class="min" href="https://youtu.be/vOe0HFUlLRc?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>En Archivo, Opciones se puede cambiar el idioma. Se abre la escena de ensamble analógico, con un manipulador de ejes X y Z, bandas y sensores. Con la simulación corriendo se pueden mover los ejes y prender las bandas a mano para entender la planta.</p><div class="uno"><figure class="cap"><a href="img/90.webp" target="_blank"><img src="img/90.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Driver Modbus TCP/IP Server</h3><a class="min" href="https://youtu.be/vOe0HFUlLRc?t=143" target="_blank" rel="noopener">&#9654; 2:23</a></div><p>En Archivo, Drivers se escoge Modbus TCP/IP Server. Aparece el mapa: los Holding Registers 0 y 1 manejan Set X y Set Z, los Input Registers 0 y 1 dan la posición de X y Z, las Coils son las salidas digitales (bandas, pinza, etc.) y las Inputs las entradas digitales (sensores). Se pueden quitar o agregar señales arrastrándolas.</p><div class="uno"><figure class="cap"><a href="img/180.webp" target="_blank"><img src="img/180.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Configuración</h3><a class="min" href="https://youtu.be/vOe0HFUlLRc?t=207" target="_blank" rel="noopener">&#9654; 3:27</a></div><p>En Configuración se deja el servidor en el mismo computador (adaptador de red de software, loopback). La escala por defecto es 100; con 10 se tiene un decimal (1,1, 1,2…), suficiente para este caso.</p><div class="uno"><figure class="cap"><a href="img/240.webp" target="_blank"><img src="img/240.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>LabVIEW</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Escribir los ejes</h3><a class="min" href="https://youtu.be/vOe0HFUlLRc?t=274" target="_blank" rel="noopener">&#9654; 4:34</a></div><p>Con la librería Modbus instalada, en Data Communication, Modbus Master, se pone Create Master Instance (TCP) con la dirección 127.0.0.1, ya que todo está en el mismo computador. Dentro del ciclo, Write Multiple Holding Registers desde la dirección 0 con un Build Array de dos controles (eje X y eje Z) y, al final, Close.</p><p>Los registros Modbus son de 16 bits: los controles deben tener representación U16 (clic derecho, Representation) y no flotante.</p><div class="dos"><figure class="cap"><a href="img/355.webp" target="_blank"><img src="img/355.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure><figure class="cap"><a href="img/470.webp" target="_blank"><img src="img/470.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Si no comunica</h3><a class="min" href="https://youtu.be/vOe0HFUlLRc?t=477" target="_blank" rel="noopener">&#9654; 7:57</a></div><p>Si al correr no pasa nada, se cierra y vuelve a abrir Factory IO, se revisa el driver y la escala, y que el firewall o el antivirus de Windows no estén bloqueando el puerto 502. Después de eso, al mover los controles en LabVIEW se mueven los ejes del robot.</p><div class="uno"><figure class="cap"><a href="img/560.webp" target="_blank"><img src="img/560.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Leer las posiciones</h3><a class="min" href="https://youtu.be/vOe0HFUlLRc?t=557" target="_blank" rel="noopener">&#9654; 9:17</a></div><p>Read Multiple Input Registers desde la dirección 0 con 2 registros devuelve un arreglo; con Index Array se separan los dos valores y se muestran en dos indicadores de 0 a 100. Al mover un eje se ve cómo cambia la distancia medida.</p><div class="dos"><figure class="cap"><a href="img/720.webp" target="_blank"><img src="img/720.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure><figure class="cap"><a href="img/815.webp" target="_blank"><img src="img/815.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Salidas digitales: bobinas</h3><a class="min" href="https://youtu.be/vOe0HFUlLRc?t=737" target="_blank" rel="noopener">&#9654; 12:17</a></div><p>Write Multiple Coils desde la dirección 0 con un Build Array de seis botones booleanos maneja las salidas digitales: prender las bandas, levantar el tope, la pinza, etc.</p><div class="dos"><figure class="cap"><a href="img/930.webp" target="_blank"><img src="img/930.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure><figure class="cap"><a href="img/940.webp" target="_blank"><img src="img/940.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Entradas digitales</h3><a class="min" href="https://youtu.be/vOe0HFUlLRc?t=959" target="_blank" rel="noopener">&#9654; 15:59</a></div><p>Read Discrete Inputs desde la dirección 0, con una constante del número de entradas (aquí 5), devuelve un arreglo que se separa con Index Array y se muestra en LEDs. Así se ven los sensores de las bandas y de la pinza al pasar las piezas.</p><div class="dos"><figure class="cap"><a href="img/1060.webp" target="_blank"><img src="img/1060.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure><figure class="cap"><a href="img/1160.webp" target="_blank"><img src="img/1160.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.6</span><h3>Otra escena, mismo programa</h3><a class="min" href="https://youtu.be/vOe0HFUlLRc?t=1176" target="_blank" rel="noopener">&#9654; 19:36</a></div><p>Sin cambiar el programa de LabVIEW se carga la escena de control de nivel, se revisa el driver Modbus y la escala, y ya se manejan la válvula de llenado y la de descarga y se leen el nivel y el flujo. Sobre esto se puede hacer luego un PID o un control difuso.</p><div class="uno"><figure class="cap"><a href="img/1275.webp" target="_blank"><img src="img/1275.webp" alt="Control de Factory IO con LabVIEW usando Modbus TCP Server" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=vOe0HFUlLRc" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
