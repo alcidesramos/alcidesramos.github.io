@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saturación de transistores de manera práctica y uso del Darlington · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Qué significa que un transistor esté saturado, cómo reconocerlo con los cálculos, qué tres factores la producen (RC grande, beta alto, RB pequeña) y por qué en la vida real la única opción práctica es un beta alto: un Darlington como el TIP122.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/Cfx_Yiz65t4/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Saturación de transistores de manera práctica y uso del Darlington · Paso a paso">
+  <meta property="og:description" content="Qué significa que un transistor esté saturado, cómo reconocerlo con los cálculos, qué tres factores la producen (RC grande, beta alto, RB pequeña) y por qué en la vida real la única opción práctica es un beta alto: un Darlington como el TIP122.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/Cfx_Yiz65t4/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/Cfx_Yiz65t4/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#electronica-analoga">&larr; Volver al curso</a>
+    <span class="etiqueta">// Electrónica análoga · Paso a paso</span>
+    <h1><span>Saturación</span> del transistor y el Darlington</h1>
+    <p class="lead">Cuando el transistor se usa como interruptor (para manejar un relé, una válvula, un parlante o cargas de 12 o 24 V desde un micro de 5 V), debe quedar saturado: VCE casi 0 y toda la energía en la carga. Si no se satura, queda con voltaje y corriente, consume potencia y se calienta. Se analiza con una hoja de Excel y se comprueba en Proteus.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=Cfx_Yiz65t4" target="_blank" rel="noopener">&#9654; Ver el video completo (40:23)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/2276.webp" alt="Saturación de transistores de manera práctica y uso del Darlington"></figure>
+    <ul class="materiales"><li>Excel con las fórmulas de la malla de base y colector</li><li>Proteus con osciloscopio</li><li>Transistor 2N3904 y Darlington TIP122</li><li>Relé de 12 V con diodo 1N4001, parlante</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Concepto</a><a href="#f2">2 · Tres factores</a><a href="#f3">3 · Realidad</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El concepto</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Qué es saturar</h3><a class="min" href="https://youtu.be/Cfx_Yiz65t4?t=1" target="_blank" rel="noopener">&#9654; 0:01</a></div><p>Saturar es que el voltaje colector-emisor sea 0: el transistor se cierra como un interruptor, la tierra pasa al colector y la carga recibe toda la energía. Así una señal de 0 y 5 V de un micro se convierte en 0 y 12 o 24 V en la carga. Si no se satura, el transistor disipa potencia, se calienta y el sistema no es eficiente.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Los cálculos</h3><a class="min" href="https://youtu.be/Cfx_Yiz65t4?t=164" target="_blank" rel="noopener">&#9654; 2:44</a></div><p>Con VB = 5 V, RB = 10 kΩ, RC = 50 Ω, VF = 12 V y beta = 100 (se usa el beta mínimo de la hoja de datos, el peor caso): IB ≈ 0,5 mA, IC = 50 mA, VRC = 2,5 V y VCE = 9,5 V. Como VCE no es 0, el transistor no está saturado.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>IB  = (VB - 0.7) / RB
+IC  = Beta * IB
+VRC = RC * IC
+VCE = VF - VRC
+
+Si VRC calculado &gt;= VF  -&gt;  el transistor está saturado:
+VCE ~ 0   y   IC_sat = VF / RC</code></pre></div><div class="uno"><figure class="cap"><a href="img/10.webp" target="_blank"><img src="img/10.webp" alt="Saturación de transistores de manera práctica y uso del Darlington" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Comprobar en Proteus</h3><a class="min" href="https://youtu.be/Cfx_Yiz65t4?t=298" target="_blank" rel="noopener">&#9654; 4:58</a></div><p>El mismo circuito en Proteus, con un selector para dar tierra, 5 V o una señal cuadrada a la base, y un voltímetro entre colector y emisor: marca el VCE calculado.</p><div class="uno"><figure class="cap"><a href="img/293.webp" target="_blank"><img src="img/293.webp" alt="Saturación de transistores de manera práctica y uso del Darlington" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Tres formas de saturar</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>RC grande, beta alto o RB pequeña</h3><a class="min" href="https://youtu.be/Cfx_Yiz65t4?t=502" target="_blank" rel="noopener">&#9654; 8:22</a></div><p>Para que VCE sea 0, el voltaje en RC debe ser grande, y VRC = RC × beta × IB. Hay tres caminos: 1) RC grande (con 5 kΩ se satura), 2) beta alto (con 1 000 se satura) y 3) RB pequeña para que IB sea grande (con 1 kΩ se satura).</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Ojo con la regla de 10 a 1</h3><a class="min" href="https://youtu.be/Cfx_Yiz65t4?t=734" target="_blank" rel="noopener">&#9654; 12:14</a></div><p>Un libro clásico dice que si la resistencia de base es unas diez veces la de colector hay saturación. Es una verdad a medias porque no tiene en cuenta el beta: con un beta bajo ya no se satura. Al contrario, cuando RC es diez veces RB hay saturación hasta con beta muy bajo.</p><div class="uno"><figure class="cap"><a href="img/1001.webp" target="_blank"><img src="img/1001.webp" alt="Saturación de transistores de manera práctica y uso del Darlington" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>La ley del absurdo</h3><a class="min" href="https://youtu.be/Cfx_Yiz65t4?t=1035" target="_blank" rel="noopener">&#9654; 17:15</a></div><p>Con RB = 1 kΩ, RC = 100 Ω y beta = 100, el cálculo da IC = 500 mA y VRC = 50 V, ¡con una fuente de 12 V! Cuando el voltaje calculado en RC es mayor que el de la fuente, el transistor está saturado. Ahí ya no manda la fórmula del beta: la corriente es la de saturación, VF / RC = 120 mA.</p><div class="dos"><figure class="cap"><a href="img/859.webp" target="_blank"><img src="img/859.webp" alt="Saturación de transistores de manera práctica y uso del Darlington" loading="lazy"></a></figure><figure class="cap"><a href="img/1143.webp" target="_blank"><img src="img/1143.webp" alt="Saturación de transistores de manera práctica y uso del Darlington" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>En la vida real</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Solo queda el beta</h3><a class="min" href="https://youtu.be/Cfx_Yiz65t4?t=1333" target="_blank" rel="noopener">&#9654; 22:13</a></div><p>RC es la carga y casi siempre es baja: un parlante de 8 Ω, la bobina de un relé de 80 a 300 Ω. RB tampoco se puede bajar mucho porque se daña el pin del micro: normalmente va de 1 a 4,7 kΩ. En el osciloscopio se ve que bajando RB se llega a saturar, pero no es práctico. La única opción real es un transistor de beta alto.</p><div class="uno"><figure class="cap"><a href="img/1568.webp" target="_blank"><img src="img/1568.webp" alt="Saturación de transistores de manera práctica y uso del Darlington" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Darlington y Sziklai</h3><a class="min" href="https://youtu.be/Cfx_Yiz65t4?t=1712" target="_blank" rel="noopener">&#9654; 28:32</a></div><p>El Darlington une el emisor de un transistor con la base del otro y los colectores: el beta total es β1 × β2 + β1 + β2, aproximadamente β1 × β2. La desventaja es que entre base y emisor caen unos 1,4 V. La configuración compuesta (Sziklai) combina un NPN con un PNP y también multiplica el beta.</p><div class="uno"><figure class="cap"><a href="img/1709.webp" target="_blank"><img src="img/1709.webp" alt="Saturación de transistores de manera práctica y uso del Darlington" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>TIP122 con relé y parlante</h3><a class="min" href="https://youtu.be/Cfx_Yiz65t4?t=1974" target="_blank" rel="noopener">&#9654; 32:54</a></div><p>Con el TIP122 (beta de 1 000) el circuito que no se saturaba con el 2N3904 se satura sin cambiar nada más, y con 10 kΩ en la base el micro casi no consume. Con un relé de 12 V conmuta de 0 a 12 V; con cargas inductivas siempre va un diodo de protección (1N4001) en paralelo con la bobina.</p><p>Con un parlante, que tiene una impedancia aún menor, también queda prácticamente saturado; con un 2N3904 sonaría más bajito porque no se satura.</p><div class="dos"><figure class="cap"><a href="img/2276.webp" target="_blank"><img src="img/2276.webp" alt="Saturación de transistores de manera práctica y uso del Darlington" loading="lazy"></a></figure><figure class="cap"><a href="img/2418.webp" target="_blank"><img src="img/2418.webp" alt="Saturación de transistores de manera práctica y uso del Darlington" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=Cfx_Yiz65t4" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

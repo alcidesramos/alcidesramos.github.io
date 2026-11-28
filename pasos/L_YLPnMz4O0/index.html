@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diseño de filtros activos con amplificadores operacionales de forma sencilla · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Clase sobre filtros activos: por qué filtra un capacitor, orden del filtro y pendiente, Butterworth contra Chebyshev, y diseño con tablas de pasa bajo y pasa alto de cualquier orden, pasa banda en serie, rechaza banda con sumador y el truco de pasar de pasa banda a rechaza banda con un restador, todo simulado en Proteus.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/L_YLPnMz4O0/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Diseño de filtros activos con amplificadores operacionales de forma sencilla · Paso a paso">
+  <meta property="og:description" content="Clase sobre filtros activos: por qué filtra un capacitor, orden del filtro y pendiente, Butterworth contra Chebyshev, y diseño con tablas de pasa bajo y pasa alto de cualquier orden, pasa banda en serie, rechaza banda con sumador y el truco de pasar de pasa banda a rechaza banda con un restador, todo simulado en Proteus.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/L_YLPnMz4O0/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/L_YLPnMz4O0/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#electronica-analoga">&larr; Volver al curso</a>
+    <span class="etiqueta">// Electrónica análoga · Paso a paso</span>
+    <h1>Filtros <span>activos</span> con operacionales</h1>
+    <p class="lead">Los filtros se arman con capacitores y resistencias, y con operacionales se encadenan etapas de segundo y tercer orden para llegar al orden que se quiera. Con una hoja de Excel se escoge el orden según la atenuación que se necesite y con una tabla de coeficientes se calculan los componentes. Cada diseño se comprueba en Proteus en el tiempo (osciloscopio) y en frecuencia (gráfica de respuesta).</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=L_YLPnMz4O0" target="_blank" rel="noopener">&#9654; Ver el video completo (55:49)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/2291.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla"></figure>
+    <ul class="materiales"><li>Proteus</li><li>Excel con las tablas de diseño de filtros</li><li>Operacionales TL084 (mejor que el 741) con fuente de ±15 V</li><li>Capacitores de 100 nF para desacoplar la alimentación</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Conceptos</a><a href="#f2">2 · Bajo y alto</a><a href="#f3">3 · Bandas</a><a href="#f4">4 · Montaje</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Conceptos</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Por qué filtra un capacitor</h3><a class="min" href="https://youtu.be/L_YLPnMz4O0?t=165" target="_blank" rel="noopener">&#9654; 2:45</a></div><p>La reactancia de un capacitor es Xc = 1 / (2π·f·C): en DC (f = 0) es infinita, un circuito abierto, y a frecuencias muy altas tiende a 0, un corto. Por eso un capacitor en serie con una resistencia a tierra deja pasar las altas (pasa alto) y una resistencia en serie con un capacitor a tierra las manda a tierra y deja pasar las bajas (pasa bajo).</p><div class="dos"><figure class="cap"><a href="img/185.webp" target="_blank"><img src="img/185.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure><figure class="cap"><a href="img/360.webp" target="_blank"><img src="img/360.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Orden del filtro y tipo de respuesta</h3><a class="min" href="https://youtu.be/L_YLPnMz4O0?t=359" target="_blank" rel="noopener">&#9654; 5:59</a></div><p>El orden lo da el número de capacitores. Después de la frecuencia de corte (donde la señal cae 3 dB) la señal cae 20 dB por década por cada orden: 40 dB en orden 2, 60 dB en orden 3. Más orden filtra mejor pero cuesta más componentes.</p><p>El Chebyshev cae más rápido pero tiene rizado en la banda de paso; el Butterworth es plano, mejor para equipos de calidad, a cambio de un poco más de orden. En la hoja de Excel se pone la caída en la banda de paso (3 dB), la atenuación que se quiere en la banda de rechazo y las dos frecuencias, y calcula el orden necesario.</p><div class="uno"><figure class="cap"><a href="img/536.webp" target="_blank"><img src="img/536.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Pasa bajo y pasa alto</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>La tabla de diseño</h3><a class="min" href="https://youtu.be/L_YLPnMz4O0?t=731" target="_blank" rel="noopener">&#9654; 12:11</a></div><p>Los filtros de orden alto se forman uniendo etapas de segundo y tercer orden: orden 2 con un operacional, orden 3 con uno, orden 4 con dos de orden 2, orden 5 con uno de tercer orden y uno de segundo, y así. En el pasa bajo se fija la resistencia y la tabla da los capacitores; en el pasa alto se fija el capacitor y da las resistencias.</p><p>Conviene que las resistencias queden de 1 kΩ o más (para no bajar la impedancia del filtro) y los capacitores en valores comerciales. Se puede probar con los valores exactos y luego con los comerciales.</p><div class="uno"><figure class="cap"><a href="img/2115.webp" target="_blank"><img src="img/2115.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Pasa alto de 2 kHz</h3><a class="min" href="https://youtu.be/L_YLPnMz4O0?t=928" target="_blank" rel="noopener">&#9654; 15:28</a></div><p>Con C = 100 nF la tabla da las resistencias del pasa alto de segundo orden. Se simula con un voltio de entrada: en el osciloscopio, por debajo de 2 kHz la salida casi no aparece y a 2 kHz pasa con una pequeña atenuación. En la gráfica de frecuencia (sonda en la salida, referencia la entrada) cae justo 3 dB en 2 kHz.</p><div class="uno"><figure class="cap"><a href="img/1062.webp" target="_blank"><img src="img/1062.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Pasa bajo de 5 kHz de quinto orden</h3><a class="min" href="https://youtu.be/L_YLPnMz4O0?t=1240" target="_blank" rel="noopener">&#9654; 20:40</a></div><p>Se importan como clips una etapa de tercer orden y una de segundo y se unen. Con R = 1 kΩ, la tabla da para la de tercer orden 33,41, 13,41 y 102,9 nF y para la de segundo 9,84 nF y el resto que indique la tabla. La gráfica de 20 Hz a 20 kHz muestra el corte en 5 kHz.</p><p>Para comparar, el mismo filtro de segundo orden (45 y 24,5 nF) y de tercer orden (112,87, 44,31 y 6,44 nF): todos se cruzan en 5 kHz, pero el de quinto cae mucho más rápido.</p><div class="uno"><figure class="cap"><a href="img/1589.webp" target="_blank"><img src="img/1589.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Pasa banda y rechaza banda</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Pasa banda: en serie</h3><a class="min" href="https://youtu.be/L_YLPnMz4O0?t=1853" target="_blank" rel="noopener">&#9654; 30:53</a></div><p>Un pasa banda se arma poniendo en serie un pasa bajo con la frecuencia mayor y un pasa alto con la frecuencia menor (en cualquier orden). Ejemplo de 1 a 10 kHz: pasa bajo de tercer orden a 10 kHz con resistencias de 10 kΩ (5,64, 2,22 y 0,32 nF) y pasa alto de tercer orden a 1 kHz con capacitores de 100 nF.</p><div class="dos"><figure class="cap"><a href="img/1940.webp" target="_blank"><img src="img/1940.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure><figure class="cap"><a href="img/2291.webp" target="_blank"><img src="img/2291.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Rechaza banda: en paralelo con sumador</h3><a class="min" href="https://youtu.be/L_YLPnMz4O0?t=2337" target="_blank" rel="noopener">&#9654; 38:57</a></div><p>Un rechaza banda, como el de un karaoke que quita la voz (330 a 3 300 Hz), no se puede hacer en serie. Se ponen en paralelo un pasa bajo con la frecuencia menor y un pasa alto con la mayor, y sus salidas se suman con un sumador inversor. Conviene que la entrada no inversora del sumador vaya a tierra por una resistencia igual al paralelo de las de entrada.</p><p>Ojo: con capacitores de 100 nF el pasa alto de 3 300 Hz daba resistencias muy bajas y el filtro no funcionaba; con 10 nF quedan bien (y para el pasa bajo de 330 Hz con 10 kΩ: 171,7, 67,27 y 9,7 nF).</p><div class="uno"><figure class="cap"><a href="img/2817.webp" target="_blank"><img src="img/2817.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Truco: de pasa banda a rechaza banda</h3><a class="min" href="https://youtu.be/L_YLPnMz4O0?t=2936" target="_blank" rel="noopener">&#9654; 48:56</a></div><p>Si ya se tiene un pasa banda, se obtiene el rechaza banda restando a la señal de entrada la salida del pasa banda con un restador. Según cuántas etapas inviertan la señal, hay que restar o sumar: hay que probarlo en la simulación.</p><div class="uno"><figure class="cap"><a href="img/3168.webp" target="_blank"><img src="img/3168.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Montaje real</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Desacoplar la alimentación</h3><a class="min" href="https://youtu.be/L_YLPnMz4O0?t=3273" target="_blank" rel="noopener">&#9654; 54:33</a></div><p>En Proteus funciona sin ellos, pero en el circuito real hay que poner un capacitor de 100 nF de cada pin de alimentación (+V y −V) a tierra en cada operacional, lo más cerca posible, para reducir el ruido.</p><div class="uno"><figure class="cap"><a href="img/3344.webp" target="_blank"><img src="img/3344.webp" alt="Diseño de filtros activos con amplificadores operacionales de forma sencilla" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=L_YLPnMz4O0" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
