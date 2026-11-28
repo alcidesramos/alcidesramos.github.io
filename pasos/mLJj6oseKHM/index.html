@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer) · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Clase-taller por preguntas: un solo timer a 50 Hz para dos motores DC y un servo, prescalador 16−1 y periodo 20 000 para contar en microsegundos, pulso inicial de 1500 µs para el servo, salidas open drain, librerías servos y PWMB, procedimientos adelante y atrás con velocidad como parámetro y la tabla de Excel para frecuencias altas.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/mLJj6oseKHM/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer) · Paso a paso">
+  <meta property="og:description" content="Clase-taller por preguntas: un solo timer a 50 Hz para dos motores DC y un servo, prescalador 16−1 y periodo 20 000 para contar en microsegundos, pulso inicial de 1500 µs para el servo, salidas open drain, librerías servos y PWMB, procedimientos adelante y atrás con velocidad como parámetro y la tabla de Excel para frecuencias altas.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/mLJj6oseKHM/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/mLJj6oseKHM/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1>Taller de <span>PWM y servos</span> con librerías</h1>
+    <p class="lead">Los estudiantes van resolviendo en el computador del salón lo que pide el profesor. Se configura un timer con tres canales PWM (dos motores DC y un servo) a 50 Hz, se calcula el prescalador para que el timer cuente en microsegundos, se configuran las librerías de servos y PWM, se ve la señal en el osciloscopio de Proteus y se crean procedimientos para mover el carrito con una velocidad como parámetro. Al final se explica cómo usar la tabla de Excel cuando el motor necesita una frecuencia alta.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=mLJj6oseKHM" target="_blank" rel="noopener">&#9654; Ver el video completo (89:18)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/4040.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)"></figure>
+    <ul class="materiales"><li>STM32CubeIDE con CubeMX</li><li>Proteus con la Black Pill, el carrito (Virtual Turtle) y el osciloscopio</li><li>Librerías servos y PWMB</li><li>Tabla de Excel para calcular timers</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Timer</a><a href="#f2">2 · Librerías</a><a href="#f3">3 · Prueba</a><a href="#f4">4 · Excel</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Configurar el timer</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>¿Un timer o varios?</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=75" target="_blank" rel="noopener">&#9654; 1:15</a></div><p>Se necesitan tres canales PWM: dos para los motores DC y uno para el servo. Un timer tiene cuatro canales, pero todos sus canales van a la misma frecuencia. Como el servo necesita 50 Hz y el motor DC también funciona a 50 Hz, se puede usar un solo timer.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Contar en microsegundos</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=415" target="_blank" rel="noopener">&#9654; 6:55</a></div><p>El prescalador es un divisor de frecuencia. Primero se revisa en Clock Configuration a qué frecuencia va el timer (aquí 16 MHz). Si se divide entre 16, el timer cuenta cada microsegundo; como arranca en cero se pone <b>16 − 1</b>.</p><p>A 50 Hz el periodo es 1/50 = 20 ms = <b>20 000 µs</b>, que va en el periodo del contador. Se habilita el auto-reload para que la señal se repita.</p><div class="dos"><figure class="cap"><a href="img/750.webp" target="_blank"><img src="img/750.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure><figure class="cap"><a href="img/880.webp" target="_blank"><img src="img/880.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Timers de 16 y 32 bits</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=750" target="_blank" rel="noopener">&#9654; 12:30</a></div><p>Un timer de 16 bits llega hasta 65 535; los de 32 bits (TIM2 y TIM5) llegan a más de 4 mil millones, así que pueden contar horas o días. Para este taller cualquiera sirve.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Pulso inicial del servo</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=930" target="_blank" rel="noopener">&#9654; 15:30</a></div><p>Los canales 1 y 2 van a los motores y pueden arrancar en 0 %. El canal 3 es el servo: para que arranque en el centro el pulso es 1,5 ms, que contando en microsegundos es <b>1500</b>.</p><div class="uno"><figure class="cap"><a href="img/1040.webp" target="_blank"><img src="img/1040.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.5</span><h3>Pines de dirección</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=1071" target="_blank" rel="noopener">&#9654; 17:51</a></div><p>Falta la dirección de los motores: dos pines de salida por motor (M11, M12, M21, M22). Ojo: al activar los canales del timer, el TX y RX que se usaban antes se pueden remapear a otros pines.</p><div class="uno"><figure class="cap"><a href="img/1100.webp" target="_blank"><img src="img/1100.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.6</span><h3>Salida open drain</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=1185" target="_blank" rel="noopener">&#9654; 19:45</a></div><p>El micro saca 0 o 3,3 V. Si un módulo necesita 5 V en la señal (por ejemplo, las tarjetas de relés), la salida se puede configurar como <b>Open Drain</b> (drenador abierto) y poner una resistencia al voltaje que se necesita. Push-pull, en cambio, pone el voltaje por sí sola. Los pines del timer también tienen esta opción.</p><div class="uno"><figure class="cap"><a href="img/1390.webp" target="_blank"><img src="img/1390.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Librerías de servos y PWM</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Proteus y librerías</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=1573" target="_blank" rel="noopener">&#9654; 26:13</a></div><p>En Proteus se conectan los pines del carrito con etiquetas (no hace falta que se llamen igual que en CubeMX). Se buscan las librerías <b>servos</b> y <b>PWMB</b> en la carpeta de librerías y se copian al proyecto.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Configurar servos.c</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=2712" target="_blank" rel="noopener">&#9654; 45:12</a></div><p>Se abre servos.c y se cambia el timer y el canal: aquí TIM1, canal 3. Los demás servos de ejemplo se pueden borrar.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>extern TIM_HandleTypeDef htim1;
+
+//Configurar Servos Usados
+SERVOS SERVO1 = {&amp;htim1, &amp;(TIM1-&gt;CCR3),TIM_CHANNEL_3};</code></pre></div><div class="dos"><figure class="cap"><a href="img/2760.webp" target="_blank"><img src="img/2760.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure><figure class="cap"><a href="img/3150.webp" target="_blank"><img src="img/3150.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Rango del servo en servos.h</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=2822" target="_blank" rel="noopener">&#9654; 47:02</a></div><p>En servos.h están los límites del pulso (1 a 2 ms) y el rango de ángulos que se quiere manejar: de −90 a 90 o de 0 a 180.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>//limites en de los servos
+#define ser_lim_inf_ms  1.0
+#define ser_lim_sup_ms  2.0
+
+//movimiento deseados del servo
+#define ser_inf  -90.0
+#define ser_sup   90.0</code></pre></div><div class="uno"><figure class="cap"><a href="img/2860.webp" target="_blank"><img src="img/2860.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Configurar PWMB.c</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=2887" target="_blank" rel="noopener">&#9654; 48:07</a></div><p>La librería de PWM usa el mismo timer (por eso todo va a 50 Hz). Se crea una estructura por motor con su canal.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>extern TIM_HandleTypeDef htim1;
+
+//configurar cada salida pwm usada
+PWMS PWM1 = {&amp;htim1, &amp;(TIM1-&gt;CCR1),TIM_CHANNEL_1};
+PWMS PWM2 = {&amp;htim1, &amp;(TIM1-&gt;CCR2),TIM_CHANNEL_2};</code></pre></div><div class="uno"><figure class="cap"><a href="img/3440.webp" target="_blank"><img src="img/3440.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Inicializar en el main</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=3030" target="_blank" rel="noopener">&#9654; 50:30</a></div><p>Se inicializa el servo y se le da un ángulo inicial, y se inician los dos PWM. Todo va antes del while: si se inicializa dentro, en la vida real da problemas.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>SERVO_init(&amp;SERVO1);
+SERVO_ANG(&amp;SERVO1, 0);
+PWM_init(&amp;PWM1);
+PWM_init(&amp;PWM2);</code></pre></div><div class="uno"><figure class="cap"><a href="img/3300.webp" target="_blank"><img src="img/3300.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.6</span><h3>La escala</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=3521" target="_blank" rel="noopener">&#9654; 58:41</a></div><p>El PWM va de 0 a 20 000. Para no hacer cuentas, la librería tiene una <b>escala</b>: con 100 se maneja de 0 a 100 % y la librería lo convierte. Si se necesita más resolución se puede usar 1000.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>float escala=100;// define la escala a trabajar el pwm</code></pre></div><div class="uno"><figure class="cap"><a href="img/3640.webp" target="_blank"><img src="img/3640.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Probar y mover el carrito</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Ver las señales en el osciloscopio</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=3704" target="_blank" rel="noopener">&#9654; 61:44</a></div><p>Se dan valores iniciales a los PWM (10 y 90) y se mira en el osciloscopio de Proteus: un canal al 10 %, otro al 90 % y el pulso del servo.</p><div class="uno"><figure class="cap"><a href="img/4040.webp" target="_blank"><img src="img/4040.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Procedimiento con parámetro</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=4073" target="_blank" rel="noopener">&#9654; 67:53</a></div><p>Se hace un procedimiento <b>adelante</b> que recibe la velocidad: pone los cuatro pines de dirección y llama a PWM_valor con ese parámetro en vez de un número fijo. Luego se copia para hacer <b>atras</b>.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void adelante(float vel){
+  HAL_GPIO_WritePin(M11_GPIO_Port, M11_Pin, 1);
+  HAL_GPIO_WritePin(M12_GPIO_Port, M12_Pin, 0);
+  HAL_GPIO_WritePin(M21_GPIO_Port, M21_Pin, 1);
+  HAL_GPIO_WritePin(M22_GPIO_Port, M22_Pin, 0);
+  PWM_valor(&amp;PWM1, vel);
+  // ... lo mismo para PWM2
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/4420.webp" target="_blank"><img src="img/4420.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Secuencia del ejercicio</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=4683" target="_blank" rel="noopener">&#9654; 78:03</a></div><p>En el while: atrás al 30 % con el servo a 90° por 3 segundos y adelante al 90 % con el servo hacia el otro lado. De la misma forma se hacen derecha, izquierda y parar: esa era la tarea.</p><div class="dos"><figure class="cap"><a href="img/4880.webp" target="_blank"><img src="img/4880.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure><figure class="cap"><a href="img/4520.webp" target="_blank"><img src="img/4520.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Frecuencias altas</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Tabla de Excel para PWM</h3><a class="min" href="https://youtu.be/mLJj6oseKHM?t=5103" target="_blank" rel="noopener">&#9654; 85:03</a></div><p>Contar en microsegundos sirve para 50 Hz, pero un motor DC a 4 kHz o 15 kHz necesita otra configuración. En la tabla se pone la frecuencia del micro, la frecuencia deseada y un prescalador, y da el valor del contador.</p><p>Ese valor debe ser por lo menos 100 si se trabaja con escala de 0 a 100 (mejor 500 o 1000 para más resolución). Si da menos, se baja el prescalador o se sube la frecuencia del micro.</p><div class="uno"><figure class="cap"><a href="img/5200.webp" target="_blank"><img src="img/5200.webp" alt="Clase en vivo 2026-I: taller de PWM y servos con librerías en STM32 (motores DC y servo con un solo timer)" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=mLJj6oseKHM" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
