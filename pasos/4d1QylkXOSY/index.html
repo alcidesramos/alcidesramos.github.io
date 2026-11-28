@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primera impresión del analizador lógico USB WeAct con PulseView · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Se instala PulseView y el driver del analizador lógico WeAct de 8 canales (hasta 24 MHz) y se usa para medir un PWM con cursores y decodificadores (PWM, Timing y UART) y para disparar la captura con un flanco.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/4d1QylkXOSY/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Primera impresión del analizador lógico USB WeAct con PulseView · Paso a paso">
+  <meta property="og:description" content="Se instala PulseView y el driver del analizador lógico WeAct de 8 canales (hasta 24 MHz) y se usa para medir un PWM con cursores y decodificadores (PWM, Timing y UART) y para disparar la captura con un flanco.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/4d1QylkXOSY/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/4d1QylkXOSY/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#analizadores-logicos">&larr; Volver al curso</a>
+    <span class="etiqueta">// Analizadores lógicos · Paso a paso</span>
+    <h1>Analizador lógico <span>WeAct</span> con PulseView</h1>
+    <p class="lead">El analizador lógico WeAct Studio tiene 8 canales: adelante tierra y canales 0 a 3, atrás tierra y canales 4 a 7. Funciona con PulseView (sigrok). Con un microcontrolador que envía un texto por el serial a 115200 y un PWM de 50 Hz al 50 %, se muestra cómo configurar la captura, medir con cursores y, sobre todo, usar los decodificadores de protocolos.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=4d1QylkXOSY" target="_blank" rel="noopener">&#9654; Ver el video completo (10:36)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/506.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView"></figure>
+    <ul class="materiales"><li>Analizador lógico USB WeAct Studio de 8 canales</li><li>PulseView (sigrok) para Windows, Linux o Mac</li><li>Zadig (se instala junto con PulseView)</li><li>Un microcontrolador que genere PWM y envíe datos por UART</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Instalar</a><a href="#f2">2 · Capturar</a><a href="#f3">3 · Decodificar</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Instalación</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Descargar e instalar PulseView</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Desde la página de sigrok se descarga PulseView para el sistema operativo (32 o 64 bits). La instalación es normal: aceptar hasta el final; los ejemplos son opcionales. Quedan instalados PulseView y Zadig.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Instalar el driver con Zadig</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=59" target="_blank" rel="noopener">&#9654; 0:59</a></div><p>Solo la primera vez: se abre Zadig, Options, List All Devices, y se busca el dispositivo desconocido o el que dice fx2lafw. Se le instala el driver WinUSB con Install Driver.</p><div class="uno"><figure class="cap"><a href="img/92.webp" target="_blank"><img src="img/92.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Reconocer el analizador</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=99" target="_blank" rel="noopener">&#9654; 1:39</a></div><p>Al abrir PulseView debe aparecer el dispositivo (fx2lafw). Si no aparece, se busca con ese driver y se da Scan; si no lo reconoce, se desconecta, se conecta otra vez y se vuelve a escanear.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Captura y cursores</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Frecuencia de muestreo y muestras</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=132" target="_blank" rel="noopener">&#9654; 2:12</a></div><p>La señal de prueba es un texto por el serial a 115200 y un PWM de 50 Hz al 50 %. La frecuencia de muestreo depende del computador: 2 MHz suele bastar y la tarjeta llega hasta 24 MHz; aquí se usan 8 MHz. Se toman 10 millones de muestras para que la captura se detenga sola.</p><div class="uno"><figure class="cap"><a href="img/175.webp" target="_blank"><img src="img/175.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Capturar y medir con cursores</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=198" target="_blank" rel="noopener">&#9654; 3:18</a></div><p>Con Run se toman los datos. Con Show cursors se ponen dos líneas sobre la señal y se lee el tiempo entre ellas: unos 20 ms, es decir, 50 Hz. Es exacto, pero hay que hacerlo a mano.</p><div class="uno"><figure class="cap"><a href="img/217.webp" target="_blank"><img src="img/217.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Configurar los canales</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=232" target="_blank" rel="noopener">&#9654; 3:52</a></div><p>Clic derecho sobre un canal para borrarlo si no se usa, cambiar su color o su altura (por ejemplo de 32 a 128 píxeles para verlo más grande). Con doble clic sobre la regla se crean marcadores y se ve la distancia entre ellos; también se puede fijar uno como cero.</p><div class="dos"><figure class="cap"><a href="img/258.webp" target="_blank"><img src="img/258.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure><figure class="cap"><a href="img/299.webp" target="_blank"><img src="img/299.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Decodificadores</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Decodificador PWM</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=299" target="_blank" rel="noopener">&#9654; 4:59</a></div><p>Lo más útil son los decodificadores. Se escribe PWM en el buscador, doble clic, y se configura: nombre, color, canal 0 y si es activo en alto o en bajo. Sin cursores, muestra el ciclo útil (49-50 %), el periodo (20 ms) y la frecuencia (49 Hz).</p><p>Al cambiar el programa del micro a un ciclo útil del 10 % y capturar otra vez, el decodificador marca 9,9 %.</p><div class="dos"><figure class="cap"><a href="img/341.webp" target="_blank"><img src="img/341.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure><figure class="cap"><a href="img/382.webp" target="_blank"><img src="img/382.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Decodificador Timing</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=379" target="_blank" rel="noopener">&#9654; 6:19</a></div><p>El decodificador Timing, asociado también al canal 0, mide la duración de cada pulso (en la captura, 2 ms un pulso corto y 10 ms uno largo) y también muestra promedios.</p><div class="uno"><figure class="cap"><a href="img/424.webp" target="_blank"><img src="img/424.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Decodificador UART</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=444" target="_blank" rel="noopener">&#9654; 7:24</a></div><p>Se busca UART y se configura RX en D1, 115200 baudios, 8 bits sin paridad y formato ASCII (o decimal). Debajo de la señal aparece el texto que envía el micro, repetido. El primer dato puede salir mal si la captura empezó a mitad de un byte.</p><div class="dos"><figure class="cap"><a href="img/465.webp" target="_blank"><img src="img/465.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure><figure class="cap"><a href="img/506.webp" target="_blank"><img src="img/506.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Disparo por flanco</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=509" target="_blank" rel="noopener">&#9654; 8:29</a></div><p>En cada canal se puede poner un trigger: que la captura no empiece hasta un flanco de bajada o de subida. Así la captura es más estable; para ver el primer mensaje hay que resetear el micro justo después de dar Run.</p><div class="uno"><figure class="cap"><a href="img/548.webp" target="_blank"><img src="img/548.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.5</span><h3>Otros protocolos</h3><a class="min" href="https://youtu.be/4d1QylkXOSY?t=573" target="_blank" rel="noopener">&#9654; 9:33</a></div><p>La lista de decodificadores es enorme: memorias, sensores, controles remotos e infrarrojo, displays, LEDs RGB WS2812, I2C, SPI y muchos más, útiles para cualquier sistema digital.</p><div class="uno"><figure class="cap"><a href="img/631.webp" target="_blank"><img src="img/631.webp" alt="Primera impresión del analizador lógico USB WeAct con PulseView" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=4d1QylkXOSY" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
