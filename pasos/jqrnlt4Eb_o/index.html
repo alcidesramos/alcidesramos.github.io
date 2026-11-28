@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo mostrar variables en el LCD con sprintf: librerías necesarias, tabla de formatos (%u, %d, %f, %x, %c…), ancho y relleno con ceros para que no queden dígitos residuales, números con signo, flotantes con newlib-nano y direcciones de filas para displays de 4 líneas.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/jqrnlt4Eb_o/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes · Paso a paso">
+  <meta property="og:description" content="Cómo mostrar variables en el LCD con sprintf: librerías necesarias, tabla de formatos (%u, %d, %f, %x, %c…), ancho y relleno con ceros para que no queden dígitos residuales, números con signo, flotantes con newlib-nano y direcciones de filas para displays de 4 líneas.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/jqrnlt4Eb_o/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/jqrnlt4Eb_o/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1><span>sprintf</span> y display LCD</h1>
+    <p class="lead">Clase en vivo del semestre 2026-I. El LCD solo muestra texto, así que las variables numéricas se convierten con sprintf. Se incluyen las librerías, se revisa una tabla con los formatos de printf y se hace un contador que muestra el problema del dígito residual y cómo se corrige con el ancho del campo. Luego se trabaja con números con signo, se agrega un carácter de unidades, se muestran flotantes activando la opción de newlib-nano y se ven las direcciones de las filas para displays de 4 líneas.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=jqrnlt4Eb_o" target="_blank" rel="noopener">&#9654; Ver el video completo (59:54)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/920.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Librería lcd</li><li>Proteus con la Black Pill y un LCD</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Preparar</a><a href="#f2">2 · Enteros</a><a href="#f3">3 · Flotantes</a><a href="#f4">4 · 4 filas</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Preparar</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El LCD solo muestra texto</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=90" target="_blank" rel="noopener">&#9654; 1:30</a></div><p>Lcd_Text recibe una cadena. Para mostrar una variable numérica primero hay que convertirla a texto, y eso lo hace <b>sprintf</b>.</p><div class="uno"><figure class="cap"><a href="img/120.webp" target="_blank"><img src="img/120.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Variables</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=380" target="_blank" rel="noopener">&#9654; 6:20</a></div><p>Se declara un arreglo de caracteres donde sprintf deja el texto y la variable que se va a mostrar.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>char texto[20];
+uint8_t variable = 0;</code></pre></div><div class="uno"><figure class="cap"><a href="img/400.webp" target="_blank"><img src="img/400.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Librerías</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=540" target="_blank" rel="noopener">&#9654; 9:00</a></div><p>Además de lcd.h se incluyen stdio.h (sprintf), string.h, stdint.h y stdlib.h.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#include &quot;lcd.h&quot;
+#include &amp;lt;stdio.h&amp;gt;
+#include &amp;lt;string.h&amp;gt;
+#include &amp;lt;stdint.h&amp;gt;
+#include &amp;lt;stdlib.h&amp;gt;</code></pre></div><div class="uno"><figure class="cap"><a href="img/560.webp" target="_blank"><img src="img/560.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Tabla de formatos</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=700" target="_blank" rel="noopener">&#9654; 11:40</a></div><p><b>%u</b> entero sin signo, <b>%d</b> con signo, <b>%lu</b> y <b>%ld</b> para enteros largos, <b>%o</b> octal, <b>%x</b>/<b>%X</b> hexadecimal, <b>%f</b>/<b>%lf</b> flotantes, <b>%e</b>/<b>%E</b> notación científica y <b>%c</b> un carácter. También hay banderas (-, +, #, 0), ancho y precisión.</p><div class="uno"><figure class="cap"><a href="img/720.webp" target="_blank"><img src="img/720.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Contador en el LCD</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Convertir y mostrar</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=900" target="_blank" rel="noopener">&#9654; 15:00</a></div><p>sprintf escribe la variable en el arreglo y Lcd_Text lo muestra en la fila y columna indicadas.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>sprintf(texto,&quot;%u&quot;,variable);
+Lcd_Text(2, 5, texto);</code></pre></div><div class="uno"><figure class="cap"><a href="img/920.webp" target="_blank"><img src="img/920.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Contar y reiniciar</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=980" target="_blank" rel="noopener">&#9654; 16:20</a></div><p>La variable se incrementa y se reinicia al llegar al límite. Hay que revisar bien la condición: con == se puede saltar el valor esperado y mostrar basura; se corrige con &gt; o con el valor exacto.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>variable++;
+if (variable &amp;gt; 20){
+  variable = 0;
+}
+HAL_Delay(300);</code></pre></div><div class="dos"><figure class="cap"><a href="img/1000.webp" target="_blank"><img src="img/1000.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure><figure class="cap"><a href="img/1330.webp" target="_blank"><img src="img/1330.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>~ y !</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=1300" target="_blank" rel="noopener">&#9654; 21:40</a></div><p>De paso: <b>~</b> niega todos los bits de una variable y <b>!</b> es la negación lógica (verdadero o falso).</p></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>El dígito residual</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=1400" target="_blank" rel="noopener">&#9654; 23:20</a></div><p>Al pasar de 20 a 0 queda un dígito viejo en pantalla, porque el LCD no borra lo que no se reescribe. Se soluciona dando ancho al campo: <b>%2u</b> rellena con espacios y <b>%02u</b> con ceros.</p><div class="uno"><figure class="cap"><a href="img/1440.webp" target="_blank"><img src="img/1440.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Signo, unidades y flotantes</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Números con signo</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=1690" target="_blank" rel="noopener">&#9654; 28:10</a></div><p>Con una variable int8_t que empieza en negativo se usa <b>%3d</b>: el ancho deja espacio para el signo.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>sprintf(texto,&quot;%3d&quot;,variable);</code></pre></div><div class="uno"><figure class="cap"><a href="img/1720.webp" target="_blank"><img src="img/1720.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Agregar unidades</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=1880" target="_blank" rel="noopener">&#9654; 31:20</a></div><p>El texto de unidades puede ir dentro del formato, por ejemplo <b>"%3dv"</b>, o mandarse aparte con Lcd_Chr_Cp, que escribe un carácter en la posición actual.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>sprintf(texto,&quot;%3dv&quot;,variable);
+// ...
+Lcd_Chr_Cp(&#x27;v&#x27;);</code></pre></div><div class="dos"><figure class="cap"><a href="img/1900.webp" target="_blank"><img src="img/1900.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure><figure class="cap"><a href="img/1990.webp" target="_blank"><img src="img/1990.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Flotantes</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=2270" target="_blank" rel="noopener">&#9654; 37:50</a></div><p>Para flotantes se usa %f. Si en el LCD no aparece el número, hay que activarlo en el proyecto.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>sprintf(texto,&quot;contf=%4f&quot;,decimal);
+Lcd_Text(0, 5, texto);</code></pre></div><div class="uno"><figure class="cap"><a href="img/2300.webp" target="_blank"><img src="img/2300.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Activar float con newlib-nano</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=2450" target="_blank" rel="noopener">&#9654; 40:50</a></div><p>En Properties → C/C++ Build → Settings → MCU Settings se marca <b>Use float with printf from newlib-nano</b>.</p><div class="uno"><figure class="cap"><a href="img/2480.webp" target="_blank"><img src="img/2480.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.5</span><h3>Ancho y decimales</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=2540" target="_blank" rel="noopener">&#9654; 42:20</a></div><p>Con <b>%4.2f</b> (o un ancho de 5) se fijan los decimales y se reserva espacio para el signo, así no quedan caracteres residuales cuando el número cambia de tamaño.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>sprintf(texto,&quot;contf=%5.2f&quot;,decimal);
+// ...
+decimal += 0.1;
+if (decimal &amp;gt; 2.9){
+  decimal = -0.8;
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/2560.webp" target="_blank"><img src="img/2560.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Displays de 4 filas</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Direcciones de las filas</h3><a class="min" href="https://youtu.be/jqrnlt4Eb_o?t=2670" target="_blank" rel="noopener">&#9654; 44:30</a></div><p>En lcd.h están las direcciones de las filas: 0x80, 0xC0 y, para la tercera y cuarta, 0x94/0xD4 o 0x90/0xD0 según el display. Se comenta o descomenta la pareja que corresponda.</p><div class="uno"><figure class="cap"><a href="img/2690.webp" target="_blank"><img src="img/2690.webp" alt="Clase 2026-I: uso de sprintf en STM32 con display LCD, formatos de enteros y flotantes" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=jqrnlt4Eb_o" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
