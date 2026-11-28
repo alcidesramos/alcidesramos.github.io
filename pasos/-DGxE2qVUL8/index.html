@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Segunda parte del diseño de la tarjeta de luces con Arduino: pistas curvas, gotas (teardrops), costura de vías, zonas de colocación, y luego la simulación en Proteus programando el Arduino desde Proteus o desde el IDE, con potenciómetro, efectos de luces con un vector y cambio de efecto con interrupción de Timer1.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/-DGxE2qVUL8/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino · Paso a paso">
+  <meta property="og:description" content="Segunda parte del diseño de la tarjeta de luces con Arduino: pistas curvas, gotas (teardrops), costura de vías, zonas de colocación, y luego la simulación en Proteus programando el Arduino desde Proteus o desde el IDE, con potenciómetro, efectos de luces con un vector y cambio de efecto con interrupción de Timer1.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/-DGxE2qVUL8/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/-DGxE2qVUL8/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pcb-proteus">&larr; Volver al curso</a>
+    <span class="etiqueta">// Diseño PCB con Proteus · Paso a paso</span>
+    <h1>PCB en Proteus parte II: <span>diseño y simulación</span></h1>
+    <p class="lead">Se termina el PCB con técnicas que le dan mejor acabado y menos ruido, y se comprueba el diseño simulándolo: el mismo código sirve para la simulación y para la tarjeta real si se programa en el IDE de Arduino y se carga el .hex en Proteus.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=-DGxE2qVUL8" target="_blank" rel="noopener">&#9654; Ver el video completo (65:59)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/2760.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino"></figure>
+    <ul class="materiales"><li>Proteus 8 (ISIS, ARES y VSM)</li><li>Librería de Arduino para Proteus</li><li>IDE de Arduino</li><li>Librería TimerOne</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · PCB</a><a href="#f2">2 · Simulación</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Más técnicas de PCB</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Pistas curvas</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=34" target="_blank" rel="noopener">&#9654; 0:34</a></div><p>Además de los huecos de sujeción, se pueden hacer pistas curvas: al trazar a mano manteniendo Ctrl presionado se le da la curva que se quiera. También, con clic derecho sobre una pista, se ajusta el radio del doblez (hay que ponerlo grande para que se note). Las pistas sin esquinas rectas ayudan a reducir ruido y capacitancias parásitas, además de darle estilo a la tarjeta.</p><div class="uno"><figure class="cap"><a href="img/80.webp" target="_blank"><img src="img/80.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Gotas (teardrops)</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=201" target="_blank" rel="noopener">&#9654; 3:21</a></div><p>En la configuración de teardrops se habilitan las gotas. Como la pista es de 30 th, el ancho de la gota se pone mayor (40 th) y el largo alrededor de 20–30 th. Las uniones pista–pad quedan reforzadas y no se levantan tan fácil al soldar.</p><div class="uno"><figure class="cap"><a href="img/210.webp" target="_blank"><img src="img/210.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Costura de vías</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=302" target="_blank" rel="noopener">&#9654; 5:02</a></div><p>Sobre la zona de tierra, clic derecho y la opción de costura de vías (via stitching): pone vías alrededor del borde de la zona que une las dos caras. También ayuda a eliminar interferencias. El tamaño de los huecos y la separación se pueden configurar.</p><div class="uno"><figure class="cap"><a href="img/310.webp" target="_blank"><img src="img/310.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Rehacer el ruteo y zonas de colocación</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=402" target="_blank" rel="noopener">&#9654; 6:42</a></div><p>Se puede seleccionar qué borrar (solo pistas, solo vías) y volver a correr el autorouter. Con las zonas de colocación (placement room) se define en qué cara y en qué región van ciertos grupos de componentes. Así se personaliza cómo queda la tarjeta.</p><div class="uno"><figure class="cap"><a href="img/510.webp" target="_blank"><img src="img/510.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Simulación con Arduino</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Librería de Arduino</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=603" target="_blank" rel="noopener">&#9654; 10:03</a></div><p>Para simular se copian los archivos de la librería de Arduino para Proteus en la carpeta LIBRARY de Proteus. En el esquemático se pone el Arduino Uno y se conecta al circuito de la tarjeta: el pulsador, el potenciómetro y los LEDs.</p><div class="uno"><figure class="cap"><a href="img/720.webp" target="_blank"><img src="img/720.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Programar desde Proteus</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=807" target="_blank" rel="noopener">&#9654; 13:27</a></div><p>Una opción es programar en el mismo Proteus (Source Code, proyecto para Arduino Uno). Se borra lo que crea por defecto y se escribe como en el IDE: el pulsador en el pin 0 con INPUT_PULLUP, los LEDs en los pines 1 a 19 como salidas, y procedimientos prende y apaga que recorren los pines con un for y un retardo.</p><div class="dos"><figure class="cap"><a href="img/920.webp" target="_blank"><img src="img/920.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure><figure class="cap"><a href="img/1110.webp" target="_blank"><img src="img/1110.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Programar en el IDE de Arduino</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=1305" target="_blank" rel="noopener">&#9654; 21:45</a></div><p>La opción más útil es programar en el IDE de Arduino, porque el mismo código sirve para la tarjeta real. Para encontrar el .hex se define en las preferencias una carpeta fija para la compilación (aquí D:\ARZ\Arduino\hex); al compilar, el .hex queda ahí y se carga en las propiedades del Arduino en Proteus (Program File).</p><div class="dos"><figure class="cap"><a href="img/1420.webp" target="_blank"><img src="img/1420.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure><figure class="cap"><a href="img/1810.webp" target="_blank"><img src="img/1810.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Velocidad con el potenciómetro</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=1702" target="_blank" rel="noopener">&#9654; 28:22</a></div><p>Los procedimientos reciben el retardo como parámetro (unsigned long). En el loop se lee el potenciómetro con analogRead y se calcula demora = codigo * 0.6: al mover el potenciómetro las luces van más rápido o más lento.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Efectos con un vector</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=2227" target="_blank" rel="noopener">&#9654; 37:07</a></div><p>Para hacer muchos efectos fácilmente se guarda en un vector el orden físico de los LEDs (char secuencia[] con los pines en el orden en que están en la tarjeta) y una variable recorre el vector. Así salen efectos de derecha, izquierda, acercar, alejar y cruce, dejando los LEDs prendidos o haciendo un recorrido.</p><div class="uno"><figure class="cap"><a href="img/2760.webp" target="_blank"><img src="img/2760.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.6</span><h3>Cambiar de efecto con Timer1</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=3049" target="_blank" rel="noopener">&#9654; 50:49</a></div><p>El pulsador quedó en el pin 0, que no tiene interrupción externa, así que se usa una interrupción por timer con la librería TimerOne: cada 250 ms se revisa el pulsador; si está presionado pasa al siguiente efecto. Una función refresca() revisa la bandera de cambio para salir del efecto actual sin esperar a que termine. En el loop un switch escoge el efecto.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#include &lt;TimerOne.h&gt;
+
+void timer_int() {
+  if (digitalRead(sw) == 0) {
+    efecto++;
+    if (efecto &gt; 4) efecto = 0;
+    f_cambio = 1;
+  }
+}
+
+// en setup():
+Timer1.initialize(250000);         // dispara cada 250 ms
+Timer1.attachInterrupt(timer_int); // activa la interrupción del timer 1
+
+void loop() {
+  codigo = analogRead(pot);
+  demora = codigo * 0.6;
+  switch (efecto) {
+    case 0: apaga(demora); prende(demora); break;
+    case 1: derecha(demora); izquierda(demora); break;
+    // ... los demás efectos
+  }
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/3660.webp" target="_blank"><img src="img/3660.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure><figure class="cap"><a href="img/3880.webp" target="_blank"><img src="img/3880.webp" alt="Diseño esquemático y PCB en Proteus (parte II): técnicas de PCB y simulación con Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.7</span><h3>Resultado</h3><a class="min" href="https://youtu.be/-DGxE2qVUL8?t=3872" target="_blank" rel="noopener">&#9654; 64:32</a></div><p>El programa usa interrupciones y un vector con el orden de los LEDs; con un solo procedimiento y algunos parámetros controla el tiempo y si los LEDs quedan prendidos o no. El mismo .hex se puede cargar luego en el Arduino real de la tarjeta.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=-DGxE2qVUL8" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
