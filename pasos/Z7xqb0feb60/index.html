@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clase 17: Display 7 segmentos básico en ARM Keil (paso a paso) · Paso a paso · Alcides Ramos Zambrano</title>
+  <title>Clase 16: Display 7 segmentos básico en ARM Keil (paso a paso) · Paso a paso · Alcides Ramos Zambrano</title>
   <meta name="description" content="Al pasar el proyecto del display a Keil µVision, los números 0b… dan error. Se soluciona agregando --gnu en Misc Controls de las opciones de C/C++.">
   <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/Z7xqb0feb60/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Alcides Ramos Zambrano">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:title" content="Clase 17: Display 7 segmentos básico en ARM Keil (paso a paso) · Paso a paso">
+  <meta property="og:title" content="Clase 16: Display 7 segmentos básico en ARM Keil (paso a paso) · Paso a paso">
   <meta property="og:description" content="Al pasar el proyecto del display a Keil µVision, los números 0b… dan error. Se soluciona agregando --gnu en Misc Controls de las opciones de C/C++.">
   <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/Z7xqb0feb60/">
   <meta property="og:image" content="https://i.ytimg.com/vi/Z7xqb0feb60/hqdefault.jpg">
@@ -40,13 +40,13 @@
   <div class="contenedor">
     <a class="volver" href="../../cursos.html#stm32-cubeide">&larr; Volver al curso</a>
     <span class="etiqueta">// Curso STM32 CubeIDE · Paso a paso</span>
-    <h1>Clase 17: Display 7 segmentos en <span>Keil</span> y números binarios</h1>
+    <h1>Clase 16: Display 7 segmentos en <span>Keil</span> y números binarios</h1>
     <p class="lead">Quienes usan un ST-Link clon programan con Keil µVision (MDK-ARM), como vimos en la clase 13. Al llevar a Keil el proyecto del display de 7 segmentos, el compilador ARM no acepta los literales binarios con prefijo 0b y da dos errores. Basta activar las extensiones GNU con la opción --gnu.</p>
     <div class="acciones">
       <a class="btn btn-primario" href="https://www.youtube.com/watch?v=Z7xqb0feb60" target="_blank" rel="noopener">&#9654; Ver el video completo (2:59)</a>
       <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
     </div>
-    <figure class="portada"><img src="img/140.webp" alt="Clase 17: Display 7 segmentos básico en ARM Keil (paso a paso)"></figure>
+    <figure class="portada"><img src="img/140.webp" alt="Clase 16: Display 7 segmentos básico en ARM Keil (paso a paso)"></figure>
     <ul class="materiales"><li>Proyecto del display 7 segmentos (STM32F401 en el video)</li><li>STM32CubeMX</li><li>Keil µVision MDK-ARM</li><li>ST-Link (original o clon)</li></ul>
   </div>
 </header>
@@ -60,7 +60,7 @@ HAL_Delay(600);
 ADP_GPIO_Port-&gt;ODR = 0b01101101;  // binario
 HAL_Delay(600);
 ADP_GPIO_Port-&gt;ODR = 0b01111111;
-HAL_Delay(600);</code></pre></div><div class="uno"><figure class="cap"><a href="img/125.webp" target="_blank"><img src="img/125.webp" alt="Clase 17: Display 7 segmentos básico en ARM Keil (paso a paso)" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>El error con 0b y su solución</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Activar --gnu</h3><a class="min" href="https://youtu.be/Z7xqb0feb60?t=120" target="_blank" rel="noopener">&#9654; 2:00</a></div><ul><li>Al compilar salen 2 errores en las líneas con <code>0b…</code>.</li><li>Clic derecho en el proyecto → <b>Options for Target</b> → pestaña <b>C/C++</b>.</li><li>En <b>Misc Controls</b> escribe <code>--gnu</code> y OK.</li></ul><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>--gnu</code></pre></div><div class="uno"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="Clase 17: Display 7 segmentos básico en ARM Keil (paso a paso)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Compilar y cargar</h3><a class="min" href="https://youtu.be/Z7xqb0feb60?t=150" target="_blank" rel="noopener">&#9654; 2:30</a></div><p>Vuelve a compilar (Rebuild): 0 errores. Ya puedes descargar el programa al micro con Download.</p><div class="uno"><figure class="cap"><a href="img/165.webp" target="_blank"><img src="img/165.webp" alt="Clase 17: Display 7 segmentos básico en ARM Keil (paso a paso)" loading="lazy"></a></figure></div></article></div></section></main>
+HAL_Delay(600);</code></pre></div><div class="uno"><figure class="cap"><a href="img/125.webp" target="_blank"><img src="img/125.webp" alt="Clase 16: Display 7 segmentos básico en ARM Keil (paso a paso)" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>El error con 0b y su solución</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Activar --gnu</h3><a class="min" href="https://youtu.be/Z7xqb0feb60?t=120" target="_blank" rel="noopener">&#9654; 2:00</a></div><ul><li>Al compilar salen 2 errores en las líneas con <code>0b…</code>.</li><li>Clic derecho en el proyecto → <b>Options for Target</b> → pestaña <b>C/C++</b>.</li><li>En <b>Misc Controls</b> escribe <code>--gnu</code> y OK.</li></ul><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>--gnu</code></pre></div><div class="uno"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="Clase 16: Display 7 segmentos básico en ARM Keil (paso a paso)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Compilar y cargar</h3><a class="min" href="https://youtu.be/Z7xqb0feb60?t=150" target="_blank" rel="noopener">&#9654; 2:30</a></div><p>Vuelve a compilar (Rebuild): 0 errores. Ya puedes descargar el programa al micro con Download.</p><div class="uno"><figure class="cap"><a href="img/165.webp" target="_blank"><img src="img/165.webp" alt="Clase 16: Display 7 segmentos básico en ARM Keil (paso a paso)" loading="lazy"></a></figure></div></article></div></section></main>
 
 <footer>
   <div class="contenedor">

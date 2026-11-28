@@ -41,13 +41,13 @@
     <a class="volver" href="../../cursos.html#stm32-cubeide">&larr; Volver al curso</a>
     <span class="etiqueta">// Curso STM32 CubeIDE · Paso a paso</span>
     <h1>Curva característica de un <span>motor DC</span></h1>
-    <p class="lead">Continuación de la clase 68. Para identificar el motor (y luego hacerle un PID o control difuso) hay que registrar cómo sube su velocidad desde que arranca. HAL_Delay no es exacto (100 ms salen 101 ms), así que se crea un retardo con el TIM5 de 32 bits contando microsegundos y se cambia el toggle de HAL por el registro ODR. El motor es rápido, así que no se puede enviar cada dato: se guardan en un buffer a 500 µs y, al terminar, se mandan por la UART a un programa en LabVIEW que dibuja la curva.</p>
+    <p class="lead">Continuación de la clase 69. Para identificar el motor (y luego hacerle un PID o control difuso) hay que registrar cómo sube su velocidad desde que arranca. HAL_Delay no es exacto (100 ms salen 101 ms), así que se crea un retardo con el TIM5 de 32 bits contando microsegundos y se cambia el toggle de HAL por el registro ODR. El motor es rápido, así que no se puede enviar cada dato: se guardan en un buffer a 500 µs y, al terminar, se mandan por la UART a un programa en LabVIEW que dibuja la curva.</p>
     <div class="acciones">
       <a class="btn btn-primario" href="https://www.youtube.com/watch?v=AtF293UuzXk" target="_blank" rel="noopener">&#9654; Ver el video completo (25:19)</a>
       <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
     </div>
     <figure class="portada"><img src="img/1290.webp" alt="Curva característica de un motor DC con STM32: muestreo preciso y buffer"></figure>
-    <ul class="materiales"><li>Montaje de la clase 68: Black Pill, motor con encoder, L298 y fuente de 12 V</li><li>Analizador lógico u osciloscopio en PC13 para medir el periodo de muestreo</li><li>LabVIEW (programa VELOCIDAD.vi) o Hercules</li><li>Excel o MATLAB para procesar los datos</li><li>Librerías Frecuencia, PWM, uart_int_idle_dma y delays</li></ul>
+    <ul class="materiales"><li>Montaje de la clase 69: Black Pill, motor con encoder, L298 y fuente de 12 V</li><li>Analizador lógico u osciloscopio en PC13 para medir el periodo de muestreo</li><li>LabVIEW (programa VELOCIDAD.vi) o Hercules</li><li>Excel o MATLAB para procesar los datos</li><li>Librerías Frecuencia, PWM, uart_int_idle_dma y delays</li></ul>
   </div>
 </header>
 

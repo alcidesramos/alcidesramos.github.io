@@ -270,7 +270,7 @@ const CURSOS = {
 },
 {
 "id": "Z7xqb0feb60",
-"n": 17,
+"n": 16,
 "t": "Display 7 segmentos basico. En ARM Keil",
 "d": "Muestra como sacar informacion por un puerto del stm32 usando registrOS, forma basica, USANDO ARM KEIL. VIDEO EN STM32CUBEID: codigo base.",
 "c": [
@@ -279,7 +279,7 @@ const CURSOS = {
 },
 {
 "id": "M_7bO_o8YBg",
-"n": 18,
+"n": 17,
 "t": "Utilizacion del modo atomico, debugger, aplicacion operaciones logicas",
 "d": "Muestra como iniciar el debbuger parte basica, el DWT o timer para debugGer , como cargar optimamente en modo atomico los puertos y usode operadores l.",
 "c": [
@@ -288,7 +288,7 @@ const CURSOS = {
 },
 {
 "id": "e7Azd2d44y8",
-"n": 19,
+"n": 18,
 "t": "Procedimientos en C++",
 "d": "Muestra la imporetancia de los procedimientos y su aplicacion usando los conceptos de videos anteriores. Software Display.",
 "c": [
@@ -298,7 +298,7 @@ const CURSOS = {
 },
 {
 "id": "ZEHMxvsadJE",
-"n": 20,
+"n": 19,
 "t": "Retardo us y Melodias",
 "d": "Muestra como usar en los cortex m3 hacia arriba el DWT timer para crear retardos de microsegundos, y ser usado en melodias, o crear musica. vi.",
 "c": [
@@ -307,7 +307,7 @@ const CURSOS = {
 },
 {
 "id": "xssSKv_D0X0",
-"n": 21,
+"n": 20,
 "t": "Multiplexacion basica siete segmentos",
 "d": "Muestra varios procedimientos y formas de usar dispaly 7 segmentos anodo o catodo de forma de multiplexado.",
 "c": [
@@ -316,7 +316,7 @@ const CURSOS = {
 },
 {
 "id": "TJOIynTbkkE",
-"n": 22,
+"n": 21,
 "t": "Como programar usando un ST-Link v2 clone",
 "d": "Muestra como usar la aplicacion st link utility, para progreamar los stm32 con una prograamdor clone que no reconoce el stm32 programmer. link descarg.",
 "c": [
@@ -325,28 +325,28 @@ const CURSOS = {
 },
 {
 "id": "fU91BdXKDTk",
-"n": 23,
+"n": 22,
 "t": "Como clonar una STM32 y como proteger para que no sea clonada",
 "d": "Muestra como proteger una STM32 para que no sea clonada, y a la vez como clonarla.",
 "c": []
 },
 {
 "id": "MelYm8cF-wo",
-"n": 24,
+"n": 23,
 "t": "Salidas en modo open drain",
 "d": "Muestra cuando y porque usar salidas en stm32 en modo open drain o drenaje abierto.",
 "c": []
 },
 {
 "id": "7CLHe79vkFM",
-"n": 25,
+"n": 24,
 "t": "Entradas parte 1 (pines compatibles a 5v",
 "d": "Muestra como saber que pines del STM32 utilizado es compatible a 5V.",
 "c": []
 },
 {
 "id": "koAL3AjbL0c",
-"n": 26,
+"n": 25,
 "t": "Entradas parte 2 (lectura modo registro, resistencia pull up, pull down",
 "d": "",
 "c": [
@@ -400,7 +400,7 @@ const CURSOS = {
 },
 {
 "id": "-N8x8kr3qJ0",
-"n": 30,
+"n": 31,
 "t": "Creacion de liberias, liberias personalizadas",
 "d": "Muestra como crear las liberrias en stm32cubeide y persoibnalizarlas, esta basado en las distintas funciones d eretardos creadas en el video anetrior.",
 "c": [
@@ -416,7 +416,7 @@ const CURSOS = {
 },
 {
 "id": "sQj5jzdXpTI",
-"n": 31,
+"n": 32,
 "t": "Librerias LCD alfanumerico y personalizacion de caracteres",
 "d": "Librerias para manejar un LCD alfanumerico y personalizar caracteres.",
 "c": [
@@ -425,7 +425,7 @@ const CURSOS = {
 },
 {
 "id": "K69uY1soHrY",
-"n": 32,
+"n": 33,
 "t": "Librerias LCD alfanumerico por I2C",
 "d": "Librerias para manejar un LCD alfanumerico POR I2C y personalizar caracteres.",
 "c": [
@@ -434,7 +434,7 @@ const CURSOS = {
 },
 {
 "id": "jgcakY53md4",
-"n": 32,
+"n": 34,
 "t": "Usando sprintf",
 "d": "Muestra la versalitidad de sprintf, y como confugurarla en stm32fcubeid.",
 "c": [
@@ -443,7 +443,7 @@ const CURSOS = {
 },
 {
 "id": "zyFbWRB-88g",
-"n": 33,
+"n": 35,
 "t": "Transmision serial, UART, simulacion en Proteus, puerto com por bluetooth",
 "d": "Muestra como simular en proteus la transmision serial y conecrar virtualmemnte y externamente con otros dispositivos, por ejemplo bluetooth en el celu.",
 "c": [
@@ -452,7 +452,7 @@ const CURSOS = {
 },
 {
 "id": "QEHZNhDdti0",
-"n": 34,
+"n": 36,
 "t": "Comunicacion UART USB o USB directo con USB CDC y un pc",
 "d": "Muestra las formas de comunicarse serialmente con un pc y un STM32 usando un cable usb uart o directamente con el micro creando un USB CDC Lin.",
 "c": [
@@ -461,7 +461,7 @@ const CURSOS = {
 },
 {
 "id": "kgEUfcMg8yI",
-"n": 35,
+"n": 37,
 "t": "Asociar printf a un puerto serial",
 "d": "Muestra como asociar la función printf a cualquier puerto serial o uart d ela stm32, facilitando la comunicación.",
 "c": [
@@ -470,7 +470,7 @@ const CURSOS = {
 },
 {
 "id": "d38wJ9uumX4",
-"n": 36,
+"n": 38,
 "t": "Asociar printf a un puerto serial CDC por USB",
 "d": "Muetsra como asociar la funcion sprintf a un puerto serial USB , usando la clase CDC Driver DCD.",
 "c": [
@@ -479,7 +479,7 @@ const CURSOS = {
 },
 {
 "id": "Vo_gwdFRIAU",
-"n": 37,
+"n": 39,
 "t": "Manejo del modulo ADC",
 "d": "Muestra como aquirir señales con el ADC y enviarlas a un LCD o puerto serial. CORRECCION: En el minuto 15.18 poner Number Discontinues conversion=1.",
 "c": [
@@ -488,7 +488,7 @@ const CURSOS = {
 },
 {
 "id": "eg230lqdZYQ",
-"n": 38,
+"n": 40,
 "t": "Protocolo onewire sensor DS18B20",
 "d": "Muestra liberuias optimizadas que permite simular a 16Mhz el sensor Ds18B20 en proteus en la blue pill y black pill, ademas de forma fisica.",
 "c": [
@@ -497,7 +497,7 @@ const CURSOS = {
 },
 {
 "id": "wYdas21XvCU",
-"n": 39,
+"n": 41,
 "t": "Recepcion de ordenes serial bloqueante basica parte1",
 "d": "Muestra los principuios basicos de la recepcion serial en un stm32.",
 "c": [
@@ -506,7 +506,7 @@ const CURSOS = {
 },
 {
 "id": "68gpsYp_N_g",
-"n": 40,
+"n": 42,
 "t": "Recepcion de ordenes serial bloqueante compuesta parte2",
 "d": "Muestra la forma de mandar tramas compuestas y controlar motores, led,etc por puerto serial.",
 "c": [
@@ -515,14 +515,14 @@ const CURSOS = {
 },
 {
 "id": "b4xlHciLDy0",
-"n": 41,
+"n": 43,
 "t": "Recepcion de ordenes serial compuesta por bluetooth parte3",
 "d": "Muestra como controlar la clase 40 dese una aplicacion bluettoht. Link de la apk.",
 "c": []
 },
 {
 "id": "I0jY57uoJws",
-"n": 42,
+"n": 44,
 "t": "Recepcion de ordenes serial compuesta con LabVIEW parte3",
 "d": "Muetsra como utilizar labview para controla un mortor y 2 leds por ordenes seriales.",
 "c": [
@@ -531,7 +531,7 @@ const CURSOS = {
 },
 {
 "id": "SLje9-u3y-8",
-"n": 43,
+"n": 45,
 "t": "Transmision serial en el micro, recepcion en LabVIEW",
 "d": "Muestra como monitorear variibales analogas y digitles desde labview comunicandose serialmente por uart ocn el stm32.",
 "c": [
@@ -540,7 +540,7 @@ const CURSOS = {
 },
 {
 "id": "0UP6U24F8wQ",
-"n": 44,
+"n": 46,
 "t": "Transmision serial en el micro, recepcion bluetooth en el celular",
 "d": "Muestra como usar la aplicacion bluetooth electronics para monitorear variables analogas y digitales en el celular.",
 "c": [
@@ -550,7 +550,7 @@ const CURSOS = {
 },
 {
 "id": "hNp0Ox3xM5Y",
-"n": 45,
+"n": 47,
 "t": "Librerias PWM para control de motores DC",
 "d": "Muestra como mediante labview y usando pwm en el stm32 controla velocidad de un motor DC con Liberrias.",
 "c": [
@@ -559,7 +559,7 @@ const CURSOS = {
 },
 {
 "id": "rRhuqXGphNQ",
-"n": 46,
+"n": 48,
 "t": "Librerias para manejo de servomotores",
 "d": "Muestra la forma de manejar servomotores en coinjunto de motres dc en STM32.",
 "c": [
@@ -568,7 +568,7 @@ const CURSOS = {
 },
 {
 "id": "WK3SbQReKoU",
-"n": 46,
+"n": 49,
 "t": "Libreria para MAX6675, leyendo termocupla tipo k",
 "d": "Muestra como leer termocuplas tipo K con stm32.",
 "c": [
@@ -577,7 +577,7 @@ const CURSOS = {
 },
 {
 "id": "PhBGB6bl7OI",
-"n": 47,
+"n": 50,
 "t": "Libreria para el sensor DHT11 t DHT22, lectura de humedad y temperatura",
 "d": "Muestra colo leer el sensor DHT11 con STM32. se anexa librería también para el DHT22.",
 "c": [
@@ -586,7 +586,7 @@ const CURSOS = {
 },
 {
 "id": "lklmy5J5Mu8",
-"n": 48,
+"n": 51,
 "t": "Uso de uwtick; en sensores de lectura lenta",
 "d": "Muestra como mantener la transmision serial rapida pero la lectura lenta en un sensor de muestreo lento como el ds18b10 o el dht11.",
 "c": [
@@ -595,7 +595,7 @@ const CURSOS = {
 },
 {
 "id": "vdFJXLNfD7I",
-"n": 49,
+"n": 52,
 "t": "Libreria para el modulo de celda de carga HX711",
 "d": "Muetsra como usar el HX711 con un STM32, tarado y calibracion d ela balanza.",
 "c": [
@@ -604,7 +604,7 @@ const CURSOS = {
 },
 {
 "id": "MntCemT7YHA",
-"n": 50,
+"n": 53,
 "t": "Medicion de distancia con ultrasonido, sensor HC-SR04",
 "d": "Muestra mis lberrias para medir distancia con uno o varios sensores de distancia HC SR04.",
 "c": [
@@ -613,7 +613,7 @@ const CURSOS = {
 },
 {
 "id": "b7dsZupTLCs",
-"n": 51,
+"n": 54,
 "t": "Comunicacion full duplex USB serial (CDC",
 "d": "Muetsra como crear un cable usb serial para crear u n puerto con en windows y trabajar con el stm32 Drive en el pc.",
 "c": [
@@ -622,7 +622,7 @@ const CURSOS = {
 },
 {
 "id": "quEk1ARAXdU",
-"n": 53,
+"n": 55,
 "t": "Librerias sensor luz ambiente BH1750",
 "d": "Muestra la forme de como leer el sensor de luz ambiente BH1750.",
 "c": [
@@ -631,7 +631,7 @@ const CURSOS = {
 },
 {
 "id": "TJsRb2wzBWU",
-"n": 54,
+"n": 56,
 "t": "Utilizando librerias de terceros, leyendo el sensor BMP280",
 "d": "Muetsra como adaptar librerias de terceros a nuestro codigo, utilizando librerias del sensor de presion y temperatura bmp280.",
 "c": [
@@ -640,7 +640,7 @@ const CURSOS = {
 },
 {
 "id": "iAjoO6wVtHE",
-"n": 55,
+"n": 57,
 "t": "ADC blue pill, sin DMA y con DMA",
 "d": "Muestra las formas de simular en proteus al ADC de la blue pill, e introduce en el uso del DMA con el ADC.",
 "c": [
@@ -649,7 +649,7 @@ const CURSOS = {
 },
 {
 "id": "6SVWePDSimA",
-"n": 56,
+"n": 58,
 "t": "ADC black pill, con DMA",
 "d": "Muestra como usar con la blackpill el ADC en modo DMA, y comprueba que proteus no lo simula pero que fisicamente si fucniona.",
 "c": [
@@ -672,7 +672,7 @@ const CURSOS = {
 },
 {
 "id": "4rMFj_xjB2M",
-"n": 57,
+"n": 59,
 "t": "Libreria para teclado matricial",
 "d": "Muestra la forma básica de utilizar el stm32 con un teclado matricIal.",
 "c": [
@@ -718,7 +718,7 @@ const CURSOS = {
 },
 {
 "id": "Ey0ybpPyvrY",
-"n": 58,
+"n": 60,
 "t": "Captura multiples teclas de un teclado matricial",
 "d": "Muestra como capturar multiples teclas de un teclado matricial usando maquinas de estado.",
 "c": [
@@ -727,7 +727,7 @@ const CURSOS = {
 },
 {
 "id": "bjGXxe3NKuY",
-"n": 60,
+"n": 61,
 "t": "Lectura de sensores optico reflectivo parte 2. Calibracion y normalizacion",
 "d": "Muestra la forma de calibrar y normalizar sensores opticos reflectivos QTR.",
 "c": [
@@ -736,7 +736,7 @@ const CURSOS = {
 },
 {
 "id": "1u2D-o4vnkU",
-"n": 61,
+"n": 62,
 "t": "Leyendo el sensor de temperatura interno de un STM32",
 "d": "Muestra la forma de leer la temperatura interna del micro usando el sensor de temperatura interno. Código.",
 "c": [
@@ -759,7 +759,7 @@ const CURSOS = {
 },
 {
 "id": "pOJnhdfs8QI",
-"n": 62,
+"n": 63,
 "t": "Programando desde Matlab parte i. Instalacion librerias",
 "d": "Muestra que configurar, y descargar para programar los stm32 desde simulink. Link.",
 "c": [
@@ -768,7 +768,7 @@ const CURSOS = {
 },
 {
 "id": "pGZVnWD4wnw",
-"n": 63,
+"n": 64,
 "t": "Programando desde Matlab parte 2. Simulacion en Proteus",
 "d": "Muestra como compilar un STM32 en simulink y hacer el .hex para simularlo en proteus.",
 "c": [
@@ -777,7 +777,7 @@ const CURSOS = {
 },
 {
 "id": "6YMDPgMlVKA",
-"n": 64,
+"n": 65,
 "t": "Programando desde Matlab parte 3. Programacion ST-Link v2, blackpill",
 "d": "Muestra como cargar a la black pill el codigo generado desde matlab de forma directa.",
 "c": [
@@ -793,7 +793,7 @@ const CURSOS = {
 },
 {
 "id": "L7C5vnJaCzw",
-"n": 65,
+"n": 66,
 "t": "Librerias para el sensor LIDAR tof vl53l0x",
 "d": "Muetsra como usar la api de STM32 para manejar el lidar VL53L0X o sensor TOF.",
 "c": [
@@ -802,7 +802,7 @@ const CURSOS = {
 },
 {
 "id": "u5OX_Bn2E5c",
-"n": 66,
+"n": 67,
 "t": "Modulo MP3 dfplayer mis librerias",
 "d": "Librerias para manejar el modulo dfplayer mini, con stm32.",
 "c": [
@@ -898,7 +898,7 @@ const CURSOS = {
 },
 {
 "id": "Ai_5vWR4Lu0",
-"n": 67,
+"n": 68,
 "t": "Leyendo frecuencia, modulo input capture",
 "d": "Muestra como leer la frecuencia usando el modulo input capture.",
 "c": [
@@ -914,7 +914,7 @@ const CURSOS = {
 },
 {
 "id": "_Y3TWzz4Rl8",
-"n": 68,
+"n": 69,
 "t": "Generacion de señal PWM, control por set point motor DC, lectura de frecuencia",
 "d": "Muestra como configurar en un STM32 el modulo PWM, como amndar el set point por el puerto serial y leer la frecuancia o velocidad del motor en tiempo.",
 "c": [
@@ -923,7 +923,7 @@ const CURSOS = {
 },
 {
 "id": "BHjCjlnqA14",
-"n": 69,
+"n": 70,
 "t": "Librerias del modulo RFID RC522, algoritmo hash",
 "d": "Muestra como leer, el modulo RFID RC522, y el uso del algoritmo HASH.",
 "c": [
@@ -939,7 +939,7 @@ const CURSOS = {
 },
 {
 "id": "Cl_z5PCziOg",
-"n": 70,
+"n": 71,
 "t": "Uso del reloj de tiempo real (rtc) en un STM32",
 "d": "Muestra como usar el RTC interno del stm32.",
 "c": [
@@ -948,7 +948,7 @@ const CURSOS = {
 },
 {
 "id": "AtF293UuzXk",
-"n": 71,
+"n": 72,
 "t": "Obtencion de la curva caracteristica de un motor DC",
 "d": "Muestra como obtenr con labview la curva caracteristica de un motor DC. Video anterior.",
 "c": [
@@ -957,7 +957,7 @@ const CURSOS = {
 },
 {
 "id": "KwBnyPYx2G4",
-"n": 72,
+"n": 73,
 "t": "Pasar librerias de Arduino a STM32 , sensor sn0575 (rainfall dfobot",
 "d": "Muestra como pasa una libraria de arduino a stm32 tomando como referencia el sensor rainfall de DFRobot sen0575.",
 "c": []
@@ -971,7 +971,7 @@ const CURSOS = {
 },
 {
 "id": "SycUOxjMXYg",
-"n": 73,
+"n": 74,
 "t": "Clase virtual, macros con #define para manejo facil de pines in/out",
 "d": "Muestra como, usar #define y concatenacion, para manejar de forma mas sensoclla encender, apagar, titilar o leeer poines dela STM32.",
 "c": [
@@ -980,7 +980,7 @@ const CURSOS = {
 },
 {
 "id": "8pQGQzPtD6I",
-"n": 74,
+"n": 75,
 "t": "Librerias de manejo de memoria SD",
 "d": "De memoria Muestra como cerar archivos y manejar una memorisa sd con stm32. imagen d ela memoria.",
 "c": [
@@ -990,7 +990,7 @@ const CURSOS = {
 },
 {
 "id": "RTduyquKRUg",
-"n": 75,
+"n": 76,
 "t": "Librerias control de motores paso paso. Usando LabVIEW",
 "d": "Muestra como usar mis librerias de motor paso paso, para stm32, usando interrupicones y control por puerto serial con Labview.",
 "c": [
@@ -999,7 +999,7 @@ const CURSOS = {
 },
 {
 "id": "UAOsjI5nFkk",
-"n": 76,
+"n": 77,
 "t": "Actualizacion de mis librerias para PWM",
 "d": "Muestra una manera mas eficiente la forma de crear y manipualr los PWM en STM32.",
 "c": [
@@ -1008,7 +1008,7 @@ const CURSOS = {
 },
 {
 "id": "asDO2njMwG8",
-"n": 77,
+"n": 78,
 "t": "Actualizacion de mis librerias para servos",
 "d": "Muestra una manera mas eficiente la forma de crear y manipualr los SERVO MOTORES en STM32.",
 "c": [
@@ -1017,7 +1017,7 @@ const CURSOS = {
 },
 {
 "id": "7zoeQ-XShOg",
-"n": 78,
+"n": 79,
 "t": "Usando timers para trabajar al tiempo servomotores y motores DC",
 "d": "Muestra como usar mis librerias de servomotores y de PWM al mismo tiempo, de forma independiente, o combinadas.",
 "c": [
@@ -1026,7 +1026,7 @@ const CURSOS = {
 },
 {
 "id": "OcdkTpU6GmQ",
-"n": 79,
+"n": 80,
 "t": "Deteccion de color con el sensor tcs3200",
 "d": "Muestra como leer colores, usando timers, y el sensor tcs3200 con interrupciones. en un STM32.",
 "c": [
@@ -1036,7 +1036,7 @@ const CURSOS = {
 },
 {
 "id": "NxSnFYu-k6s",
-"n": 80,
+"n": 81,
 "t": "Librerias leds ws2812b, neopixel. PWM DMA",
 "d": "Muestra como manejar led ws2812 con stm32, usando PWM y DMA.",
 "c": [
@@ -1052,14 +1052,14 @@ const CURSOS = {
 },
 {
 "id": "-oE1FX3SCN8",
-"n": 84,
+"n": 83,
 "t": "DT-06 y virtuino, introduccion",
 "d": "Muestra como conectar virtuino al DT-06.",
 "c": []
 },
 {
 "id": "myJMi4sRYOM",
-"n": 85,
+"n": 84,
 "t": "Introduccion a la interrupci0nes. Timers",
 "d": "Se explica que son las interrupciones, y como se configura en un STM32, usando timers.",
 "c": [
@@ -1068,7 +1068,7 @@ const CURSOS = {
 },
 {
 "id": "0oDkrxaSYMU",
-"n": 86,
+"n": 85,
 "t": "Introduccion a la interrupci0nes. Int por flancos exti",
 "d": "Muestra como activar la interrupción por flanco en los STM32.",
 "c": [
@@ -1077,7 +1077,7 @@ const CURSOS = {
 },
 {
 "id": "Hdnlx21OF2M",
-"n": 87,
+"n": 86,
 "t": "Interrupcion serial por DMA y IDLE inline detect",
 "d": "Muestra como usar en STM32 la interrupción serial idle inline detect con DMA.",
 "c": [
@@ -1086,7 +1086,7 @@ const CURSOS = {
 },
 {
 "id": "Q_8Y-9CoQ28",
-"n": 88,
+"n": 87,
 "t": "Interrupcion modulo input capture. Medicion de frecuencia. Lib actualizadas",
 "d": "Muestra como usar mis librerías para medir frecuencia en un stm32 y el modulo input captura.",
 "c": [
@@ -1095,7 +1095,7 @@ const CURSOS = {
 },
 {
 "id": "5sf4najxnZE",
-"n": 89,
+"n": 88,
 "t": "Interrupcion modulo input capture. Lecturas de puslos PWM",
 "d": "Muestra como leer señales PWM con el modulo input capture.",
 "c": [
@@ -1104,7 +1104,7 @@ const CURSOS = {
 },
 {
 "id": "aTIna86uvSY",
-"n": 90,
+"n": 89,
 "t": "Interrupcion modulo input capture. Lecturas sensor ultrasonico SFR04",
 "d": "Muestra como usar el modulo input capture para leer varios sensores ultrasónicos sfr04 al tiempo.",
 "c": [
@@ -1113,7 +1113,7 @@ const CURSOS = {
 },
 {
 "id": "wr8bERStB18",
-"n": 91,
+"n": 90,
 "t": "DT-06 monitoreo wifi con el celular y la app virtuino",
 "d": "Muestra como monitorear con el celular por WIFI una variables análoga y una digital con el STM3232, utilizando el modulo dt-06 y la aplicación virtuin.",
 "c": [
@@ -1122,7 +1122,7 @@ const CURSOS = {
 },
 {
 "id": "xxtGwx7lNqs",
-"n": 92,
+"n": 91,
 "t": "DT-06 monitoreo wifi LabVIEW TCP cliente",
 "d": "Muestra como monitorear con Labview datos enviados desde el stm32 usando el modulo WIFI DT-06.",
 "c": [
@@ -1131,7 +1131,7 @@ const CURSOS = {
 },
 {
 "id": "fwqgzvHZUZs",
-"n": 93,
+"n": 92,
 "t": "DT-06 control y monitoreo por wifi app virtuino",
 "d": "Muestra como, con un STM32 monitorear y controlar por WIFi usando la aplicación virtuino.",
 "c": [
@@ -1140,7 +1140,7 @@ const CURSOS = {
 },
 {
 "id": "7MSqoRguaTw",
-"n": 94,
+"n": 93,
 "t": "DT-06 control y monitoreo por wifi con LabVIEW",
 "d": "Muestra como controlar y monitorear con un stm32 con wifi y labview usando el DT-06.",
 "c": [
@@ -1149,7 +1149,7 @@ const CURSOS = {
 },
 {
 "id": "1uXE1RQ3aLg",
-"n": 96,
+"n": 94,
 "t": "DT-06 conexion IoT a Ubidots , transmison, recepcion y eventos",
 "d": "Muestra como hacer una aplicación Iot con STM32, el mopdulo DT-06 y ubidots.",
 "c": [
@@ -1165,7 +1165,7 @@ const CURSOS = {
 },
 {
 "id": "aKhONgyseOc",
-"n": 97,
+"n": 95,
 "t": "Modos de bajo consumo",
 "d": "Muestra como usar y cuanto se ahorra el uso de los modos de bajo consumo en un stm32.",
 "c": [
@@ -1174,7 +1174,7 @@ const CURSOS = {
 },
 {
 "id": "q8DNjBJKE4I",
-"n": 98,
+"n": 96,
 "t": "Dimmer AC, control de energia cargas AC. Cruce por cero",
 "d": "Muestra toda la teoría, diseño y programación de un sistema de detección de cruce por cero y control de una carga ac , simulado e implementado en dos.",
 "c": [
@@ -1183,21 +1183,21 @@ const CURSOS = {
 },
 {
 "id": "1AZdg1SNhoM",
-"n": 100,
+"n": 97,
 "t": "Crea tus propias fuentes y tipos de letras en pantallas OLED",
 "d": "Muestro como usando el software GLCD Font Creator de Mikroe, crear fuentes propias en pantalla oled.",
 "c": []
 },
 {
 "id": "Z5W8TQkbXdw",
-"n": 101,
+"n": 98,
 "t": "Imagenes y figuras en pantalla OLED, actualizacion de mis librerias",
 "d": "Actualización de mis librerías para OLED, y uso para mostrar figuras y dibujos.",
 "c": []
 },
 {
 "id": "zPzmOXfuAHU",
-"n": 102,
+"n": 99,
 "t": "Lleva tu STM32 a otro nivel, como activar librerias CMSIS-DSP",
 "d": "Muestra como integrar las librerias de DSP CMSIS en un stm32 en stm32cubeide.",
 "c": [
@@ -1206,7 +1206,7 @@ const CURSOS = {
 },
 {
 "id": "Y5VBNk57PMU",
-"n": 102,
+"n": 100,
 "t": "Dimmer AC, control de carga AC mediante comandos seriales",
 "d": "Es una extensión de mi video de dimmer ac, ahora con carga serial.",
 "c": [
@@ -1215,7 +1215,7 @@ const CURSOS = {
 },
 {
 "id": "tDukbk2AOGI",
-"n": 103,
+"n": 101,
 "t": "Actualizacion de mis librerias recepcion serial DMA inline detect",
 "d": "Muestra como usar múltiples interrupciones USART por inline detect y DMA Actualice e manejo de errores subí nuevo código, se debe en el archivo UARTRX.",
 "c": [
@@ -1225,7 +1225,7 @@ const CURSOS = {
 },
 {
 "id": "Yszss6jJBV4",
-"n": 104,
+"n": 102,
 "t": "Detectando colores con el sensor tcs34725",
 "d": "Muestra como leer colores con el sensor tcs34725 por i2c y un STM32, blackpill.",
 "c": [
@@ -1234,7 +1234,7 @@ const CURSOS = {
 },
 {
 "id": "ce3ox2ddzgg",
-"n": 105,
+"n": 103,
 "t": "Obtener posición y velocidad de varios encoders de cuadratura, sin librerías",
 "d": "Muestra como leer posición y velocidad de varios encoders de cuadratura sin el uso de librerías.",
 "c": [
@@ -1243,14 +1243,14 @@ const CURSOS = {
 },
 {
 "id": "DWjEvugn_z8",
-"n": 106,
+"n": 104,
 "t": "Mis librerías para manejo de varios encoders de cuadratura",
 "d": "Muestra como usar mis librerías para el fácil manejo de varios encoders de cuadratura con stm32.",
 "c": []
 },
 {
 "id": "lHRaJMYxCW8",
-"n": 107,
+"n": 105,
 "t": "Mis librerías para leer datos desde un GPS",
 "d": "Muestra como leer datos asociados a un GPS.",
 "c": [
@@ -1259,7 +1259,7 @@ const CURSOS = {
 },
 {
 "id": "TLEC9x1Kw7k",
-"n": 108,
+"n": 106,
 "t": "Mis librerías para manejo de pantallas HMI Nextion con STM32",
 "d": "Muestra como interactuar con las pantallas Nextion y los stm32 charla.",
 "c": [
@@ -1268,7 +1268,7 @@ const CURSOS = {
 },
 {
 "id": "n8xlfLVfal4",
-"n": 109,
+"n": 107,
 "t": "Leyendo presion con el sensor hx710",
 "d": "Muestra como usar el hx710 para leer un sensor de presión.",
 "c": [
@@ -1278,7 +1278,7 @@ const CURSOS = {
 },
 {
 "id": "sBJaIXppxIA",
-"n": 110,
+"n": 108,
 "t": "Guardando datos en la memoria flash interna",
 "d": "Muestra como guardar datos en la memoria flash interna y los cuidados a tener en cuenta.",
 "c": [
@@ -1324,7 +1324,7 @@ const CURSOS = {
 },
 {
 "id": "vybuO7JDNUk",
-"n": 112,
+"n": 111,
 "t": "Conceptos basicos fuente conmutada con STM32 lazo abierto",
 "d": "Muestra como controlar con un Stm32 una fuente conmutada BUCK a lazo abierto.",
 "c": [
@@ -1335,7 +1335,7 @@ const CURSOS = {
 },
 {
 "id": "f2-Re_lqEPY",
-"n": 113,
+"n": 112,
 "t": "Conceptos basicos fuente conmutada con STM32 lazo cerrado. PID en STM32",
 "d": "Muestra mis Liberarías PID aplicada a una fuente conmutada.",
 "c": [
@@ -1346,7 +1346,7 @@ const CURSOS = {
 },
 {
 "id": "NRudNTw0RFM",
-"n": 114,
+"n": 113,
 "t": "Capitulo 1 control motor DC. Control a lazo abierto",
 "d": "Muestra como controlar la velocidad de un motor dc a lazo abierto Explicacion detallada librerias de PWM y Frecuencia.",
 "c": [
@@ -1357,7 +1357,7 @@ const CURSOS = {
 },
 {
 "id": "Chyq1VGmcv8",
-"n": 115,
+"n": 114,
 "t": "Capitulo 2 control motor DC. Tiempo de muestreo del sistema de control",
 "d": "Muestra como seleccionar y establecer un tiempo de muestreo preciso en el sistema de control.",
 "c": [
@@ -1368,7 +1368,7 @@ const CURSOS = {
 },
 {
 "id": "twqMAYntxLo",
-"n": 116,
+"n": 115,
 "t": "Capitulo 3 control motor DC. Adquisicion y grafica de los datos",
 "d": "Muestra como adecuar la entrada y salida del sistema y graficarlas en serial osciloscopio y en Teleplot para posterior identificación.",
 "c": [
@@ -1379,7 +1379,7 @@ const CURSOS = {
 },
 {
 "id": "R3MppyNEEbU",
-"n": 117,
+"n": 116,
 "t": "Capitulo 4 control motor DC. Matlab identificacion de la planta y PID tuner",
 "d": "Muestra como graficar datos en Matlab, a una respuesta pulso y usar el PID tuner para identificación de la planta y sintonización.",
 "c": [
@@ -1390,7 +1390,7 @@ const CURSOS = {
 },
 {
 "id": "TBlBqf17pjU",
-"n": 118,
+"n": 117,
 "t": "Capitulo 5 sintonizacion PID con datos de entrada y salida, Matlab",
 "d": "Muestra como identificar una planta y sintonizar un PID con Matlab usando PID Turner basado en los datos de entrada y salida del sistema.",
 "c": [
@@ -1401,7 +1401,7 @@ const CURSOS = {
 },
 {
 "id": "m47blusdFIo",
-"n": 119,
+"n": 118,
 "t": "Librerias para leer altura, presion y temperatura con el sensor ms5611",
 "d": "Muestra como leer por i2c el sensor MS5611.",
 "c": [
@@ -1412,7 +1412,7 @@ const CURSOS = {
 },
 {
 "id": "I733nHpXUoA",
-"n": 120,
+"n": 119,
 "t": "Usar liberrias C++ en STM32CubeIDE, convertir proyecto de de c a C++",
 "d": "Muestra como usar librerías C++ en mi proyecto, o convertir un proyecto que tenia en c , para que use librerías c++.",
 "c": [
@@ -1436,7 +1436,7 @@ const CURSOS = {
 },
 {
 "id": "3WruOv8mNvg",
-"n": 121,
+"n": 120,
 "t": "Pantalla TFT ili9225, dibujar figuras y colocar texto,cualquier tipo de font",
 "d": "Muestra como usar mis librerías para mostrar imágenes y texto en una pantalla TFT.",
 "c": [
@@ -1457,7 +1457,7 @@ const CURSOS = {
 },
 {
 "id": "7mPNZSDV8dQ",
-"n": 123,
+"n": 121,
 "t": "Pantalla TFT ILI9488 textos personalizados",
 "d": "Muestra como configurar y sacar textos en un TFT ocn el driver ili9488.",
 "c": [
@@ -1468,7 +1468,7 @@ const CURSOS = {
 },
 {
 "id": "P2XmxowY0so",
-"n": 124,
+"n": 122,
 "t": "Pantalla TFT ILI9488 Figuras e Imágenes",
 "d": "Muestra como mostrar figuras e imágenes en una pantalla con driver ILI9488.",
 "c": [
@@ -1479,7 +1479,7 @@ const CURSOS = {
 },
 {
 "id": "R8GJqsuhCuM",
-"n": 125,
+"n": 123,
 "t": "Pantalla TFT ili9488, dashboard, variables animada",
 "d": "Muestra como usar la pantalla TFT para agregar interactividad a las variables.",
 "c": [
@@ -1490,7 +1490,7 @@ const CURSOS = {
 },
 {
 "id": "lLgp0dJeypw",
-"n": 126,
+"n": 124,
 "t": "Mis librrerias sensor adxl345 acelerometro",
 "d": "Muestra como leer el sensor adxl365.",
 "c": [
@@ -1501,7 +1501,7 @@ const CURSOS = {
 },
 {
 "id": "U9vyOKXWfso",
-"n": 127,
+"n": 125,
 "t": "Librerias para la pantalla TFT ili9341 o la TFT st7789v",
 "d": "Muestra como adapte unas librerías de tercero para usar la pantalla TFT ILI9341 o la ST7789V.",
 "c": [
@@ -1519,7 +1519,7 @@ const CURSOS = {
 },
 {
 "id": "JTgzs6NTqwE",
-"n": 128,
+"n": 126,
 "t": "Librerias para texto personalizado ,figuras y formas en la TFT ili9341",
 "d": "Muestra como cerrar texto (font) personalizables con un STM32 y la pantalla TFT ili9341, ademas de figuras y formas.",
 "c": [
@@ -1528,7 +1528,7 @@ const CURSOS = {
 },
 {
 "id": "74NMjwjy_8s",
-"n": 129,
+"n": 127,
 "t": "Librerias para imagenes personalizadas para TFT ili9341",
 "d": "Muestra como mostrar imágenes en la pantalla TFT ILI9341.",
 "c": [
@@ -1537,7 +1537,7 @@ const CURSOS = {
 },
 {
 "id": "3CfcHX2QIck",
-"n": 130,
+"n": 128,
 "t": "Librerias para graficos y dashboard con TFT ili9341",
 "d": "Muestra como lograr interactividad visual con animaciones ,gráficas y objetos , en un dashboard con la pantalla ili9341.",
 "c": [
@@ -1546,7 +1546,7 @@ const CURSOS = {
 },
 {
 "id": "KJcRYse5oiw",
-"n": 131,
+"n": 129,
 "t": "Usando el ili9341 tactil, con el touchgfx, parte 1",
 "d": "OJO: Se em olvido decir el proyecto no debe quedar en carpetas que tengan espacios, porque touchgfx molesta con eso. Muestra la forma de diseñar inter.",
 "c": [
@@ -1555,7 +1555,7 @@ const CURSOS = {
 },
 {
 "id": "fBA59MDcl4U",
-"n": 132,
+"n": 130,
 "t": "Usando el ili9341 tactil, con el touchgfx, cambio pantalla por hardware",
 "d": "Muestra como cambiar entre pantallas, por hardware, si la pantalla no es grafica.",
 "c": [
@@ -1573,7 +1573,7 @@ const CURSOS = {
 },
 {
 "id": "GzdwIHHubHk",
-"n": 133,
+"n": 131,
 "t": "Usando el ili9341 tactil, con el touchgfx, leer variables, switch virtual",
 "d": "Muestra como agregar suiches en la TFT y manipular hardware así como leer variables en el micro y mostrarlas en el TFT.",
 "c": [
@@ -1582,7 +1582,7 @@ const CURSOS = {
 },
 {
 "id": "tA5lkkPL3l0",
-"n": 134,
+"n": 132,
 "t": "Usando el ili9341 tactil leyendo un slider control",
 "d": "Muestra como leer un slider en touchgfx. codigó.",
 "c": [
@@ -1591,7 +1591,7 @@ const CURSOS = {
 },
 {
 "id": "VTZwLRSAWvc",
-"n": 135,
+"n": 133,
 "t": "Usando el ili9341 tactil,usando graficas",
 "d": "Muestra como hacer graficas usando el touchgfx.",
 "c": [
@@ -1600,7 +1600,7 @@ const CURSOS = {
 },
 {
 "id": "285zk-qkUFs",
-"n": 136,
+"n": 134,
 "t": "Librerias para escanear dispositivos I2C",
 "d": "Librerias para escanear dispositivos I2C con STM32.",
 "c": [
@@ -1609,7 +1609,7 @@ const CURSOS = {
 },
 {
 "id": "LE-9Fr4t4jI",
-"n": 137,
+"n": 135,
 "t": "Librerias para multiplexar varios sensores LIDAR I2C, modulo tca9548",
 "d": "Tca9548.",
 "c": [
@@ -1618,7 +1618,7 @@ const CURSOS = {
 },
 {
 "id": "8z1CsXhhNhw",
-"n": 138,
+"n": 136,
 "t": "Actualizacion de mis librerias ADC DMA modo automatico",
 "d": "IMPORTANTE: si tiene conectado potenciómetro o sensores de baja impedancia menor de 10k a los canales del ADC, debe dejar el Sampling Time de cada ran.",
 "c": [
@@ -1627,7 +1627,7 @@ const CURSOS = {
 },
 {
 "id": "dZ0rydFtviU",
-"n": 139,
+"n": 137,
 "t": "Librerias imu mpu6050, conceptos basicos de funcionamiento",
 "d": "",
 "c": [
@@ -1636,7 +1636,7 @@ const CURSOS = {
 },
 {
 "id": "T7_PQD8NArY",
-"n": 140,
+"n": 138,
 "t": "Librerias imu mpu6050, filtros de kalman y complementario lectura python",
 "d": "",
 "c": [
@@ -1645,7 +1645,7 @@ const CURSOS = {
 },
 {
 "id": "_wUhyWrHVMw",
-"n": 141,
+"n": 139,
 "t": "Recepcion de tramas seriales en phyton, envio desde el micro",
 "d": "",
 "c": [
@@ -1654,7 +1654,7 @@ const CURSOS = {
 },
 {
 "id": "XLmR5wKwPUA",
-"n": 141,
+"n": 140,
 "t": "Librerias sensor imu bno055",
 "d": "Librerías para leer el sensor BNO055 , mostrar datos en Python.",
 "c": [
@@ -1663,7 +1663,7 @@ const CURSOS = {
 },
 {
 "id": "kuXrNddgaN8",
-"n": 142,
+"n": 141,
 "t": "Uso del iwdg perro guardian independiente en los STM32",
 "d": "Uso del iwdg perro guardian independiente en los STM32.",
 "c": [
@@ -1672,7 +1672,7 @@ const CURSOS = {
 },
 {
 "id": "3mVI_m3O3QQ",
-"n": 143,
+"n": 142,
 "t": "Medicion de corriente y voltaje usando el ina219",
 "d": "Medicion de corriente y voltaje usando el ina219.",
 "c": [
@@ -1681,7 +1681,7 @@ const CURSOS = {
 },
 {
 "id": "wGhlog8ZpiE",
-"n": 144,
+"n": 143,
 "t": "Librerias para el sensor max30102 pulso cardiaco y saturacion de oxigeno",
 "d": "Y temperatura.",
 "c": [
@@ -1691,7 +1691,7 @@ const CURSOS = {
 },
 {
 "id": "ky_6VdHmMU4",
-"n": 145,
+"n": 144,
 "t": "Utilizando el DAC modo simple y DMA",
 "d": "Muestra el potencial del DAC de 12 bit de un stm32 para generar voltajes o crear señales, modo simple o avanzado con DMA.",
 "c": [
@@ -1700,7 +1700,7 @@ const CURSOS = {
 },
 {
 "id": "s8fngYMbWYI",
-"n": 146,
+"n": 145,
 "t": "Mis librerias para el uso del DAC simple y con DMA, generador de señales",
 "d": "Muestra el uso de las librerias de Alcides ramos, para general señales con el DAC de algunos STM32.",
 "c": [
@@ -1709,7 +1709,7 @@ const CURSOS = {
 },
 {
 "id": "CUJvHptUIrM",
-"n": 147,
+"n": 146,
 "t": "Mis librerias para ,manejo de motores paso a paso con driver drv8825",
 "d": "Muestro como manejar varios motores paso paso con el driver drv8825.",
 "c": [
@@ -1807,18 +1807,8 @@ const CURSOS = {
 "c": []
 },
 {
-"id": "GVREZJTDP4A",
-"n": 148,
-"t": "Actualizacion de mis librerías para leer datos desde un GPS",
-"d": "Alarma de ubicacion. Software.",
-"c": [
-"https://github.com/alcidesramos/GPS_ARZ",
-"https://github.com/alcidesramos/GPS_CANAL"
-]
-},
-{
 "id": "4SsyAn_Q-zY",
-"n": 148,
+"n": 147,
 "t": "Actualizacion de mis librerías para leer datos desde un GPS",
 "d": "Alarma de ubicacion. Software.",
 "c": [
@@ -1842,7 +1832,7 @@ const CURSOS = {
 },
 {
 "id": "F9JoXDH9YHs",
-"n": 149,
+"n": 148,
 "t": "MQTT control y monitoreo IoT con STM32 y ThingsBoard, con el modulo DT-06",
 "d": "",
 "c": [
@@ -3001,22 +2991,12 @@ const CURSOS = {
 },
 {
 "id": "4SsyAn_Q-zY",
-"n": 148,
+"n": 147,
 "t": "Actualizacion de mis librerías para leer datos desde un GPS",
 "d": "Alarma de ubicacion. Software.",
 "c": [
 "https://github.com/alcidesramos/GPS_ARZ",
 "https://github.com/alcidesramos/GPS_CANAL1"
-]
-},
-{
-"id": "GVREZJTDP4A",
-"n": 148,
-"t": "Actualizacion de mis librerías para leer datos desde un GPS",
-"d": "Alarma de ubicacion. Software.",
-"c": [
-"https://github.com/alcidesramos/GPS_ARZ",
-"https://github.com/alcidesramos/GPS_CANAL"
 ]
 },
 {
@@ -3189,7 +3169,7 @@ const CURSOS = {
 },
 {
 "id": "Z7xqb0feb60",
-"n": 17,
+"n": 16,
 "t": "Display 7 segmentos basico. En ARM Keil",
 "d": "Muestra como sacar informacion por un puerto del stm32 usando registrOS, forma basica, USANDO ARM KEIL. VIDEO EN STM32CUBEID: codigo base.",
 "c": [
@@ -3198,7 +3178,7 @@ const CURSOS = {
 },
 {
 "id": "TJOIynTbkkE",
-"n": 22,
+"n": 21,
 "t": "Como programar usando un ST-Link v2 clone",
 "d": "Muestra como usar la aplicacion st link utility, para progreamar los stm32 con una prograamdor clone que no reconoce el stm32 programmer. link descarga.",
 "c": [
@@ -3207,7 +3187,7 @@ const CURSOS = {
 },
 {
 "id": "fU91BdXKDTk",
-"n": 23,
+"n": 22,
 "t": "Como clonar una STM32 y como proteger para que no sea clonada",
 "d": "Muestra como proteger una STM32 para que no sea clonada, y a la vez como clonarla.",
 "c": []
@@ -3242,7 +3222,7 @@ const CURSOS = {
 "videos": [
 {
 "id": "zPzmOXfuAHU",
-"n": 102,
+"n": 99,
 "t": "Lleva tu STM32 a otro nivel, como activar librerias CMSIS-DSP",
 "d": "Muestra como integrar las librerias de DSP CMSIS en un stm32 en stm32cubeide.",
 "c": [
@@ -5335,7 +5315,7 @@ const CURSOS = {
 },
 {
 "id": "TLEC9x1Kw7k",
-"n": 108,
+"n": 106,
 "t": "Mis librerías para manejo de pantallas HMI Nextion con STM32",
 "d": "Muestra como interactuar con las pantallas Nextion y los stm32 charla.",
 "c": [
@@ -6302,7 +6282,7 @@ const CURSOS = {
 },
 {
 "id": "1uXE1RQ3aLg",
-"n": 96,
+"n": 94,
 "t": "DT-06  conexion IoT a Ubidots , transmison, recepcion y eventos",
 "d": "Muestra como hacer una aplicación Iot con STM32, el mopdulo DT-06 y ubidots.",
 "c": [
@@ -6315,7 +6295,7 @@ const CURSOS = {
 },
 {
 "id": "F9JoXDH9YHs",
-"n": 149,
+"n": 148,
 "t": "MQTT control y monitoreo IoT con STM32 y ThingsBoard, con el modulo DT-06",
 "d": "",
 "c": [
@@ -6422,7 +6402,7 @@ const CURSOS = {
 },
 {
 "id": "-oE1FX3SCN8",
-"n": 84,
+"n": 83,
 "t": "DT-06  y virtuino, introduccion",
 "d": "Muestra como conectar virtuino al DT-06.",
 "c": [],
@@ -6433,7 +6413,7 @@ const CURSOS = {
 },
 {
 "id": "wr8bERStB18",
-"n": 91,
+"n": 90,
 "t": "DT-06  monitoreo wifi con el celular y la app virtuino",
 "d": "Muestra como monitorear con el celular por WIFI una variables análoga y una digital con el STM3232, utilizando el modulo dt-06 y la aplicación virtuino.",
 "c": [
@@ -6446,7 +6426,7 @@ const CURSOS = {
 },
 {
 "id": "xxtGwx7lNqs",
-"n": 92,
+"n": 91,
 "t": "DT-06  monitoreo wifi LabVIEW TCP cliente",
 "d": "Muestra como monitorear con Labview datos enviados desde el stm32 usando el modulo WIFI DT-06.",
 "c": [
@@ -6459,7 +6439,7 @@ const CURSOS = {
 },
 {
 "id": "fwqgzvHZUZs",
-"n": 93,
+"n": 92,
 "t": "DT-06  control y monitoreo por wifi app virtuino",
 "d": "Muestra como, con un STM32 monitorear y controlar por WIFi usando la aplicación virtuino.",
 "c": [
@@ -6472,7 +6452,7 @@ const CURSOS = {
 },
 {
 "id": "7MSqoRguaTw",
-"n": 94,
+"n": 93,
 "t": "DT-06  control y monitoreo por wifi con LabVIEW",
 "d": "Muestra como controlar y monitorear con un stm32 con wifi y labview usando el DT-06.",
 "c": [
@@ -6496,7 +6476,7 @@ const CURSOS = {
 },
 {
 "id": "1uXE1RQ3aLg",
-"n": 96,
+"n": 94,
 "t": "DT-06  conexion IoT a Ubidots , transmison, recepcion y eventos",
 "d": "Muestra como hacer una aplicación Iot con STM32, el mopdulo DT-06 y ubidots.",
 "c": [
@@ -6741,7 +6721,7 @@ const CURSOS = {
 },
 {
 "id": "pOJnhdfs8QI",
-"n": 62,
+"n": 63,
 "t": "Programando desde Matlab parte i. Instalacion librerias",
 "d": "Muestra que configurar, y descargar para programar los stm32 desde simulink. Link.",
 "c": [
@@ -6751,7 +6731,7 @@ const CURSOS = {
 },
 {
 "id": "pGZVnWD4wnw",
-"n": 63,
+"n": 64,
 "t": "Programando desde Matlab parte 2. Simulacion en Proteus",
 "d": "Muestra como compilar un STM32 en simulink y hacer el .hex para simularlo en proteus.",
 "c": [
@@ -6761,7 +6741,7 @@ const CURSOS = {
 },
 {
 "id": "6YMDPgMlVKA",
-"n": 64,
+"n": 65,
 "t": "Programando desde Matlab parte 3. Programacion ST-Link v2, blackpill",
 "d": "Muestra como cargar a la black pill el codigo generado desde matlab de forma directa.",
 "c": [
@@ -6830,7 +6810,7 @@ const CURSOS = {
 },
 {
 "id": "R3MppyNEEbU",
-"n": 117,
+"n": 116,
 "t": "Capitulo 4 control motor DC. Matlab identificacion de la planta y PID tuner",
 "d": "Muestra como graficar datos en Matlab, a una respuesta pulso y usar el PID tuner para identificación de la planta y sintonización.",
 "c": [
@@ -6842,7 +6822,7 @@ const CURSOS = {
 },
 {
 "id": "TBlBqf17pjU",
-"n": 118,
+"n": 117,
 "t": "Capitulo 5 sintonizacion PID con datos de entrada y salida, Matlab",
 "d": "Muestra como identificar una planta y sintonizar un PID con Matlab usando PID Turner basado en los datos de entrada y salida del sistema.",
 "c": [
@@ -7117,7 +7097,7 @@ const CURSOS = {
 },
 {
 "id": "AtF293UuzXk",
-"n": 71,
+"n": 72,
 "t": "Obtencion  de la curva caracteristica de un motor DC",
 "d": "Muestra como obtenr con labview la curva caracteristica de un motor DC. Video anterior.",
 "c": [
@@ -7130,7 +7110,7 @@ const CURSOS = {
 },
 {
 "id": "RTduyquKRUg",
-"n": 75,
+"n": 76,
 "t": "Librerias control de  motores paso paso. Usando LabVIEW",
 "d": "Muestra como usar mis librerias de motor paso paso, para stm32, usando interrupicones y control por puerto serial con Labview.",
 "c": [
@@ -7143,7 +7123,7 @@ const CURSOS = {
 },
 {
 "id": "NRudNTw0RFM",
-"n": 114,
+"n": 113,
 "t": "Capitulo 1 control motor DC.  Control a lazo abierto",
 "d": "Muestra como controlar la velocidad de un motor dc a lazo abierto Explicacion detallada librerias de PWM y Frecuencia.",
 "c": [
@@ -7158,7 +7138,7 @@ const CURSOS = {
 },
 {
 "id": "Chyq1VGmcv8",
-"n": 115,
+"n": 114,
 "t": "Capitulo 2 control motor DC. Tiempo de muestreo del sistema de control",
 "d": "Muestra como seleccionar y establecer un tiempo de muestreo preciso en el sistema de control.",
 "c": [
@@ -7173,7 +7153,7 @@ const CURSOS = {
 },
 {
 "id": "twqMAYntxLo",
-"n": 116,
+"n": 115,
 "t": "Capitulo 3 control motor DC. Adquisicion y grafica de los datos",
 "d": "Muestra como adecuar la entrada y salida del sistema y graficarlas en serial osciloscopio y en Teleplot para posterior identificación.",
 "c": [
@@ -7188,7 +7168,7 @@ const CURSOS = {
 },
 {
 "id": "R3MppyNEEbU",
-"n": 117,
+"n": 116,
 "t": "Capitulo 4 control motor DC. Matlab identificacion de la planta y PID tuner",
 "d": "Muestra como graficar datos en Matlab, a una respuesta pulso y usar el PID tuner para identificación de la planta y sintonización.",
 "c": [
@@ -7203,7 +7183,7 @@ const CURSOS = {
 },
 {
 "id": "TBlBqf17pjU",
-"n": 118,
+"n": 117,
 "t": "Capitulo 5 sintonizacion PID con datos de entrada y salida, Matlab",
 "d": "Muestra como identificar una planta y sintonizar un PID con Matlab usando PID Turner basado en los datos de entrada y salida del sistema.",
 "c": [
@@ -7637,7 +7617,7 @@ const CURSOS = {
 },
 {
 "id": "I0jY57uoJws",
-"n": 42,
+"n": 44,
 "t": "Recepcion de ordenes serial compuesta con LabVIEW parte3",
 "d": "Muetsra como utilizar labview para controla un mortor y 2 leds por ordenes seriales.",
 "c": [
@@ -7650,7 +7630,7 @@ const CURSOS = {
 },
 {
 "id": "SLje9-u3y-8",
-"n": 43,
+"n": 45,
 "t": "Transmision serial en el micro, recepcion en LabVIEW",
 "d": "Muestra como monitorear variibales analogas y digitles desde labview comunicandose serialmente por uart ocn el stm32.",
 "c": [
@@ -7663,7 +7643,7 @@ const CURSOS = {
 },
 {
 "id": "hNp0Ox3xM5Y",
-"n": 45,
+"n": 47,
 "t": "Librerias PWM para control de motores DC",
 "d": "Muestra como mediante labview y usando pwm en el stm32 controla velocidad de un motor DC con Liberrias.",
 "c": [
@@ -7739,7 +7719,7 @@ const CURSOS = {
 },
 {
 "id": "AtF293UuzXk",
-"n": 71,
+"n": 72,
 "t": "Obtencion  de la curva caracteristica de un motor DC",
 "d": "Muestra como obtenr con labview la curva caracteristica de un motor DC. Video anterior.",
 "c": [
@@ -7752,7 +7732,7 @@ const CURSOS = {
 },
 {
 "id": "RTduyquKRUg",
-"n": 75,
+"n": 76,
 "t": "Librerias control de  motores paso paso. Usando LabVIEW",
 "d": "Muestra como usar mis librerias de motor paso paso, para stm32, usando interrupicones y control por puerto serial con Labview.",
 "c": [
@@ -7776,7 +7756,7 @@ const CURSOS = {
 },
 {
 "id": "xxtGwx7lNqs",
-"n": 92,
+"n": 91,
 "t": "DT-06  monitoreo wifi LabVIEW TCP cliente",
 "d": "Muestra como monitorear con Labview datos enviados desde el stm32 usando el modulo WIFI DT-06.",
 "c": [
@@ -7789,7 +7769,7 @@ const CURSOS = {
 },
 {
 "id": "7MSqoRguaTw",
-"n": 94,
+"n": 93,
 "t": "DT-06  control y monitoreo por wifi con LabVIEW",
 "d": "Muestra como controlar y monitorear con un stm32 con wifi y labview usando el DT-06.",
 "c": [

@@ -246,13 +246,7 @@ const REPOS = {
 "t": "GPS Canal",
 "c": "Sensores",
 "f": "2026-09-02",
-"v": [
-[
-"GVREZJTDP4A",
-"Actualizacion de mis librerías para leer datos desde un GPS",
-"stm32-cubeide"
-]
-]
+"v": []
 },
 {
 "n": "LEDUTB",
@@ -626,11 +620,6 @@ const REPOS = {
 "c": "Sensores",
 "f": "2026-03-30",
 "v": [
-[
-"GVREZJTDP4A",
-"Actualizacion de mis librerías para leer datos desde un GPS",
-"stm32-cubeide"
-],
 [
 "4SsyAn_Q-zY",
 "Actualizacion de mis librerías para leer datos desde un GPS",

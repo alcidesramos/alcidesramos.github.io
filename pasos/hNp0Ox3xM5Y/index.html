@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clase 45: Librerías PWM para control de motores DC · Paso a paso · Alcides Ramos Zambrano</title>
+  <title>Clase 47: Librerías PWM para control de motores DC · Paso a paso · Alcides Ramos Zambrano</title>
   <meta name="description" content="Qué es el PWM, cómo configurar dos canales PWM del TIM1 a 100 Hz, una librería de dos funciones (PWM_init y pwm_valor en porcentaje) y el control de velocidad de un motor DC desde LabVIEW.">
   <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/hNp0Ox3xM5Y/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Alcides Ramos Zambrano">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:title" content="Clase 45: Librerías PWM para control de motores DC · Paso a paso">
+  <meta property="og:title" content="Clase 47: Librerías PWM para control de motores DC · Paso a paso">
   <meta property="og:description" content="Qué es el PWM, cómo configurar dos canales PWM del TIM1 a 100 Hz, una librería de dos funciones (PWM_init y pwm_valor en porcentaje) y el control de velocidad de un motor DC desde LabVIEW.">
   <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/hNp0Ox3xM5Y/">
   <meta property="og:image" content="https://i.ytimg.com/vi/hNp0Ox3xM5Y/hqdefault.jpg">
@@ -46,8 +46,8 @@
       <a class="btn btn-primario" href="https://www.youtube.com/watch?v=hNp0Ox3xM5Y" target="_blank" rel="noopener">&#9654; Ver el video completo (29:06)</a>
       <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
     </div>
-    <figure class="portada"><img src="img/1690.webp" alt="Clase 45: Librerías PWM para control de motores DC"></figure>
-    <ul class="materiales"><li>STM32F401 (o Blue Pill) en Proteus</li><li>Puente H L293D y motor DC</li><li>Osciloscopio y contador de frecuencia de Proteus</li><li>Librería PWM.c / PWM.h del curso</li><li>Hoja Excel para calcular el periodo</li><li>LabVIEW (programa de la clase 42) para enviar la velocidad</li></ul>
+    <figure class="portada"><img src="img/1690.webp" alt="Clase 47: Librerías PWM para control de motores DC"></figure>
+    <ul class="materiales"><li>STM32F401 (o Blue Pill) en Proteus</li><li>Puente H L293D y motor DC</li><li>Osciloscopio y contador de frecuencia de Proteus</li><li>Librería PWM.c / PWM.h del curso</li><li>Hoja Excel para calcular el periodo</li><li>LabVIEW (programa de la clase 44) para enviar la velocidad</li></ul>
   </div>
 </header>
 
@@ -74,7 +74,7 @@ void pwm_valor(uint32_t *canal, float valor)
 PWM_init(&amp;PWMT1, PWM2_CH);   // TIM1 canal 2
 
 pwm_valor(&amp;PWM1, 10);        // 10 %
-pwm_valor(&amp;PWM2, 50);        // 50 %</code></pre></div><div class="dos"><figure class="cap"><a href="img/1250.webp" target="_blank"><img src="img/1250.webp" alt="Inicialización en main.c" loading="lazy"></a><figcaption>Inicialización en main.c</figcaption></figure><figure class="cap"><a href="img/1420.webp" target="_blank"><img src="img/1420.webp" alt="Osciloscopio: 10 % y 50 %" loading="lazy"></a><figcaption>Osciloscopio: 10 % y 50 %</figcaption></figure><figure class="cap"><a href="img/1440.webp" target="_blank"><img src="img/1440.webp" alt="Comprobación de la frecuencia" loading="lazy"></a><figcaption>Comprobación de la frecuencia</figcaption></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Velocidad desde LabVIEW</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Recibir la velocidad en el micro</h3><a class="min" href="https://youtu.be/hNp0Ox3xM5Y?t=1476" target="_blank" rel="noopener">&#9654; 24:36</a></div><p>En la función que procesa las órdenes (clase 40) agrega un caso: si llega <code>VEL1=valor/</code>, toma lo que está entre '=' y '/' y llévalo al PWM1.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>else if (strstr(trama_rx, &quot;VEL1=&quot;))
+pwm_valor(&amp;PWM2, 50);        // 50 %</code></pre></div><div class="dos"><figure class="cap"><a href="img/1250.webp" target="_blank"><img src="img/1250.webp" alt="Inicialización en main.c" loading="lazy"></a><figcaption>Inicialización en main.c</figcaption></figure><figure class="cap"><a href="img/1420.webp" target="_blank"><img src="img/1420.webp" alt="Osciloscopio: 10 % y 50 %" loading="lazy"></a><figcaption>Osciloscopio: 10 % y 50 %</figcaption></figure><figure class="cap"><a href="img/1440.webp" target="_blank"><img src="img/1440.webp" alt="Comprobación de la frecuencia" loading="lazy"></a><figcaption>Comprobación de la frecuencia</figcaption></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Velocidad desde LabVIEW</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Recibir la velocidad en el micro</h3><a class="min" href="https://youtu.be/hNp0Ox3xM5Y?t=1476" target="_blank" rel="noopener">&#9654; 24:36</a></div><p>En la función que procesa las órdenes (clase 42) agrega un caso: si llega <code>VEL1=valor/</code>, toma lo que está entre '=' y '/' y llévalo al PWM1.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>else if (strstr(trama_rx, &quot;VEL1=&quot;))
 {
     strcpy(texto, strtok(trama_rx, &quot;=&quot;));   // inicia los tokens
     strcpy(texto, strtok(0, &quot;/&quot;));          // valor

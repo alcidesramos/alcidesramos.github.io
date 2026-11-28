@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clase 48: Uso de uwTick en sensores de lectura lenta · Paso a paso · Alcides Ramos Zambrano</title>
+  <title>Clase 51: Uso de uwTick en sensores de lectura lenta · Paso a paso · Alcides Ramos Zambrano</title>
   <meta name="description" content="El DHT11 solo da un dato por segundo, pero la UART puede enviar mucho más rápido. Con uwTick (milisegundos desde el arranque) se lee el sensor cada 1000 ms sin frenar el envío cada 200 ms.">
   <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/lklmy5J5Mu8/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Alcides Ramos Zambrano">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:title" content="Clase 48: Uso de uwTick en sensores de lectura lenta · Paso a paso">
+  <meta property="og:title" content="Clase 51: Uso de uwTick en sensores de lectura lenta · Paso a paso">
   <meta property="og:description" content="El DHT11 solo da un dato por segundo, pero la UART puede enviar mucho más rápido. Con uwTick (milisegundos desde el arranque) se lee el sensor cada 1000 ms sin frenar el envío cada 200 ms.">
   <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/lklmy5J5Mu8/">
   <meta property="og:image" content="https://i.ytimg.com/vi/lklmy5J5Mu8/hqdefault.jpg">
@@ -46,19 +46,19 @@
       <a class="btn btn-primario" href="https://www.youtube.com/watch?v=lklmy5J5Mu8" target="_blank" rel="noopener">&#9654; Ver el video completo (7:20)</a>
       <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
     </div>
-    <figure class="portada"><img src="img/430.webp" alt="Clase 48: Uso de uwTick en sensores de lectura lenta"></figure>
-    <ul class="materiales"><li>Proyecto DHT11 de la clase 47</li><li>LED en PA3 (etiqueta led) con su resistencia</li></ul>
+    <figure class="portada"><img src="img/430.webp" alt="Clase 51: Uso de uwTick en sensores de lectura lenta"></figure>
+    <ul class="materiales"><li>Proyecto DHT11 de la clase 50</li><li>LED en PA3 (etiqueta led) con su resistencia</li></ul>
   </div>
 </header>
 
 <nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Sensor lento</a><a href="#f2">2 · uwTick</a><a href="#f3">3 · Prueba</a></div></nav>
 
-<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El problema</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>LED para ver el ritmo de lectura</h3><a class="min" href="https://youtu.be/lklmy5J5Mu8?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Configura PA3 como salida con la etiqueta <code>led</code> y agrégalo en Proteus. Se hace titilar con cada lectura del sensor.</p><p>Con el programa de la clase 47 el LED y la transmisión van al mismo ritmo, una vez por segundo: se pierde tiempo real en la comunicación.</p><div class="dos"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="LED en el circuito del DHT11" loading="lazy"></a><figcaption>LED en el circuito del DHT11</figcaption></figure><figure class="cap"><a href="img/200.webp" target="_blank"><img src="img/200.webp" alt="Programa con HAL_Delay(1000)" loading="lazy"></a><figcaption>Programa con HAL_Delay(1000)</figcaption></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>La solución</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Variables</h3><a class="min" href="https://youtu.be/lklmy5J5Mu8?t=145" target="_blank" rel="noopener">&#9654; 2:25</a></div><p>Crea dos variables de 32 bits: <code>milis</code> guarda el instante de la última lectura y <code>timepass</code> el tiempo que ha pasado desde entonces. Antes del while guarda el valor actual de uwTick.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>uint32_t milis;
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El problema</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>LED para ver el ritmo de lectura</h3><a class="min" href="https://youtu.be/lklmy5J5Mu8?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Configura PA3 como salida con la etiqueta <code>led</code> y agrégalo en Proteus. Se hace titilar con cada lectura del sensor.</p><p>Con el programa de la clase 50 el LED y la transmisión van al mismo ritmo, una vez por segundo: se pierde tiempo real en la comunicación.</p><div class="dos"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="LED en el circuito del DHT11" loading="lazy"></a><figcaption>LED en el circuito del DHT11</figcaption></figure><figure class="cap"><a href="img/200.webp" target="_blank"><img src="img/200.webp" alt="Programa con HAL_Delay(1000)" loading="lazy"></a><figcaption>Programa con HAL_Delay(1000)</figcaption></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>La solución</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Variables</h3><a class="min" href="https://youtu.be/lklmy5J5Mu8?t=145" target="_blank" rel="noopener">&#9654; 2:25</a></div><p>Crea dos variables de 32 bits: <code>milis</code> guarda el instante de la última lectura y <code>timepass</code> el tiempo que ha pasado desde entonces. Antes del while guarda el valor actual de uwTick.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>uint32_t milis;
 uint32_t timepass;
 
 /* USER CODE BEGIN 2 */
 delay_us_dwt_init();
-milis = uwTick;</code></pre></div><div class="uno"><figure class="cap"><a href="img/170.webp" target="_blank"><img src="img/170.webp" alt="Clase 48: Uso de uwTick en sensores de lectura lenta" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Una tarea lenta y otra rápida</h3><a class="min" href="https://youtu.be/lklmy5J5Mu8?t=212" target="_blank" rel="noopener">&#9654; 3:32</a></div><p>En cada vuelta calcula cuánto ha pasado. Si ya pasaron 1000 ms lee el sensor y reinicia milis. La transmisión queda fuera del if y se hace cada 200 ms.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>while (1)
+milis = uwTick;</code></pre></div><div class="uno"><figure class="cap"><a href="img/170.webp" target="_blank"><img src="img/170.webp" alt="Clase 51: Uso de uwTick en sensores de lectura lenta" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Una tarea lenta y otra rápida</h3><a class="min" href="https://youtu.be/lklmy5J5Mu8?t=212" target="_blank" rel="noopener">&#9654; 3:32</a></div><p>En cada vuelta calcula cuánto ha pasado. Si ya pasaron 1000 ms lee el sensor y reinicia milis. La transmisión queda fuera del if y se hace cada 200 ms.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>while (1)
 {
     if (timepass &gt;= 1000)          // cada segundo: leer sensor
     {

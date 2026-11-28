@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clase 57: Librería para teclado matricial · Paso a paso · Alcides Ramos Zambrano</title>
+  <title>Clase 59: Librería para teclado matricial · Paso a paso · Alcides Ramos Zambrano</title>
   <meta name="description" content="Cómo se escanea un teclado 4x4 (filas como salidas, columnas como entradas), una librería que sirve con resistencias pull-up, pull-down o internas, y cómo decodificar la tecla al carácter impreso.">
   <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/4rMFj_xjB2M/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Alcides Ramos Zambrano">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:title" content="Clase 57: Librería para teclado matricial · Paso a paso">
+  <meta property="og:title" content="Clase 59: Librería para teclado matricial · Paso a paso">
   <meta property="og:description" content="Cómo se escanea un teclado 4x4 (filas como salidas, columnas como entradas), una librería que sirve con resistencias pull-up, pull-down o internas, y cómo decodificar la tecla al carácter impreso.">
   <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/4rMFj_xjB2M/">
   <meta property="og:image" content="https://i.ytimg.com/vi/4rMFj_xjB2M/hqdefault.jpg">
@@ -46,7 +46,7 @@
       <a class="btn btn-primario" href="https://www.youtube.com/watch?v=4rMFj_xjB2M" target="_blank" rel="noopener">&#9654; Ver el video completo (27:53)</a>
       <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
     </div>
-    <figure class="portada"><img src="img/1380.webp" alt="Clase 57: Librería para teclado matricial"></figure>
+    <figure class="portada"><img src="img/1380.webp" alt="Clase 59: Librería para teclado matricial"></figure>
     <ul class="materiales"><li>Black Pill STM32F401 en Proteus</li><li>Teclado matricial 4x4 (KEYPAD)</li><li>LCD 16x2 o 20x4</li><li>LED indicador</li><li>Resistencias para las columnas (opcional)</li><li>Librerías Teclado, lcd y delays del curso</li></ul>
   </div>
 </header>
@@ -99,7 +99,7 @@ uint8_t t_tecla1(void)
     HAL_Delay(5);
     te = t_tecla4();
     return (te);
-}</code></pre></div><div class="uno"><figure class="cap"><a href="img/800.webp" target="_blank"><img src="img/800.webp" alt="Clase 57: Librería para teclado matricial" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Decodificar al carácter</h3><a class="min" href="https://youtu.be/4rMFj_xjB2M?t=1127" target="_blank" rel="noopener">&#9654; 18:47</a></div><p>Cada teclado numera distinto. Con un switch se asigna a cada número el carácter impreso en tu teclado (este es el KEYPAD de Proteus).</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>uint8_t tecla_deco(void)
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/800.webp" target="_blank"><img src="img/800.webp" alt="Clase 59: Librería para teclado matricial" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Decodificar al carácter</h3><a class="min" href="https://youtu.be/4rMFj_xjB2M?t=1127" target="_blank" rel="noopener">&#9654; 18:47</a></div><p>Cada teclado numera distinto. Con un switch se asigna a cada número el carácter impreso en tu teclado (este es el KEYPAD de Proteus).</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>uint8_t tecla_deco(void)
 {
     switch (tecla_presionada())
     {
