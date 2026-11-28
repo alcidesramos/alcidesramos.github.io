@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurar el IDE de Arduino para programar la ESP32 · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo instalar el soporte de ESP32 en el IDE de Arduino, elegir ESP32 Dev Module y el puerto COM correcto (con el administrador de dispositivos) y cargar el programa presionando el botón BOOT.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/NrBO-1hE63U/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Configurar el IDE de Arduino para programar la ESP32 · Paso a paso">
+  <meta property="og:description" content="Cómo instalar el soporte de ESP32 en el IDE de Arduino, elegir ESP32 Dev Module y el puerto COM correcto (con el administrador de dispositivos) y cargar el programa presionando el botón BOOT.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/NrBO-1hE63U/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/NrBO-1hE63U/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#esp32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Robótica elemental con ESP32 (clases en vivo) · Paso a paso</span>
+    <h1>Programar la ESP32 <span>con el IDE de Arduino</span></h1>
+    <p class="lead">En el simulador la ESP32 se programa fácil, pero en la tarjeta real hay que preparar el IDE de Arduino para que la ESP32 "se disfrace" de Arduino.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=NrBO-1hE63U" target="_blank" rel="noopener">&#9654; Ver el video completo (6:45)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/345.webp" alt="Configurar el IDE de Arduino para programar la ESP32"></figure>
+    <ul class="materiales"><li>ESP32 (DevKit) y cable USB de datos</li><li>IDE de Arduino 2</li><li>Driver USB-serial de la tarjeta (CP210x o CH340, según el vendedor)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · IDE</a><a href="#f2">2 · Cargar</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Preparar el IDE</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Instalar las tarjetas ESP32</h3><a class="min" href="https://youtu.be/NrBO-1hE63U?t=34" target="_blank" rel="noopener">&#9654; 0:34</a></div><p>En el gestor de tarjetas (Boards Manager) se busca esp32 y se instala el paquete <b>esp32 de Espressif</b>, el de abajo. Tarda bastante: hay que dejar que termine.</p><div class="uno"><figure class="cap"><a href="img/40.webp" target="_blank"><img src="img/40.webp" alt="Configurar el IDE de Arduino para programar la ESP32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Elegir ESP32 Dev Module</h3><a class="min" href="https://youtu.be/NrBO-1hE63U?t=98" target="_blank" rel="noopener">&#9654; 1:38</a></div><p>En seleccionar otra tarjeta se escribe esp32 dev y se elige <b>ESP32 Dev Module</b>.</p><div class="uno"><figure class="cap"><a href="img/110.webp" target="_blank"><img src="img/110.webp" alt="Configurar el IDE de Arduino para programar la ESP32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Puerto COM</h3><a class="min" href="https://youtu.be/NrBO-1hE63U?t=168" target="_blank" rel="noopener">&#9654; 2:48</a></div><p>En Tools aparece el puerto. Para saber cuál es, se abre el administrador de dispositivos (clic derecho en el botón de Windows) y en Puertos (COM y LPT) se ve cuál desaparece al desconectar la tarjeta y vuelve al conectarla.</p><p>Si no se crea ningún puerto, falta el driver de la tarjeta; depende de quién la vende.</p><div class="uno"><figure class="cap"><a href="img/235.webp" target="_blank"><img src="img/235.webp" alt="Configurar el IDE de Arduino para programar la ESP32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Cargar el programa</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>LED en el pin 2</h3><a class="min" href="https://youtu.be/NrBO-1hE63U?t=168" target="_blank" rel="noopener">&#9654; 2:48</a></div><p>El LED de la tarjeta está en el pin 2 (también se puede poner un LED externo en otro pin). Se usa el mismo programa de parpadeo.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void setup() {
+  pinMode(2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(2, HIGH);
+  delay(100);
+  digitalWrite(2, LOW);
+  delay(100);
+}</code></pre></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Botón BOOT</h3><a class="min" href="https://youtu.be/NrBO-1hE63U?t=271" target="_blank" rel="noopener">&#9654; 4:31</a></div><p>A diferencia del Arduino, al subir hay que tener presionado el botón <b>BOOT</b> (a la derecha) mientras dice Connecting...; cuando empieza a escribir se suelta. Si el programa no arranca, se presiona <b>EN/RESET</b> (a la izquierda).</p><div class="uno"><figure class="cap"><a href="img/320.webp" target="_blank"><img src="img/320.webp" alt="Configurar el IDE de Arduino para programar la ESP32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Funcionando</h3><a class="min" href="https://youtu.be/NrBO-1hE63U?t=305" target="_blank" rel="noopener">&#9654; 5:05</a></div><p>Con 10 ms el parpadeo no se ve; a partir de unos 60–80 ms ya se nota. Ahora se tiene una tarjeta más económica y poderosa, con Bluetooth y WiFi, programada como Arduino.</p><div class="uno"><figure class="cap"><a href="img/345.webp" target="_blank"><img src="img/345.webp" alt="Configurar el IDE de Arduino para programar la ESP32" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=NrBO-1hE63U" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

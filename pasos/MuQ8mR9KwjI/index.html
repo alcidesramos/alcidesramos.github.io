@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LED RGB con ESP32 en Wokwi: mezcla de colores · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Clase virtual: un LED RGB de cátodo común conectado a la ESP32 en Wokwi, variables con int para nombrar los pines, comentarios, y cómo prender combinaciones de rojo, verde y azul para formar morado, amarillo, azul cielo o blanco.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/MuQ8mR9KwjI/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="LED RGB con ESP32 en Wokwi: mezcla de colores · Paso a paso">
+  <meta property="og:description" content="Clase virtual: un LED RGB de cátodo común conectado a la ESP32 en Wokwi, variables con int para nombrar los pines, comentarios, y cómo prender combinaciones de rojo, verde y azul para formar morado, amarillo, azul cielo o blanco.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/MuQ8mR9KwjI/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/MuQ8mR9KwjI/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#esp32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Robótica elemental con ESP32 (clases en vivo) · Paso a paso</span>
+    <h1>LED RGB con <span>ESP32 en Wokwi</span></h1>
+    <p class="lead">Un LED RGB trae tres LEDs (rojo, verde y azul) en uno, con un pin común. Prendiendo unos y apagando otros se forman colores distintos.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=MuQ8mR9KwjI" target="_blank" rel="noopener">&#9654; Ver el video completo (14:56)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/680.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores"></figure>
+    <ul class="materiales"><li>Wokwi con ESP32</li><li>LED RGB (cátodo común)</li><li>Simulador de colores RGB en el navegador (opcional)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Montaje</a><a href="#f2">2 · Programa</a><a href="#f3">3 · Colores</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Montaje</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Agregar el LED RGB</h3><a class="min" href="https://youtu.be/MuQ8mR9KwjI?t=32" target="_blank" rel="noopener">&#9654; 0:32</a></div><p>Se rota la ESP32 con R y en las partes se busca el RGB LED.</p><div class="uno"><figure class="cap"><a href="img/75.webp" target="_blank"><img src="img/75.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Cátodo común</h3><a class="min" href="https://youtu.be/MuQ8mR9KwjI?t=68" target="_blank" rel="noopener">&#9654; 1:08</a></div><p>Al seleccionar el LED se elige <b>Cathode</b> (cátodo, negativo) en Common Pin, para que el pin del medio vaya a tierra.</p><div class="uno"><figure class="cap"><a href="img/150.webp" target="_blank"><img src="img/150.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Conexiones</h3><a class="min" href="https://youtu.be/MuQ8mR9KwjI?t=131" target="_blank" rel="noopener">&#9654; 2:11</a></div><p>El común va a GND con cable negro; el rojo al pin 13, el verde al 12 y el azul al 14, cada cable con su color.</p><p>En la vida real hay que poner resistencias en los tres colores (o una en el común); aquí se deja directo para que sea fácil montarlo desde el celular.</p><div class="uno"><figure class="cap"><a href="img/200.webp" target="_blank"><img src="img/200.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Programa</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Variables para los pines</h3><a class="min" href="https://youtu.be/MuQ8mR9KwjI?t=260" target="_blank" rel="noopener">&#9654; 4:20</a></div><p>Arriba de <code>setup()</code> se declaran variables enteras con el pin de cada color. Si se cambia una conexión, solo se cambia el número arriba, y el código queda más entendible. Los comentarios (<code>//</code>) explican qué hace cada línea.</p><div class="uno"><figure class="cap"><a href="img/330.webp" target="_blank"><img src="img/330.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Salidas y colores</h3><a class="min" href="https://youtu.be/MuQ8mR9KwjI?t=361" target="_blank" rel="noopener">&#9654; 6:01</a></div><p>Los tres pines se configuran como salida y en <code>loop()</code> se decide cuáles prender. Con rojo en HIGH y los otros en LOW prende rojo.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>int rojo = 13;   // donde está conectado el rojo
+int verde = 12;  // donde está conectado el verde
+int azul = 14;   // donde está conectado el azul
+
+void setup() {
+  pinMode(rojo, OUTPUT);
+  pinMode(verde, OUTPUT);
+  pinMode(azul, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(rojo, HIGH);  // señal del rojo
+  digitalWrite(verde, LOW);  // señal del verde
+  digitalWrite(azul, LOW);   // señal del azul
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/440.webp" target="_blank"><img src="img/440.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Mezcla de colores</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Simulador de colores RGB</h3><a class="min" href="https://youtu.be/MuQ8mR9KwjI?t=532" target="_blank" rel="noopener">&#9654; 8:52</a></div><p>Un simulador de colores en el navegador muestra qué sale al combinar rojo, verde y azul. En Wokwi solo hay prendido o apagado (sin valores intermedios), así que se combinan al máximo.</p><div class="uno"><figure class="cap"><a href="img/640.webp" target="_blank"><img src="img/640.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Morado, azul cielo y amarillo</h3><a class="min" href="https://youtu.be/MuQ8mR9KwjI?t=596" target="_blank" rel="noopener">&#9654; 9:56</a></div><p>Azul + rojo da morado; verde + azul da azul cielo; rojo + verde da amarillo; los tres juntos dan blanco. Así un solo bombillo puede dar varios colores.</p><div class="dos"><figure class="cap"><a href="img/600.webp" target="_blank"><img src="img/600.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores" loading="lazy"></a></figure><figure class="cap"><a href="img/680.webp" target="_blank"><img src="img/680.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Guardar y compartir</h3><a class="min" href="https://youtu.be/MuQ8mR9KwjI?t=696" target="_blank" rel="noopener">&#9654; 11:36</a></div><p>Con guardar una copia se le pone nombre al proyecto y se comparte el enlace para estudiarlo. Por ahora todo son señales digitales; más adelante vienen las análogas.</p><div class="uno"><figure class="cap"><a href="img/720.webp" target="_blank"><img src="img/720.webp" alt="LED RGB con ESP32 en Wokwi: mezcla de colores" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=MuQ8mR9KwjI" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

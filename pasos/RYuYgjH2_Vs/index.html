@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32 · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Primera clase práctica del curso de robótica: sensores, actuadores e indicadores, el controlador como cerebro, y en el simulador Wokwi se conecta un LED a un Arduino Uno, se programa con pinMode y digitalWrite, se hace parpadear con delay, se arma un semáforo y se pasa lo mismo a la ESP32.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/RYuYgjH2_Vs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32 · Paso a paso">
+  <meta property="og:description" content="Primera clase práctica del curso de robótica: sensores, actuadores e indicadores, el controlador como cerebro, y en el simulador Wokwi se conecta un LED a un Arduino Uno, se programa con pinMode y digitalWrite, se hace parpadear con delay, se arma un semáforo y se pasa lo mismo a la ESP32.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/RYuYgjH2_Vs/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/RYuYgjH2_Vs/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#esp32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Robótica elemental con ESP32 (clases en vivo) · Paso a paso</span>
+    <h1>Wokwi: <span>LED, parpadeo y semáforo</span></h1>
+    <p class="lead">En robótica los sensores son las entradas (como nuestros sentidos), los actuadores e indicadores son las salidas (motores, LEDs) y el controlador, con su programa, decide qué hacer. Esta clase arma los primeros circuitos en Wokwi, desde el computador o el celular.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=RYuYgjH2_Vs" target="_blank" rel="noopener">&#9654; Ver el video completo (48:04)</a>
+      <a class="btn btn-sec" href="https://github.com/alcidesramos/archivos-youtube/raw/main/ROBOTICA_ESP32_WOKWI/programas.rar" target="_blank" rel="noopener">Descargar archivos</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/2420.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32"></figure>
+    <ul class="materiales"><li>Navegador con Wokwi (computador o celular)</li><li>Arduino Uno y ESP32 simulados</li><li>LEDs y resistencia de 330 Ω a 1 kΩ</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Conceptos</a><a href="#f2">2 · Arduino</a><a href="#f3">3 · ESP32</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Conceptos</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Sensores, actuadores y controlador</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=72" target="_blank" rel="noopener">&#9654; 1:12</a></div><p>Los sensores miden (temperatura, humedad, distancia) y son <b>entradas</b>. Los actuadores (motores, ventiladores) y los indicadores (LEDs, bombillos) son <b>salidas</b>. En medio va el controlador, un microcontrolador con un programa que decide qué hacer con las entradas.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Arduino Uno y ESP32</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=209" target="_blank" rel="noopener">&#9654; 3:29</a></div><p>La tarjeta más conocida es el Arduino Uno (8 bits, salió en 2005). La ESP32 es de 32 bits, mucho más poderosa, trae WiFi y Bluetooth y se puede programar como si fuera un Arduino. Es la tarjeta que se usa en el curso.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>LED con Arduino en Wokwi</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Crear el proyecto</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=806" target="_blank" rel="noopener">&#9654; 13:26</a></div><p>En wokwi.com se elige Arduino Uno y se crea un proyecto nuevo. A la izquierda va el programa y a la derecha el circuito: lo que se le conecta al cerebro.</p><div class="uno"><figure class="cap"><a href="img/880.webp" target="_blank"><img src="img/880.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Conectar el LED</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=907" target="_blank" rel="noopener">&#9654; 15:07</a></div><p>Con el botón + se agrega un LED (se le puede cambiar el color). El terminal negativo va a GND: se da clic en el pin GND del Arduino y luego en el pin del LED. El positivo va a cualquier pin del 0 al 13, por ejemplo el 7.</p><p>En la simulación se puede conectar directo, pero en la vida real se quema: hay que poner una resistencia en serie, entre 330 Ω y 1 kΩ. Desde el celular es más fácil dejarlo directo.</p><div class="uno"><figure class="cap"><a href="img/1200.webp" target="_blank"><img src="img/1200.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Configurar el pin como salida</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=1257" target="_blank" rel="noopener">&#9654; 20:57</a></div><p>El programa tiene dos partes: <code>setup()</code> (configuración, se ejecuta una vez) y <code>loop()</code> (se repite siempre). Como el LED es un indicador, su pin es una salida: <code>pinMode(7, OUTPUT);</code>. El editor autocompleta, no hay que aprenderse todo de memoria.</p><div class="uno"><figure class="cap"><a href="img/1236.webp" target="_blank"><img src="img/1236.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Encender el LED</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=1471" target="_blank" rel="noopener">&#9654; 24:31</a></div><p>Para sacar un dato digital (0 o 1) se usa <code>digitalWrite</code>: <code>HIGH</code> enciende y <code>LOW</code> apaga. Con el botón verde de Play arranca la simulación y el LED prende.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void setup() {
+  pinMode(7, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(7, HIGH);
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/1560.webp" target="_blank"><img src="img/1560.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure><figure class="cap"><a href="img/1648.webp" target="_blank"><img src="img/1648.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Parpadeo con delay</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=1715" target="_blank" rel="noopener">&#9654; 28:35</a></div><p>Si se prende y apaga seguido no se ve: el Arduino es muy rápido y por encima de unos 50 Hz el ojo lo ve encendido. Hay que darle un retardo con <code>delay()</code>, en milisegundos (1000 = 1 segundo). Se copian las dos líneas y se cambia HIGH por LOW.</p><p>Ojo: todo debe quedar dentro de las llaves de <code>loop()</code> y cada instrucción termina en punto y coma.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void loop() {
+  digitalWrite(7, HIGH);
+  delay(1000);
+  digitalWrite(7, LOW);
+  delay(1000);
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/1960.webp" target="_blank"><img src="img/1960.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure><figure class="cap"><a href="img/2010.webp" target="_blank"><img src="img/2010.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.6</span><h3>Semáforo</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=2137" target="_blank" rel="noopener">&#9654; 35:37</a></div><p>Con tres LEDs (tierras juntas y positivos a los pines 7, 9 y 4) se configuran los tres como salida y se hacen tres escenas: prende uno un tiempo y lo apaga, luego el siguiente. El amarillo dura menos.</p><p>Con la opción guardar una copia, Wokwi da un enlace para compartir el proyecto.</p><div class="dos"><figure class="cap"><a href="img/2300.webp" target="_blank"><img src="img/2300.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure><figure class="cap"><a href="img/2420.webp" target="_blank"><img src="img/2420.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Lo mismo con ESP32</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Proyecto ESP32</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=2711" target="_blank" rel="noopener">&#9654; 45:11</a></div><p>Se crea un proyecto ESP32 en Wokwi; con la tecla R se rota la tarjeta. Se conecta un LED al pin 14 (no todos los pines se pueden usar).</p><p>Truco: en vez de llevar un cable hasta la tierra lejana, se agrega un símbolo GND (se busca "gnd") junto al LED.</p><div class="uno"><figure class="cap"><a href="img/2790.webp" target="_blank"><img src="img/2790.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Mismo programa</h3><a class="min" href="https://youtu.be/RYuYgjH2_Vs?t=2818" target="_blank" rel="noopener">&#9654; 46:58</a></div><p>Se copia el mismo código cambiando el pin al 14 y se le da Play: cualquier programa de Arduino se puede pasar a esta tarjeta. Tarea: hacer el semáforo en la ESP32.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void setup() {
+  pinMode(14, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(14, HIGH);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/2860.webp" target="_blank"><img src="img/2860.webp" alt="Primeros pasos en Wokwi: LED, parpadeo y semáforo con Arduino y ESP32" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=RYuYgjH2_Vs" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

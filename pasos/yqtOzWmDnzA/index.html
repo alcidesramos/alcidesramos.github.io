@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melodía en un carrito real con buzzer: del simulador al Arduino · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Clase presencial: el programa de melodía que hicieron los estudiantes en el simulador se pasa a un carrito con Arduino y buzzer en el pin 3: se cambia el pin, se copia al IDE, se compila y se sube, y se agrega una pausa con noTone.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/yqtOzWmDnzA/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Melodía en un carrito real con buzzer: del simulador al Arduino · Paso a paso">
+  <meta property="og:description" content="Clase presencial: el programa de melodía que hicieron los estudiantes en el simulador se pasa a un carrito con Arduino y buzzer en el pin 3: se cambia el pin, se copia al IDE, se compila y se sube, y se agrega una pausa con noTone.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/yqtOzWmDnzA/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/yqtOzWmDnzA/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#esp32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Robótica elemental con ESP32 (clases en vivo) · Paso a paso</span>
+    <h1>Melodía en el <span>carrito real</span></h1>
+    <p class="lead">Todo lo simulado se puede llevar a la realidad. Como el carrito ya viene armado, el programa se ajusta al pin donde está su buzzer.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=yqtOzWmDnzA" target="_blank" rel="noopener">&#9654; Ver el video completo (7:52)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/100.webp" alt="Melodía en un carrito real con buzzer: del simulador al Arduino"></figure>
+    <ul class="materiales"><li>Carrito con Arduino Uno y buzzer en el pin 3</li><li>IDE de Arduino</li><li>Programa de melodía hecho en el simulador</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Programa</a><a href="#f2">2 · Pausa</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Pasar el programa</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Notas con nombre</h3><a class="min" href="https://youtu.be/yqtOzWmDnzA?t=31" target="_blank" rel="noopener">&#9654; 0:31</a></div><p>El programa define cada nota con su frecuencia (NOTE_DO4 262, NOTE_RE4 294...) para no escribir los números, y un vector melody con pares nota–duración.</p><div class="uno"><figure class="cap"><a href="img/67.webp" target="_blank"><img src="img/67.webp" alt="Melodía en un carrito real con buzzer: del simulador al Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Cambiar el pin</h3><a class="min" href="https://youtu.be/yqtOzWmDnzA?t=63" target="_blank" rel="noopener">&#9654; 1:03</a></div><p>El buzzer del carrito está en el pin 3, así que el 8 del programa se cambia por 3. En un circuito propio se usa el pin que uno quiera, pero en uno comprado hay que usar el que trae.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>int num_notas = sizeof(melody) / (2 * sizeof(melody[0]));
+int BUZZER = 3;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  for (int nota = 0; nota &lt; num_notas * 2; nota += 2) {
+    int nota_tono = melody[nota];
+    int nota_duracion = melody[nota + 1];
+    tone(BUZZER, nota_tono, nota_duracion * 50);
+    delay(nota_duracion * 50 + 30);
+  }
+  // ...
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/100.webp" target="_blank"><img src="img/100.webp" alt="Melodía en un carrito real con buzzer: del simulador al Arduino" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Copiar al IDE y subir</h3><a class="min" href="https://youtu.be/yqtOzWmDnzA?t=128" target="_blank" rel="noopener">&#9654; 2:08</a></div><p>Se selecciona todo (Ctrl+A), se copia (Ctrl+C) y se pega (Ctrl+V) en el IDE, borrando la parte de simulación. Con la tarjeta Arduino Uno y su puerto, se compila para verificar y con la flecha se sube: el carrito toca la melodía.</p><div class="uno"><figure class="cap"><a href="img/300.webp" target="_blank"><img src="img/300.webp" alt="Melodía en un carrito real con buzzer: del simulador al Arduino" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Pausa entre repeticiones</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>noTone y delay</h3><a class="min" href="https://youtu.be/yqtOzWmDnzA?t=293" target="_blank" rel="noopener">&#9654; 4:53</a></div><p>Para que la melodía se calle un rato antes de repetir, al final del loop se agrega <code>noTone(BUZZER);</code> y un <code>delay(2000);</code>. Si el teclado no da el punto y coma, se copia de otra línea.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>  noTone(BUZZER);
+  delay(2000);</code></pre></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Resultado</h3><a class="min" href="https://youtu.be/yqtOzWmDnzA?t=439" target="_blank" rel="noopener">&#9654; 7:19</a></div><p>Toca la melodía, hace la pausa y vuelve a empezar: lo simulado funciona igual en la realidad.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=yqtOzWmDnzA" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
