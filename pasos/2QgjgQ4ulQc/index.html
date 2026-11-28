@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuevas características de base de datos de componentes en Proteus 8.9 SP0 · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Proteus 8.9 SP0 busca en una base de datos en internet los componentes que no tiene en su librería y trae el símbolo esquemático y el paquete de PCB, listos para diseñar.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/2QgjgQ4ulQc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Nuevas características de base de datos de componentes en Proteus 8.9 SP0 · Paso a paso">
+  <meta property="og:description" content="Proteus 8.9 SP0 busca en una base de datos en internet los componentes que no tiene en su librería y trae el símbolo esquemático y el paquete de PCB, listos para diseñar.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/2QgjgQ4ulQc/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/2QgjgQ4ulQc/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#proteus">&larr; Volver al curso</a>
+    <span class="etiqueta">// Proteus: primeros pasos, versiones y trucos · Paso a paso</span>
+    <h1>Proteus 8.9: <span>componentes</span> de internet</h1>
+    <p class="lead">Cuando un integrado o una tarjeta no están en la librería de Proteus, el buscador Component Search Engine los trae de internet con el símbolo y la huella. No sirven para simular, solo para el esquemático y el PCB, pero ahorran crear paquetes a mano.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=2QgjgQ4ulQc" target="_blank" rel="noopener">&#9654; Ver el video completo (2:56)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/150.webp" alt="Nuevas características de base de datos de componentes en Proteus 8.9 SP0"></figure>
+    <ul class="materiales"><li>Proteus 8.9 SP0 o posterior</li><li>Conexión a internet</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Buscador</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Buscar en internet</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Microcontroladores que no simula</h3><a class="min" href="https://youtu.be/2QgjgQ4ulQc?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>En Pick Devices se busca, por ejemplo, un PIC32MX. Aparecen muchos resultados de la librería Component Search Engine: Proteus no los tiene para simular, pero trae el microcontrolador con sus pines para hacer el esquemático y el PCB.</p><div class="uno"><figure class="cap"><a href="img/50.webp" target="_blank"><img src="img/50.webp" alt="Nuevas características de base de datos de componentes en Proteus 8.9 SP0" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Tarjetas de MikroElektronika</h3><a class="min" href="https://youtu.be/2QgjgQ4ulQc?t=71" target="_blank" rel="noopener">&#9654; 1:11</a></div><p>El buscador usa la base de datos de SamacSys; la primera vez pide registrarse con un correo. Buscando MikroElektronika salen sus tarjetas Click (por ejemplo la de GPS) con el símbolo para el esquemático y el paquete para el PCB.</p><div class="uno"><figure class="cap"><a href="img/110.webp" target="_blank"><img src="img/110.webp" alt="Nuevas características de base de datos de componentes en Proteus 8.9 SP0" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Cualquier integrado</h3><a class="min" href="https://youtu.be/2QgjgQ4ulQc?t=139" target="_blank" rel="noopener">&#9654; 2:19</a></div><p>Con un integrado que no esté en la librería pasa lo mismo: se busca, se descarga y ya se tienen el símbolo y el paquete, sin tener que crearlos. Igual conviene saber crear paquetes por si no aparece.</p><div class="uno"><figure class="cap"><a href="img/150.webp" target="_blank"><img src="img/150.webp" alt="Nuevas características de base de datos de componentes en Proteus 8.9 SP0" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=2QgjgQ4ulQc" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

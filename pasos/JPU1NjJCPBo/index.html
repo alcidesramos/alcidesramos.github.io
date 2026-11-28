@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proteus básico: ubicación de voltímetros y amperímetros · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo medir corriente y voltaje en un circuito resistivo en Proteus sin llenar el esquemático de cables: etiquetas en los cables y en los pines, Block Copy para repetir amperímetros y cómo verificar que los nodos quedaron unidos.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/JPU1NjJCPBo/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Proteus básico: ubicación de voltímetros y amperímetros · Paso a paso">
+  <meta property="og:description" content="Cómo medir corriente y voltaje en un circuito resistivo en Proteus sin llenar el esquemático de cables: etiquetas en los cables y en los pines, Block Copy para repetir amperímetros y cómo verificar que los nodos quedaron unidos.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/JPU1NjJCPBo/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/JPU1NjJCPBo/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#proteus">&larr; Volver al curso</a>
+    <span class="etiqueta">// Proteus: primeros pasos, versiones y trucos · Paso a paso</span>
+    <h1>Proteus: <span>voltímetros</span> y amperímetros</h1>
+    <p class="lead">Clase grabada con estudiantes. El voltímetro va en paralelo y el amperímetro en serie: para medir corriente se suelta un lado de la resistencia y ahí se mete el amperímetro. En lugar de tirar cables, se ponen nombres (etiquetas) a los nodos, que es una forma más ordenada y profesional.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=JPU1NjJCPBo" target="_blank" rel="noopener">&#9654; Ver el video completo (17:54)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/420.webp" alt="Proteus básico: ubicación de voltímetros y amperímetros"></figure>
+    <ul class="materiales"><li>Proteus 8 o posterior</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Etiquetas</a><a href="#f2">2 · Análisis</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Medir con etiquetas</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Nombre a un cable</h3><a class="min" href="https://youtu.be/JPU1NjJCPBo?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Con la herramienta de etiqueta (LBL) se selecciona el cable: al pararse sobre él aparece un lápiz con una X; se hace clic y se escribe el nombre. Luego, con doble clic sobre el terminal del amperímetro, se escoge ese mismo nombre y ya quedan conectados sin dibujar el cable.</p><div class="uno"><figure class="cap"><a href="img/120.webp" target="_blank"><img src="img/120.webp" alt="Proteus básico: ubicación de voltímetros y amperímetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Medir la corriente de una resistencia</h3><a class="min" href="https://youtu.be/JPU1NjJCPBo?t=104" target="_blank" rel="noopener">&#9654; 1:44</a></div><p>Para medir corriente se quita el cable de un lado de la resistencia. En el pin de la resistencia y en el punto donde estaba conectada se pone un terminal (Terminals Mode, Default), se gira con + y − del teclado numérico, se une y con doble clic se le da un nombre, por ejemplo R4A1. El amperímetro se conecta con esos dos nombres.</p><div class="uno"><figure class="cap"><a href="img/230.webp" target="_blank"><img src="img/230.webp" alt="Proteus básico: ubicación de voltímetros y amperímetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Copiar amperímetros con Block Copy</h3><a class="min" href="https://youtu.be/JPU1NjJCPBo?t=234" target="_blank" rel="noopener">&#9654; 3:54</a></div><p>Proteus no deja copiar un instrumento con Ctrl+C y Ctrl+V. Se selecciona el amperímetro con sus terminales con un recuadro y se usa el botón Block Copy: cada clic pone una copia; Escape termina. Luego solo se cambian los nombres de los terminales, escogiéndolos de la lista para no escribirlos mal.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Verificar las conexiones</h3><a class="min" href="https://youtu.be/JPU1NjJCPBo?t=332" target="_blank" rel="noopener">&#9654; 5:32</a></div><p>Clic derecho sobre un pin o cable, Highlight Net on a Sheet, y se escoge la hoja: Proteus resalta a qué está conectado ese nodo. Así se comprueba que la etiqueta une los puntos correctos antes de simular.</p><div class="uno"><figure class="cap"><a href="img/370.webp" target="_blank"><img src="img/370.webp" alt="Proteus básico: ubicación de voltímetros y amperímetros" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Análisis del circuito</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Cuántos amperímetros</h3><a class="min" href="https://youtu.be/JPU1NjJCPBo?t=504" target="_blank" rel="noopener">&#9654; 8:24</a></div><p>Dos resistencias en serie llevan la misma corriente, así que basta un amperímetro para las dos. Por eso en el ejercicio hay cuatro resistencias y tres amperímetros. Los voltímetros van en paralelo con lo que se quiere medir; hay que pensar el circuito para no poner instrumentos de más.</p><div class="uno"><figure class="cap"><a href="img/420.webp" target="_blank"><img src="img/420.webp" alt="Proteus básico: ubicación de voltímetros y amperímetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Arriba o abajo da igual</h3><a class="min" href="https://youtu.be/JPU1NjJCPBo?t=753" target="_blank" rel="noopener">&#9654; 12:33</a></div><p>La corriente de una resistencia se puede medir soltándola de cualquiera de sus dos lados: se suelta el cable, se nombra el pin y el punto donde estaba, y el amperímetro marca la misma corriente (aquí −0,92 mA en los dos casos).</p><div class="dos"><figure class="cap"><a href="img/600.webp" target="_blank"><img src="img/600.webp" alt="Proteus básico: ubicación de voltímetros y amperímetros" loading="lazy"></a></figure><figure class="cap"><a href="img/900.webp" target="_blank"><img src="img/900.webp" alt="Proteus básico: ubicación de voltímetros y amperímetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Tarea</h3><a class="min" href="https://youtu.be/JPU1NjJCPBo?t=1004" target="_blank" rel="noopener">&#9654; 16:44</a></div><p>Hasta aquí se trabajó corriente continua (baterías). Queda un ejercicio para resolver en Proteus, y después se pasa a corriente alterna con el multímetro y el osciloscopio.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=JPU1NjJCPBo" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
