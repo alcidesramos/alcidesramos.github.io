@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonido en la ESP32: ledcWriteTone, notas y dos parlantes · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="En la ESP32 el sonido no se hace con tone() sino con los canales LEDC: ledcAttachPin para asignar el parlante a un canal, ledcWriteTone para la frecuencia, ledcWrite(canal, 0) para el silencio y ledcWriteNote para tocar notas por octava; luego dos parlantes a la vez y el uso del protoboard.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/jLTorPmHZRM/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes · Paso a paso">
+  <meta property="og:description" content="En la ESP32 el sonido no se hace con tone() sino con los canales LEDC: ledcAttachPin para asignar el parlante a un canal, ledcWriteTone para la frecuencia, ledcWrite(canal, 0) para el silencio y ledcWriteNote para tocar notas por octava; luego dos parlantes a la vez y el uso del protoboard.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/jLTorPmHZRM/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/jLTorPmHZRM/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#esp32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Robótica elemental con ESP32 (clases en vivo) · Paso a paso</span>
+    <h1>Sonido en la ESP32 <span>con LEDC</span></h1>
+    <p class="lead">Lo que se hizo con Arduino no funcionó igual en la ESP32: al ser más poderosa, genera sonido con 16 canales que pueden manejar varios parlantes al tiempo.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=jLTorPmHZRM" target="_blank" rel="noopener">&#9654; Ver el video completo (35:32)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/900.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes"></figure>
+    <ul class="materiales"><li>Wokwi con ESP32</li><li>Uno o dos buzzers</li><li>Protoboard (breadboard)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Tono</a><a href="#f2">2 · Notas</a><a href="#f3">3 · Protoboard</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Un parlante</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Conectar el parlante</h3><a class="min" href="https://youtu.be/jLTorPmHZRM?t=36" target="_blank" rel="noopener">&#9654; 0:36</a></div><p>Se agrega el buzzer: un pin al 12 y el otro a tierra (o a un símbolo GND).</p><div class="uno"><figure class="cap"><a href="img/100.webp" target="_blank"><img src="img/100.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Canal y ledcAttachPin</h3><a class="min" href="https://youtu.be/jLTorPmHZRM?t=69" target="_blank" rel="noopener">&#9654; 1:09</a></div><p>La ESP32 tiene 16 canales (0 a 15) para generar señales. Con <code>ledcAttachPin(parlante, canal)</code> se conecta el pin del parlante a un canal. La función está hecha para LEDs, pero también sirve para sonido. El canal no es el pin: si no se quiere complicar, se deja en 0.</p><div class="uno"><figure class="cap"><a href="img/200.webp" target="_blank"><img src="img/200.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>ledcWriteTone</h3><a class="min" href="https://youtu.be/jLTorPmHZRM?t=277" target="_blank" rel="noopener">&#9654; 4:37</a></div><p>En el loop se saca la frecuencia por el canal con <code>ledcWriteTone(canal, frecuencia)</code> (con W y T mayúsculas) y se deja sonar con <code>delay()</code>.</p><div class="dos"><figure class="cap"><a href="img/300.webp" target="_blank"><img src="img/300.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure><figure class="cap"><a href="img/350.webp" target="_blank"><img src="img/350.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Silencio</h3><a class="min" href="https://youtu.be/jLTorPmHZRM?t=521" target="_blank" rel="noopener">&#9654; 8:41</a></div><p>Para callarlo se escribe 0 en el canal con <code>ledcWrite(canal, 0)</code> y un delay. En la llamada virtual el sonido solo se oye si se comparte la pestaña y no toda la pantalla.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>int parlante = 12;  // pin parlante
+int canal = 0;      // canal usado para el sonido, 0 al 15
+
+void setup() {
+  ledcAttachPin(parlante, canal);  // conecta el parlante al canal 0
+}
+
+void loop() {
+  ledcWriteTone(canal, 1000);  // saca un tono por el canal
+  delay(200);                  // por cuánto tiempo
+  ledcWriteTone(canal, 2000);
+  delay(400);
+  ledcWrite(canal, 0);         // silencio
+  delay(4000);
+}</code></pre></div><p class="ojo">Estas funciones son del núcleo ESP32 2.x, el que se usa en la clase. En el núcleo 3.x de Arduino-ESP32 la API LEDC cambió: se usa <code>ledcAttach(pin, frecuencia, resolución)</code> y las funciones reciben el pin en lugar del canal.</p><div class="uno"><figure class="cap"><a href="img/600.webp" target="_blank"><img src="img/600.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Notas y dos parlantes</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>ledcWriteNote</h3><a class="min" href="https://youtu.be/jLTorPmHZRM?t=631" target="_blank" rel="noopener">&#9654; 10:31</a></div><p>La ESP32 también toca notas: <code>ledcWriteNote(canal, NOTE_A, 4)</code>. Las notas A, B, C, D, E, F, G corresponden a la, si, do, re, mi, fa, sol, y el último número es la octava. Así es más fácil armar melodías para quien sabe música.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>ledcWriteNote(canal, NOTE_A, 4);
+delay(200);
+ledcWriteNote(canal, NOTE_B, 4);
+delay(200);
+ledcWriteNote(canal, NOTE_C, 4);
+delay(200);</code></pre></div><div class="uno"><figure class="cap"><a href="img/700.webp" target="_blank"><img src="img/700.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Segundo parlante</h3><a class="min" href="https://youtu.be/jLTorPmHZRM?t=754" target="_blank" rel="noopener">&#9654; 12:34</a></div><p>Se agrega otro buzzer en el pin 13 (la tierra se copia con Ctrl+C y Ctrl+V). En el código se declara <code>parlante1</code> en el canal 1, se conecta con otro <code>ledcAttachPin</code> y se le manda una nota distinta, por ejemplo NOTE_G. Los dos suenan al tiempo: hasta 16 sonidos mezclados.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>int parlante1 = 13;  // otro parlante
+int canal1 = 1;
+
+// en setup():
+ledcAttachPin(parlante1, canal1);
+
+// en loop():
+ledcWriteNote(canal1, NOTE_G, 4);  // segundo parlante</code></pre></div><div class="dos"><figure class="cap"><a href="img/830.webp" target="_blank"><img src="img/830.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure><figure class="cap"><a href="img/900.webp" target="_blank"><img src="img/900.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Protoboard</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Para qué sirve</h3><a class="min" href="https://youtu.be/jLTorPmHZRM?t=1098" target="_blank" rel="noopener">&#9654; 18:18</a></div><p>No siempre se puede conectar todo directo: si la tarjeta tuviera una sola tierra no se podrían conectar dos parlantes sin empalmar cables. Para eso está el protoboard (en Wokwi: breadboard, en tamaño completo, medio o mini).</p><div class="uno"><figure class="cap"><a href="img/1200.webp" target="_blank"><img src="img/1200.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Cómo está conectado</h3><a class="min" href="https://youtu.be/jLTorPmHZRM?t=1197" target="_blank" rel="noopener">&#9654; 19:57</a></div><p>En la parte central, los puntos de cada columna están unidos verticalmente (pero no con la columna vecina). Las filas de los bordes, marcadas en rojo y azul, están unidas horizontalmente y se usan para la tierra y la alimentación.</p><div class="uno"><figure class="cap"><a href="img/1260.webp" target="_blank"><img src="img/1260.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Conectar con nodos</h3><a class="min" href="https://youtu.be/jLTorPmHZRM?t=1302" target="_blank" rel="noopener">&#9654; 21:42</a></div><p>Si una fila del borde se conecta a GND, toda se vuelve tierra y ahí van los negativos de los dos parlantes. Las señales de los pines 12 y 13 se llevan a columnas distintas. Así se evitan cables sueltos y empalmes.</p><div class="dos"><figure class="cap"><a href="img/1320.webp" target="_blank"><img src="img/1320.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure><figure class="cap"><a href="img/1380.webp" target="_blank"><img src="img/1380.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure><figure class="cap"><a href="img/1420.webp" target="_blank"><img src="img/1420.webp" alt="Sonido en la ESP32: ledcWriteTone, notas y dos parlantes" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=jLTorPmHZRM" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

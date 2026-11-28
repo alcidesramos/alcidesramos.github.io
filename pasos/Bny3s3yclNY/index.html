@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mover un carro con dos motores y puente H: simulación en Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo se mueve un carro de dos motores y rueda loca, la tabla de códigos del puente H L298N (MI1, MI2, MIH, MD1, MD2, MDH), y un programa en Arduino simulado en Proteus que va adelante, atrás, derecha, izquierda y se detiene, con direccionales LED y un sonido al final.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/Bny3s3yclNY/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Mover un carro con dos motores y puente H: simulación en Proteus · Paso a paso">
+  <meta property="og:description" content="Cómo se mueve un carro de dos motores y rueda loca, la tabla de códigos del puente H L298N (MI1, MI2, MIH, MD1, MD2, MDH), y un programa en Arduino simulado en Proteus que va adelante, atrás, derecha, izquierda y se detiene, con direccionales LED y un sonido al final.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/Bny3s3yclNY/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/Bny3s3yclNY/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#esp32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Robótica elemental con ESP32 (clases en vivo) · Paso a paso</span>
+    <h1>Carro con <span>puente H</span></h1>
+    <p class="lead">Wokwi no simula motores ni el puente H, así que esta clase se muestra en Proteus con Arduino; el mismo código se pasa luego a la ESP32 del kit.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=Bny3s3yclNY" target="_blank" rel="noopener">&#9654; Ver el video completo (35:51)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/700.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus"></figure>
+    <ul class="materiales"><li>Kit de carro con dos motores y rueda loca</li><li>Puente H L298N</li><li>Batería de 7.2 V</li><li>ESP32 (en la simulación, Arduino Uno en Proteus)</li><li>LEDs amarillos con resistencias de 220 Ω y un buzzer</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Movimiento</a><a href="#f2">2 · Programa</a><a href="#f3">3 · Extras</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Cómo se mueve</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Dos motores y rueda loca</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=106" target="_blank" rel="noopener">&#9654; 1:46</a></div><p>Si los dos motores van hacia adelante el carro avanza; si van hacia atrás retrocede. Si el derecho va adelante y el izquierdo atrás, gira a la derecha sobre su propio centro (más rápido); al revés, gira a la izquierda. También puede girar dejando una rueda quieta. La rueda loca de adelante sigue a las otras.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>El puente H</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=410" target="_blank" rel="noopener">&#9654; 6:50</a></div><p>Los motores no se conectan directo al micro: se usa un puente H. A la tarjeta van la batería de 7.2 V, un motor a cada lado y seis pines de control: MI1, MI2 y MIH (motor izquierdo: dos de dirección y el habilitador) y MD1, MD2 y MDH (motor derecho).</p><div class="uno"><figure class="cap"><a href="img/450.webp" target="_blank"><img src="img/450.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Tabla de códigos</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=478" target="_blank" rel="noopener">&#9654; 7:58</a></div><p>Con el habilitador en 1: izquierdo con 0-1 va adelante y con 1-0 atrás; derecho con 1-0 adelante y 0-1 atrás. Con el habilitador en 0, o con 0-0, el motor se queda quieto (frena por inercia).</p><ul><li>Adelante: MI1=0, MI2=1, MD1=1, MD2=0, MIH=1, MDH=1</li><li>Atrás: MI1=1, MI2=0, MD1=0, MD2=1</li><li>Derecha: MI1=0, MI2=1, MD1=0, MD2=1</li><li>Izquierda: MI1=1, MI2=0, MD1=1, MD2=0</li><li>Quieto: todo en 0</li></ul><div class="uno"><figure class="cap"><a href="img/520.webp" target="_blank"><img src="img/520.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Simulación del carro</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=662" target="_blank" rel="noopener">&#9654; 11:02</a></div><p>En Proteus, con un modelo de carro (tortuga) se prueban los códigos a mano. En la vida real esos seis pines los maneja la tarjeta cerebro, la ESP32, por orden del programa o por Bluetooth.</p><div class="uno"><figure class="cap"><a href="img/700.webp" target="_blank"><img src="img/700.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Programa</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Pines del Arduino</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=732" target="_blank" rel="noopener">&#9654; 12:12</a></div><p>Se toman seis pines cualquiera: 3, 4, 5 para el motor izquierdo y 9, 10, 11 para el derecho. Por ahora el carro va a la máxima velocidad; el control de velocidad se ve más adelante.</p><div class="uno"><figure class="cap"><a href="img/740.webp" target="_blank"><img src="img/740.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Definir y configurar</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=799" target="_blank" rel="noopener">&#9654; 13:19</a></div><p>Con <code>#define</code> se nombran los pines y todos se configuran como salida. Para ir adelante se escribe el código de la tabla y un delay con el tiempo.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>// pines motor izquierda
+#define MI1 4
+#define MI2 5
+#define MIH 3
+// pines motor de la derecha
+#define MD1 11
+#define MD2 10
+#define MDH 9
+
+void setup() {
+  // todos los pines son salida
+  pinMode(MI1, OUTPUT); pinMode(MI2, OUTPUT); pinMode(MIH, OUTPUT);
+  pinMode(MD1, OUTPUT); pinMode(MD2, OUTPUT); pinMode(MDH, OUTPUT);
+}
+
+void loop() {
+  // adelante
+  digitalWrite(MI1, 0); digitalWrite(MI2, 1);
+  digitalWrite(MD1, 1); digitalWrite(MD2, 0);
+  digitalWrite(MIH, 1); digitalWrite(MDH, 1);
+  delay(1000);
+  // atrás
+  digitalWrite(MI1, 1); digitalWrite(MI2, 0);
+  digitalWrite(MD1, 0); digitalWrite(MD2, 1);
+  digitalWrite(MIH, 1); digitalWrite(MDH, 1);
+  delay(1000);
+  // ... derecha, izquierda y quieto con sus códigos
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/950.webp" target="_blank"><img src="img/950.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Adelante, atrás, derecha, izquierda, quieto</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=1178" target="_blank" rel="noopener">&#9654; 19:38</a></div><p>Se compila, se carga el archivo .hex en el Arduino de Proteus y se prueba. Luego se agregan derecha (3 segundos), izquierda (1 segundo) y quieto (todo en 0, 2 segundos). Si se quiere que la secuencia ocurra una sola vez, va en <code>setup()</code> y no en <code>loop()</code>.</p><div class="uno"><figure class="cap"><a href="img/1640.webp" target="_blank"><img src="img/1640.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Direccionales y sonido</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>LEDs direccionales</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=1424" target="_blank" rel="noopener">&#9654; 23:44</a></div><p>Se agregan dos LEDs amarillos con resistencia de 220 Ω: derecha en el pin 13 e izquierda en el 12, también como salidas. Adelante, apagados; atrás, los dos prendidos; a la derecha solo el derecho; a la izquierda solo el izquierdo; quieto, todo apagado.</p><div class="dos"><figure class="cap"><a href="img/1520.webp" target="_blank"><img src="img/1520.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/1930.webp" target="_blank"><img src="img/1930.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Sonido al final</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=1886" target="_blank" rel="noopener">&#9654; 31:26</a></div><p>Con un parlante en el pin 0 (definido como salida) se toca una melodía cuando el carro se detiene: <code>tone(parla, 1000); delay(200); tone(parla, 2000); delay(200); noTone(parla);</code>.</p><div class="dos"><figure class="cap"><a href="img/1990.webp" target="_blank"><img src="img/1990.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/2110.webp" target="_blank"><img src="img/2110.webp" alt="Mover un carro con dos motores y puente H: simulación en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Siguiente paso</h3><a class="min" href="https://youtu.be/Bny3s3yclNY?t=2118" target="_blank" rel="noopener">&#9654; 35:18</a></div><p>Con LEDs, parlante, motores y Bluetooth ya se pueden armar proyectos de robótica: el código pasa a la ESP32 y el carro se armará físicamente con el puente H del kit.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=Bny3s3yclNY" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

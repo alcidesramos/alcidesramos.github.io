@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manejar el carro por Bluetooth con la ESP32 y un gamepad en el celular · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Clase presencial: el programa del carro con procedimientos adelante, atrás, derecha, izquierda y parar, más BluetoothSerial; cada letra que llega del celular ejecuta un movimiento, y en Arduino Bluetooth Control se configura el gamepad para mandar la letra al presionar y P al soltar.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/PHHckhwUHhw/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Manejar el carro por Bluetooth con la ESP32 y un gamepad en el celular · Paso a paso">
+  <meta property="og:description" content="Clase presencial: el programa del carro con procedimientos adelante, atrás, derecha, izquierda y parar, más BluetoothSerial; cada letra que llega del celular ejecuta un movimiento, y en Arduino Bluetooth Control se configura el gamepad para mandar la letra al presionar y P al soltar.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/PHHckhwUHhw/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/PHHckhwUHhw/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#esp32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Robótica elemental con ESP32 (clases en vivo) · Paso a paso</span>
+    <h1>Carro por Bluetooth <span>con gamepad</span></h1>
+    <p class="lead">Se junta lo visto de motores y Bluetooth: el carro ya no arranca solo, espera órdenes del celular.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=PHHckhwUHhw" target="_blank" rel="noopener">&#9654; Ver el video completo (14:03)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/380.webp" alt="Manejar el carro por Bluetooth con la ESP32 y un gamepad en el celular"></figure>
+    <ul class="materiales"><li>Carro con ESP32, puente H y dos motores</li><li>IDE de Arduino con las tarjetas ESP32</li><li>Celular con Arduino Bluetooth Control</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Programa</a><a href="#f2">2 · Celular</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Programa</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Librería y pines</h3><a class="min" href="https://youtu.be/PHHckhwUHhw?t=11" target="_blank" rel="noopener">&#9654; 0:11</a></div><p>Se incluye BluetoothSerial y se crea el objeto SerialBT (ese nombre se puede cambiar, pero entonces hay que cambiarlo en todo el código). Se definen el LED de la tarjeta (pin 2) y los pines de los motores.</p><div class="uno"><figure class="cap"><a href="img/60.webp" target="_blank"><img src="img/60.webp" alt="Manejar el carro por Bluetooth con la ESP32 y un gamepad en el celular" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Procedimientos de movimiento</h3><a class="min" href="https://youtu.be/PHHckhwUHhw?t=163" target="_blank" rel="noopener">&#9654; 2:43</a></div><p>Cada movimiento es un procedimiento: adelante, atrás, derecha, izquierda y parar. Lo único que cambia entre ellos son los unos y ceros de los pines.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#include &quot;BluetoothSerial.h&quot;
+
+BluetoothSerial SerialBT;
+
+#define led 2
+#define MD1 12
+#define MD2 13
+#define MI1 14
+#define MI2 27
+
+void adelante() {
+  digitalWrite(MD1, 0);
+  digitalWrite(MD2, 1);
+  digitalWrite(MI1, 0);
+  digitalWrite(MI2, 1);
+}
+
+void atras() {
+  digitalWrite(MD1, 1);
+  digitalWrite(MD2, 0);
+  digitalWrite(MI1, 1);
+  digitalWrite(MI2, 0);
+}
+// ... derecha(), izquierda() y parar() (todo en 0)</code></pre></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Nombre del Bluetooth</h3><a class="min" href="https://youtu.be/PHHckhwUHhw?t=195" target="_blank" rel="noopener">&#9654; 3:15</a></div><p>En setup los pines de los motores y el LED son salidas, y se inicia el Bluetooth. El nombre entre comillas es el que aparece al escanear desde el celular: cada grupo debe ponerle uno distinto, o todos se conectarían al carro equivocado.</p><div class="uno"><figure class="cap"><a href="img/260.webp" target="_blank"><img src="img/260.webp" alt="Manejar el carro por Bluetooth con la ESP32 y un gamepad en el celular" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Órdenes por letras</h3><a class="min" href="https://youtu.be/PHHckhwUHhw?t=303" target="_blank" rel="noopener">&#9654; 5:03</a></div><p>El carro ya no arranca solo. Si hay datos disponibles (<code>available</code>), se lee la letra y se ejecuta: A adelante, B atrás, D derecha, I izquierda, P parar, L prende el LED y M lo apaga. Las letras se pueden cambiar, pero deben coincidir con las del celular.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void loop() {
+  // mira si hay datos en el puerto
+  if (SerialBT.available()) {
+    // guarda el dato leído
+    char dato = SerialBT.read();
+    // mira qué orden es y la ejecuta
+    if (dato == &#x27;A&#x27;) adelante();
+    else if (dato == &#x27;B&#x27;) atras();
+    else if (dato == &#x27;D&#x27;) derecha();
+    else if (dato == &#x27;I&#x27;) izquierda();
+    else if (dato == &#x27;P&#x27;) parar();
+    else if (dato == &#x27;L&#x27;) digitalWrite(led, 1);
+    else if (dato == &#x27;M&#x27;) digitalWrite(led, 0);
+  }
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/380.webp" target="_blank"><img src="img/380.webp" alt="Manejar el carro por Bluetooth con la ESP32 y un gamepad en el celular" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Desde el celular</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Programar y emparejar</h3><a class="min" href="https://youtu.be/PHHckhwUHhw?t=472" target="_blank" rel="noopener">&#9654; 7:52</a></div><p>Se compila, se programa la tarjeta (puerto COM y botón BOOT) y desde los ajustes de Bluetooth del celular se empareja con el nombre que se le puso. El carro debe estar encendido.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Configurar el gamepad</h3><a class="min" href="https://youtu.be/PHHckhwUHhw?t=609" target="_blank" rel="noopener">&#9654; 10:09</a></div><p>En Arduino Bluetooth Control se conecta al carro y se elige Gamepad. En la configuración, cada botón manda una letra al presionar y otra al soltar: flecha arriba manda A y al soltar P; abajo B y P; derecha D y P; izquierda I y P. Así el carro se mueve mientras se mantiene presionado.</p><p>El triángulo manda L y otro botón M para el LED; ahí no hace falta mandar P al soltar.</p><div class="uno"><figure class="cap"><a href="img/700.webp" target="_blank"><img src="img/700.webp" alt="Manejar el carro por Bluetooth con la ESP32 y un gamepad en el celular" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>A manejar</h3><a class="min" href="https://youtu.be/PHHckhwUHhw?t=747" target="_blank" rel="noopener">&#9654; 12:27</a></div><p>Con todo configurado, cada grupo maneja su carro desde el celular y se van rotando. Tarea: un video explicando el prototipo.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=PHHckhwUHhw" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

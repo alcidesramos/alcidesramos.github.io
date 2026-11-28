@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frecuencias, sonido y tonos con tone() en Wokwi · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Qué es la frecuencia y qué escuchamos (20 Hz a 20 kHz), ultrasonido, radio AM y FM, WiFi y Bluetooth a 2.4 GHz, y luego un buzzer en Wokwi: tone() para sacar un sonido, delay() para su duración y noTone() para los silencios, hasta armar una melodía.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/Iq8x0qgss64/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Frecuencias, sonido y tonos con tone() en Wokwi · Paso a paso">
+  <meta property="og:description" content="Qué es la frecuencia y qué escuchamos (20 Hz a 20 kHz), ultrasonido, radio AM y FM, WiFi y Bluetooth a 2.4 GHz, y luego un buzzer en Wokwi: tone() para sacar un sonido, delay() para su duración y noTone() para los silencios, hasta armar una melodía.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/Iq8x0qgss64/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/Iq8x0qgss64/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#esp32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Robótica elemental con ESP32 (clases en vivo) · Paso a paso</span>
+    <h1>Frecuencias y <span>tonos con tone()</span></h1>
+    <p class="lead">Cuando un LED prende y apaga muy rápido ya no se ve; si se sigue subiendo la frecuencia empieza a escucharse. Con esa idea se crean sonidos y melodías con el Arduino o la ESP32.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=Iq8x0qgss64" target="_blank" rel="noopener">&#9654; Ver el video completo (23:56)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1100.webp" alt="Frecuencias, sonido y tonos con tone() en Wokwi"></figure>
+    <ul class="materiales"><li>Wokwi con Arduino Uno (luego se pasa a la ESP32)</li><li>Buzzer (parlante)</li><li>Generador de tonos en línea (opcional, para probar qué se escucha)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Frecuencia</a><a href="#f2">2 · Tonos</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>La frecuencia</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Lo que escuchamos</h3><a class="min" href="https://youtu.be/Iq8x0qgss64?t=34" target="_blank" rel="noopener">&#9654; 0:34</a></div><p>Los humanos escuchamos de 20 Hz a 20 000 Hz, y con la edad el rango se reduce. Entre 40 kHz y 120 kHz está el ultrasonido: lo usan los silbatos para perros, los ahuyentadores de plagas, las ecografías, los sonares y los sensores de distancia.</p><div class="uno"><figure class="cap"><a href="img/410.webp" target="_blank"><img src="img/410.webp" alt="Frecuencias, sonido y tonos con tone() en Wokwi" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Radio, WiFi y microondas</h3><a class="min" href="https://youtu.be/Iq8x0qgss64?t=213" target="_blank" rel="noopener">&#9654; 3:33</a></div><p>Más arriba está la radio AM (600 a 1200 kHz) y la FM (88 a 108 MHz); para escucharlas se necesita un receptor. En 2.4 GHz trabajan el WiFi, el Bluetooth y los hornos microondas: a mayor frecuencia, menor longitud de onda.</p><p>Un módulo Bluetooth emite poca potencia, pero conviene no exponerse de más: por ejemplo, el router mejor en la sala que en la habitación.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Prueba de oído</h3><a class="min" href="https://youtu.be/Iq8x0qgss64?t=838" target="_blank" rel="noopener">&#9654; 13:58</a></div><p>Con un generador de tonos en línea se puede probar qué frecuencias escucha cada uno. La voz humana está aproximadamente entre 330 y 3300 Hz: la de los hombres más hacia los graves y la de las mujeres más hacia los agudos.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Sonido en Wokwi</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Conectar el buzzer</h3><a class="min" href="https://youtu.be/Iq8x0qgss64?t=1050" target="_blank" rel="noopener">&#9654; 17:30</a></div><p>En Wokwi se busca <b>buzzer</b>: el negro va a GND y el otro a un pin, por ejemplo el 7.</p><div class="uno"><figure class="cap"><a href="img/1100.webp" target="_blank"><img src="img/1100.webp" alt="Frecuencias, sonido y tonos con tone() en Wokwi" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Un tono con tone()</h3><a class="min" href="https://youtu.be/Iq8x0qgss64?t=1085" target="_blank" rel="noopener">&#9654; 18:05</a></div><p>Se declara el pin del parlante, se configura como salida y en el loop se usa <code>tone(pin, frecuencia)</code>, con un valor entre 20 y 20 000 Hz. Con 100 Hz casi no se oye; con 1000 Hz sí.</p><div class="uno"><figure class="cap"><a href="img/1130.webp" target="_blank"><img src="img/1130.webp" alt="Frecuencias, sonido y tonos con tone() en Wokwi" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Melodía</h3><a class="min" href="https://youtu.be/Iq8x0qgss64?t=1255" target="_blank" rel="noopener">&#9654; 20:55</a></div><p>Una melodía es sonar cada frecuencia un tiempo: <code>tone()</code> seguido de <code>delay()</code>. Para un silencio se usa <code>noTone()</code> y otro <code>delay()</code>. Tarea: inventar una melodía que suene mejor.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>int parlante = 7;  // pin del parlante
+
+void setup() {
+  pinMode(parlante, OUTPUT);  // el parlante es salida
+}
+
+void loop() {
+  tone(parlante, 1000);  // suena 1000 Hz
+  delay(200);            // por 200 ms
+  tone(parlante, 2000);
+  delay(200);
+  tone(parlante, 400);
+  delay(100);
+  noTone(parlante);      // silencio
+  delay(200);
+  tone(parlante, 4000);
+  delay(500);
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/1300.webp" target="_blank"><img src="img/1300.webp" alt="Frecuencias, sonido y tonos con tone() en Wokwi" loading="lazy"></a></figure><figure class="cap"><a href="img/1410.webp" target="_blank"><img src="img/1410.webp" alt="Frecuencias, sonido y tonos con tone() en Wokwi" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=Iq8x0qgss64" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

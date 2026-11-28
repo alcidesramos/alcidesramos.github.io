@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor ultrasónico HC-SR04 con ESP32 en Wokwi · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo funciona el HC-SR04 (disparo, eco y tiempo de vuelo), su conexión a la ESP32 en Wokwi, el pulso de 10 µs, pulseIn, la conversión a centímetros dividiendo entre 59, el monitor serie y un if/else que prende un LED cuando un objeto está a menos de 15 cm.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/DFvXuEQ-3wA/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Sensor ultrasónico HC-SR04 con ESP32 en Wokwi · Paso a paso">
+  <meta property="og:description" content="Cómo funciona el HC-SR04 (disparo, eco y tiempo de vuelo), su conexión a la ESP32 en Wokwi, el pulso de 10 µs, pulseIn, la conversión a centímetros dividiendo entre 59, el monitor serie y un if/else que prende un LED cuando un objeto está a menos de 15 cm.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/DFvXuEQ-3wA/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/DFvXuEQ-3wA/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#esp32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Robótica elemental con ESP32 (clases en vivo) · Paso a paso</span>
+    <h1>Sensor ultrasónico <span>HC-SR04</span></h1>
+    <p class="lead">Después de manejar motores, toca leer sensores. El sensor ultrasónico mide distancia como los murciélagos: manda un sonido y mide cuánto tarda en volver.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=DFvXuEQ-3wA" target="_blank" rel="noopener">&#9654; Ver el video completo (21:55)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1000.webp" alt="Sensor ultrasónico HC-SR04 con ESP32 en Wokwi"></figure>
+    <ul class="materiales"><li>Wokwi con ESP32</li><li>Sensor HC-SR04</li><li>LED (con resistencia en la vida real)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Conexión</a><a href="#f2">2 · Medir</a><a href="#f3">3 · Acción</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Conexión</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El sensor</h3><a class="min" href="https://youtu.be/DFvXuEQ-3wA?t=106" target="_blank" rel="noopener">&#9654; 1:46</a></div><p>En Wokwi se busca HC-SR04. Tiene VCC (5 V), GND, TRIG (disparo) y ECHO (eco). Se le da un pulso por TRIG, emite ultrasonido, si hay un objeto el sonido rebota y vuelve por ECHO; con el tiempo se calcula la distancia.</p><div class="uno"><figure class="cap"><a href="img/200.webp" target="_blank"><img src="img/200.webp" alt="Sensor ultrasónico HC-SR04 con ESP32 en Wokwi" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Pines</h3><a class="min" href="https://youtu.be/DFvXuEQ-3wA?t=187" target="_blank" rel="noopener">&#9654; 3:07</a></div><p>Disparo al pin 13 y eco al 12. Se definen con <code>#define</code>. El disparo es una salida (la tarjeta da la señal) y el eco es una entrada (la señal que regresa).</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Medir la distancia</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Pulso de disparo</h3><a class="min" href="https://youtu.be/DFvXuEQ-3wA?t=365" target="_blank" rel="noopener">&#9654; 6:05</a></div><p>En el loop se pone el disparo en alto 10 microsegundos y luego en bajo.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>pulseIn</h3><a class="min" href="https://youtu.be/DFvXuEQ-3wA?t=401" target="_blank" rel="noopener">&#9654; 6:41</a></div><p>Se crea una variable <code>long duracion</code> (puede tomar valores grandes) y se mide con <code>pulseIn(eco, HIGH)</code> cuánto tiempo estuvo en alto el eco: lo que tardó el sonido en ir y volver.</p><div class="uno"><figure class="cap"><a href="img/480.webp" target="_blank"><img src="img/480.webp" alt="Sensor ultrasónico HC-SR04 con ESP32 en Wokwi" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Pasar a centímetros</h3><a class="min" href="https://youtu.be/DFvXuEQ-3wA?t=511" target="_blank" rel="noopener">&#9654; 8:31</a></div><p>Con una variable <code>float distancia</code> se aplica la ecuación del sensor: la duración dividida entre 59.0 (con el .0 da decimales).</p><div class="uno"><figure class="cap"><a href="img/560.webp" target="_blank"><img src="img/560.webp" alt="Sensor ultrasónico HC-SR04 con ESP32 en Wokwi" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Ver la distancia</h3><a class="min" href="https://youtu.be/DFvXuEQ-3wA?t=611" target="_blank" rel="noopener">&#9654; 10:11</a></div><p>Se imprime por el puerto serie cada segundo. Al darle Play y hacer clic en el sensor se puede mover la distancia simulada: 400, 122, 121.6 cm... Más adelante ese mismo dato se mandará por Bluetooth.</p><div class="dos"><figure class="cap"><a href="img/690.webp" target="_blank"><img src="img/690.webp" alt="Sensor ultrasónico HC-SR04 con ESP32 en Wokwi" loading="lazy"></a></figure><figure class="cap"><a href="img/800.webp" target="_blank"><img src="img/800.webp" alt="Sensor ultrasónico HC-SR04 con ESP32 en Wokwi" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Actuar según la distancia</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>LED de alarma</h3><a class="min" href="https://youtu.be/DFvXuEQ-3wA?t=742" target="_blank" rel="noopener">&#9654; 12:22</a></div><p>Como Wokwi no simula los motores, se usa un LED en el pin 14 para representar la acción (en el carro real, frenar).</p></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>if / else</h3><a class="min" href="https://youtu.be/DFvXuEQ-3wA?t=782" target="_blank" rel="noopener">&#9654; 13:02</a></div><p><code>if</code> significa si y <code>else</code> si no: si la distancia es menor o igual a 15 cm se prende el LED; si no, se apaga. Al probarlo no prendía: faltaba configurar el LED como salida.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#define disparo 13
+#define eco 12
+#define led 14
+
+long duracion;
+float distancia;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(eco, INPUT);
+  pinMode(disparo, OUTPUT);
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  // aplica la señal de disparo
+  digitalWrite(disparo, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(disparo, LOW);
+  // leemos la señal
+  duracion = pulseIn(eco, HIGH);
+  distancia = duracion / 59.0;  // ecuación a distancia
+  // manda la información
+  Serial.print(&quot;distancia= &quot;);
+  Serial.println(distancia);
+  // realiza una acción acorde a la distancia leída
+  if (distancia &lt;= 15) digitalWrite(led, HIGH);
+  else digitalWrite(led, LOW);
+  delay(1000);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/880.webp" target="_blank"><img src="img/880.webp" alt="Sensor ultrasónico HC-SR04 con ESP32 en Wokwi" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Resultado</h3><a class="min" href="https://youtu.be/DFvXuEQ-3wA?t=984" target="_blank" rel="noopener">&#9654; 16:24</a></div><p>Con 2 cm el LED prende; a 200 cm se apaga. El sensor lee madera, metal, personas o ropa; lo que absorbe el sonido, como una esponja gruesa, no rebota bien. Los sonares de barcos y las ecografías usan el mismo principio.</p><div class="uno"><figure class="cap"><a href="img/1000.webp" target="_blank"><img src="img/1000.webp" alt="Sensor ultrasónico HC-SR04 con ESP32 en Wokwi" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=DFvXuEQ-3wA" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
