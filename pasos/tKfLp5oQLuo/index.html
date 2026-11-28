@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diseño de un filtro pasabanda de banda angosta con un solo operacional · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Se diseña con una hoja de Excel un filtro pasabanda de banda angosta con un solo amplificador operacional, se simula en Proteus en el tiempo y en frecuencia, se suman dos bandas como en un ecualizador y se ve cuánto cambia el filtro con valores comerciales.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/tKfLp5oQLuo/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Diseño de un filtro pasabanda de banda angosta con un solo operacional · Paso a paso">
+  <meta property="og:description" content="Se diseña con una hoja de Excel un filtro pasabanda de banda angosta con un solo amplificador operacional, se simula en Proteus en el tiempo y en frecuencia, se suman dos bandas como en un ecualizador y se ve cuánto cambia el filtro con valores comerciales.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/tKfLp5oQLuo/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/tKfLp5oQLuo/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#electronica-analoga">&larr; Volver al curso</a>
+    <span class="etiqueta">// Electrónica análoga · Paso a paso</span>
+    <h1>Filtro <span>pasabanda</span> de banda angosta</h1>
+    <p class="lead">Este filtro con un solo operacional puede hacerse tan fino que las frecuencias de corte baja y alta quedan muy juntas. Se escoge el capacitor y las dos frecuencias de corte, y las fórmulas dan las resistencias. Es un filtro muy sensible: los valores comerciales y la tolerancia de las resistencias cambian el ancho de banda.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=tKfLp5oQLuo" target="_blank" rel="noopener">&#9654; Ver el video completo (12:12)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/561.webp" alt="Diseño de un filtro pasabanda de banda angosta con un solo operacional"></figure>
+    <ul class="materiales"><li>Excel (o calculadora) con las fórmulas del filtro</li><li>Proteus</li><li>Amplificador operacional TL082 (o TL084) con fuente de ±10 V</li><li>Resistencias de precisión o trimmers para el montaje real</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Diseño</a><a href="#f2">2 · Simular</a><a href="#f3">3 · Ecualizador</a><a href="#f4">4 · Valores reales</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Diseño</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Las fórmulas</h3><a class="min" href="https://youtu.be/tKfLp5oQLuo?t=34" target="_blank" rel="noopener">&#9654; 0:34</a></div><p>El circuito es el clásico que sale al buscar «filtro banda angosta»: R1 a la entrada, R3 a tierra, dos capacitores iguales C, R2 de realimentación y R4 en la entrada no inversora. En la hoja se llenan los datos en rojo y calcula el resto.</p><p>Para el primer ejemplo, con C = 10 nF, Fl = 1 kHz y Fh = 2 kHz, la resonancia queda en 1,5 kHz y salen R1 = 31 820 Ω, R2 = R4 = 63 640 Ω y R3 = 1 873 Ω. Si las resistencias salen muy bajas, se baja el capacitor.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>Datos que se escogen: C, Fl (frecuencia baja), Fh (frecuencia alta)
+
+Fc = (Fh + Fl) / 2
+B  = (Fh - Fl) / 2
+R1 = 0.1591 / (C * B)
+R2 = 2 * R1
+R4 = R2
+R3 = R1 / (8 * pi^2 * R1^2 * C^2 * Fc^2 - 1)
+
+Comprobación con los valores que se monten:
+Fc = (0.1125 / (R1 * C)) * raiz(R1/R3 + 1)
+B  = 0.1591 / (R1 * C)
+Fh = Fc + B      Fl = Fc - B</code></pre></div><div class="uno"><figure class="cap"><a href="img/65.webp" target="_blank"><img src="img/65.webp" alt="Diseño de un filtro pasabanda de banda angosta con un solo operacional" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Simulación</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Montarlo en Proteus</h3><a class="min" href="https://youtu.be/tKfLp5oQLuo?t=101" target="_blank" rel="noopener">&#9654; 1:41</a></div><p>Se monta el filtro con los valores calculados y, con un selector, se le aplican señales de 100 Hz (por debajo), 1 kHz (corte bajo), 1,5 kHz (resonancia), 2 kHz (corte alto) y 5 kHz (por encima).</p><div class="uno"><figure class="cap"><a href="img/120.webp" target="_blank"><img src="img/120.webp" alt="Diseño de un filtro pasabanda de banda angosta con un solo operacional" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Respuesta en el tiempo</h3><a class="min" href="https://youtu.be/tKfLp5oQLuo?t=168" target="_blank" rel="noopener">&#9654; 2:48</a></div><p>En el osciloscopio: a 100 Hz y a 5 kHz la señal no pasa; en las frecuencias de corte pasa con una pequeña atenuación (los 3 dB); en la resonancia sale prácticamente con la misma amplitud, aunque desfasada.</p><div class="uno"><figure class="cap"><a href="img/230.webp" target="_blank"><img src="img/230.webp" alt="Diseño de un filtro pasabanda de banda angosta con un solo operacional" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Respuesta en frecuencia</h3><a class="min" href="https://youtu.be/tKfLp5oQLuo?t=268" target="_blank" rel="noopener">&#9654; 4:28</a></div><p>Se pone una gráfica de frecuencia, se arrastra a ella una sonda de voltaje en la salida y se le indica la entrada de referencia, de 10 Hz a 100 kHz (es audio). Con la barra espaciadora se calcula: la ganancia máxima está en la resonancia y cae fuerte a los dos lados.</p><div class="uno"><figure class="cap"><a href="img/285.webp" target="_blank"><img src="img/285.webp" alt="Diseño de un filtro pasabanda de banda angosta con un solo operacional" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Sumar bandas</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Dos filtros y un sumador</h3><a class="min" href="https://youtu.be/tKfLp5oQLuo?t=334" target="_blank" rel="noopener">&#9654; 5:34</a></div><p>Se copia el filtro (se exporta como clip de Proteus y se importa) para tener dos bandas con la misma señal de entrada, y se suman con un sumador de operacional, como en un ecualizador. Las resistencias del sumador conviene que sean de 10 kΩ o más, y la resistencia a tierra igual a la de realimentación, para mantener alta la impedancia de entrada y reducir el ruido.</p><p>Si Proteus da error de referencia duplicada, hay que renombrar los componentes copiados (C1 a C4) y dejar una sola sonda en la gráfica.</p><div class="uno"><figure class="cap"><a href="img/396.webp" target="_blank"><img src="img/396.webp" alt="Diseño de un filtro pasabanda de banda angosta con un solo operacional" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Segunda banda de 3 a 4 kHz</h3><a class="min" href="https://youtu.be/tKfLp5oQLuo?t=573" target="_blank" rel="noopener">&#9654; 9:33</a></div><p>Con Fl = 3 kHz y Fh = 4 kHz la hoja da R1 = 31 820 Ω, R2 = R4 = 63 640 Ω y R3 = 328 Ω. En la gráfica aparecen las dos bandas sumadas.</p><div class="uno"><figure class="cap"><a href="img/561.webp" target="_blank"><img src="img/561.webp" alt="Diseño de un filtro pasabanda de banda angosta con un solo operacional" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Ojo con los valores comerciales</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>El filtro es muy sensible</h3><a class="min" href="https://youtu.be/tKfLp5oQLuo?t=640" target="_blank" rel="noopener">&#9654; 10:40</a></div><p>Con valores comerciales (33 kΩ, 62 kΩ y 330 Ω) la banda ya no va de 3 000 a 4 000 Hz sino de unos 3 378 a 3 474 Hz. En banda angosta el cambio de resistencias es crítico: es mejor usar resistencias de precisión o un trimmer para ajustar el valor exacto, y tener en cuenta la tolerancia. La hoja tiene una sección para calcular Fc, B, Fh y Fl con los componentes reales.</p><div class="uno"><figure class="cap"><a href="img/671.webp" target="_blank"><img src="img/671.webp" alt="Diseño de un filtro pasabanda de banda angosta con un solo operacional" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=tKfLp5oQLuo" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo poner el beta y el VBE de un transistor en Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Para simular ejercicios de polarización que dan un beta fijo (150) y un VBE fijo, se usa un transistor NPN genérico en Proteus y se le cambian los parámetros BF y NF del modelo; NF se calcula con una recta en Excel.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/2S8IXfP33io/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Cómo poner el beta y el VBE de un transistor en Proteus · Paso a paso">
+  <meta property="og:description" content="Para simular ejercicios de polarización que dan un beta fijo (150) y un VBE fijo, se usa un transistor NPN genérico en Proteus y se le cambian los parámetros BF y NF del modelo; NF se calcula con una recta en Excel.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/2S8IXfP33io/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/2S8IXfP33io/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#electronica-analoga">&larr; Volver al curso</a>
+    <span class="etiqueta">// Electrónica análoga · Paso a paso</span>
+    <h1>Beta y V<sub>BE</sub> de un transistor en <span>Proteus</span></h1>
+    <p class="lead">Los ejercicios de los libros (estos son del libro de análisis y diseño de electrónica, con parámetros cambiados por el colega Carlos Gutiérrez) dan un beta y un VBE fijos, pero un transistor real como el 2N3904 tiene un beta que va de 100 a 300 y un VBE que cambia con la corriente. Con un transistor genérico y su modelo se puede simular tal cual lo pide el papel y ver si el transistor está en corte, en zona activa o saturado.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=2S8IXfP33io" target="_blank" rel="noopener">&#9654; Ver el video completo (12:02)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/336.webp" alt="Cómo poner el beta y el VBE de un transistor en Proteus"></figure>
+    <ul class="materiales"><li>Proteus</li><li>Excel para la recta de NF</li><li>Los ejercicios de polarización (β = 150, VBE dado)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Problema</a><a href="#f2">2 · BF y NF</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El problema</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El ejercicio</h3><a class="min" href="https://youtu.be/2S8IXfP33io?t=67" target="_blank" rel="noopener">&#9654; 1:07</a></div><p>El ejercicio da los resistores, Vcc = 15 V, un beta fijo de 150 y un VBE fijo (por ejemplo 0,75 V) y pide el punto Q. Para saber la zona se mide VCE: si es casi 0 está saturado; si la corriente de colector es 0 está en corte; si no, está en zona activa.</p><div class="uno"><figure class="cap"><a href="img/64.webp" target="_blank"><img src="img/64.webp" alt="Cómo poner el beta y el VBE de un transistor en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Un transistor real no sirve tal cual</h3><a class="min" href="https://youtu.be/2S8IXfP33io?t=100" target="_blank" rel="noopener">&#9654; 1:40</a></div><p>En la hoja de datos del 2N3904 el hFE va de 100 a 300 (y baja hasta 30 según la corriente), y el VBE de saturación está entre 0,65 y 0,95 V. Si se simula con él, el resultado no coincide con el del papel.</p><div class="uno"><figure class="cap"><a href="img/118.webp" target="_blank"><img src="img/118.webp" alt="Cómo poner el beta y el VBE de un transistor en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Medir en la simulación</h3><a class="min" href="https://youtu.be/2S8IXfP33io?t=167" target="_blank" rel="noopener">&#9654; 2:47</a></div><p>Se monta el circuito con amperímetros en base y colector y voltímetros entre base y emisor y entre colector y emisor (con etiquetas B y E para no tirar tantos cables). Con el 2N3904 da zona activa, pero el VBE no es el que pide el ejercicio.</p><div class="uno"><figure class="cap"><a href="img/227.webp" target="_blank"><img src="img/227.webp" alt="Cómo poner el beta y el VBE de un transistor en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Ajustar el modelo</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Transistor genérico y BF</h3><a class="min" href="https://youtu.be/2S8IXfP33io?t=302" target="_blank" rel="noopener">&#9654; 5:02</a></div><p>Se cambia por un transistor NPN genérico. Clic derecho, ayuda del modelo: el parámetro BF es la ganancia de corriente directa (beta). En las propiedades del transistor se escribe BF=150 y la simulación ya trabaja con beta 150.</p><div class="dos"><figure class="cap"><a href="img/336.webp" target="_blank"><img src="img/336.webp" alt="Cómo poner el beta y el VBE de un transistor en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/553.webp" target="_blank"><img src="img/553.webp" alt="Cómo poner el beta y el VBE de un transistor en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>NF para fijar el VBE</h3><a class="min" href="https://youtu.be/2S8IXfP33io?t=400" target="_blank" rel="noopener">&#9654; 6:40</a></div><p>El parámetro NF (coeficiente de emisión directo) vale 1 por defecto y cambia el VBE. Se simula con dos valores de NF, se anota el VBE que da cada uno y en Excel se hace un gráfico de dispersión con línea de tendencia y su ecuación.</p><p>En el video, con NF = 1 el VBE es 0,83 V y con NF = 0,6 es 0,5 V, de donde NF = 1,2121·VBE − 0,0061. Para VBE = 0,75 V sale NF = 0,9029.</p><div class="uno"><figure class="cap"><a href="img/445.webp" target="_blank"><img src="img/445.webp" alt="Cómo poner el beta y el VBE de un transistor en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Resultado</h3><a class="min" href="https://youtu.be/2S8IXfP33io?t=540" target="_blank" rel="noopener">&#9654; 9:00</a></div><p>Con BF=150 y NF=0,9029 la simulación da el VBE del ejercicio. Así el transistor se comporta como pide el libro, y se ve en qué zona queda: en el ejercicio con la resistencia de base al colector, VCE es casi 0, o sea que el transistor está saturado y la corriente de colector es la de saturación.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>{PRIMITIVE=ANALOGUE}
+BF=150
+NF=0.9029</code></pre></div><div class="uno"><figure class="cap"><a href="img/662.webp" target="_blank"><img src="img/662.webp" alt="Cómo poner el beta y el VBE de un transistor en Proteus" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=2S8IXfP33io" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

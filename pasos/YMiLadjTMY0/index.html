@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Por qué se pone un seguidor de voltaje entre un sensor y el microcontrolador, y por qué conviene dejar el 741 y usar operacionales de fuente simple y rail to rail como el MCP6002. Al final, un convertidor de 4-20 mA a voltaje para el micro.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/YMiLadjTMY0/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail · Paso a paso">
+  <meta property="og:description" content="Por qué se pone un seguidor de voltaje entre un sensor y el microcontrolador, y por qué conviene dejar el 741 y usar operacionales de fuente simple y rail to rail como el MCP6002. Al final, un convertidor de 4-20 mA a voltaje para el micro.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/YMiLadjTMY0/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/YMiLadjTMY0/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#electronica-analoga">&larr; Volver al curso</a>
+    <span class="etiqueta">// Electrónica análoga · Paso a paso</span>
+    <h1>El operacional como <span>seguidor</span> y el rail to rail</h1>
+    <p class="lead">El sensor quiere ver una resistencia de entrada alta y el micro quiere que lo que le llega tenga resistencia de salida baja. El seguidor de voltaje con operacional cumple las dos cosas: el triángulo del símbolo recuerda impedancia de entrada alta y de salida baja. Luego se comparan en Proteus el 741, el TL082, el LM358 y un rail to rail para ver cuál entrega a la salida el mismo voltaje de la entrada con una sola fuente de 5 V.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=YMiLadjTMY0" target="_blank" rel="noopener">&#9654; Ver el video completo (15:02)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/719.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail"></figure>
+    <ul class="materiales"><li>Proteus</li><li>Operacionales 741, TL082 (o TL072, TL084), LM358 (o LM324) y uno rail to rail como el MCP6002</li><li>Resistencia de 220 Ω de precisión para el convertidor de 4-20 mA</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Seguidor</a><a href="#f2">2 · Comparar</a><a href="#f3">3 · 4-20 mA</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Por qué un seguidor</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Lo que quiere el micro y lo que quiere el sensor</h3><a class="min" href="https://youtu.be/YMiLadjTMY0?t=32" target="_blank" rel="noopener">&#9654; 0:32</a></div><p>Al conectar un sensor a un canal análogo hay dos resistencias: la de salida del sensor y la interna del micro. El micro quiere que la de salida sea pequeña, para que todo el voltaje caiga en su resistencia interna. El sensor quiere que la del micro sea alta, por la misma razón. Normalmente no se conoce ninguna de las dos.</p><div class="uno"><figure class="cap"><a href="img/246.webp" target="_blank"><img src="img/246.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>El seguidor de voltaje</h3><a class="min" href="https://youtu.be/YMiLadjTMY0?t=206" target="_blank" rel="noopener">&#9654; 3:26</a></div><p>El operacional como seguidor tiene resistencia de entrada alta (el lado ancho del triángulo) y de salida baja (la punta). Puesto en la mitad, el sensor ve una entrada alta y el micro ve una salida baja, y el voltaje que entra es el mismo que sale: acopla las impedancias.</p><div class="uno"><figure class="cap"><a href="img/305.webp" target="_blank"><img src="img/305.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Comparar operacionales</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>741</h3><a class="min" href="https://youtu.be/YMiLadjTMY0?t=341" target="_blank" rel="noopener">&#9654; 5:41</a></div><p>El 741 necesita fuente doble (aquí ±10 V). Con fuente doble sigue la entrada, pero cuando la entrada se acerca al voltaje de alimentación ya no es capaz de sacarlo. Además tiene poca ganancia y un ancho de banda de 1 MHz.</p><div class="uno"><figure class="cap"><a href="img/364.webp" target="_blank"><img src="img/364.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>TL082 y similares</h3><a class="min" href="https://youtu.be/YMiLadjTMY0?t=410" target="_blank" rel="noopener">&#9654; 6:50</a></div><p>El TL082, TL072, TL081 o TL071 (TL084 o TL074 si se necesitan cuatro) tienen entrada JFET: más ganancia, más ancho de banda y menos ruido. Si hay fuente doble son mejor opción, pero con la misma alimentación de la señal tienen una caída de alrededor del 15 %.</p><div class="uno"><figure class="cap"><a href="img/483.webp" target="_blank"><img src="img/483.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>LM358 o LM324: fuente simple</h3><a class="min" href="https://youtu.be/YMiLadjTMY0?t=510" target="_blank" rel="noopener">&#9654; 8:30</a></div><p>En circuitos con micro casi nunca hay fuente negativa. El LM358 o el LM324 trabajan con una sola fuente: con 1, 2 o 3 V de entrada salen iguales, pero si la entrada se acerca a los 5 V de alimentación no llegan.</p><div class="uno"><figure class="cap"><a href="img/601.webp" target="_blank"><img src="img/601.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Rail to rail</h3><a class="min" href="https://youtu.be/YMiLadjTMY0?t=609" target="_blank" rel="noopener">&#9654; 10:09</a></div><p>Para aprovechar todo el rango, de 0 a la alimentación, se usa un operacional rail to rail. Se busca «rail» en la librería de Proteus y se escoge uno. Con 5 V de entrada saca 4,99 V. Uno muy bueno es el MCP6002 de Microchip: con una sola fuente de 5 V (batería, cargador o power bank) hace un seguidor en todo el rango.</p><div class="dos"><figure class="cap"><a href="img/660.webp" target="_blank"><img src="img/660.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail" loading="lazy"></a></figure><figure class="cap"><a href="img/719.webp" target="_blank"><img src="img/719.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Aplicación: 4-20 mA</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Convertidor de corriente a voltaje</h3><a class="min" href="https://youtu.be/YMiLadjTMY0?t=744" target="_blank" rel="noopener">&#9654; 12:24</a></div><p>Los sensores industriales entregan de 4 a 20 mA. La corriente pasa por una resistencia de precisión de 220 Ω y el voltaje se lleva al micro a través del seguidor, para no meter la corriente directo al micro ni poner la resistencia en paralelo con su entrada (daría lecturas no lineales). Con 4 mA el micro lee 0,88 V y con 20 mA lee 4,4 V; luego el micro lo convierte a la variable que sea.</p><div class="dos"><figure class="cap"><a href="img/837.webp" target="_blank"><img src="img/837.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail" loading="lazy"></a></figure><figure class="cap"><a href="img/897.webp" target="_blank"><img src="img/897.webp" alt="Amplificador operacional: por qué usarlo como seguidor de voltaje y la tecnología rail to rail" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=YMiLadjTMY0" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
