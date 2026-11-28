@@ -14,6 +14,7 @@
   let actual = null, micro = 'Todos';
 
   function textoCodigo(u) {
+    if (/CODIGOS_LIBSTOCK/i.test(u)) return 'Libstock';
     if (/github\.com/.test(u)) return 'Código en GitHub';
     if (/libstock/.test(u)) return 'Código en Libstock';
     if (/drive\.google/.test(u)) return 'Programas en Drive';

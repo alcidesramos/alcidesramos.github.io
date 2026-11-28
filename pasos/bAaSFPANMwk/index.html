@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Abrir un proyecto existente en CubeIDE, cómo es por dentro un display de 7 segmentos (ánodo y cátodo común) y cómo probarlo con multímetro, conexión en Proteus con etiquetas, escribir todos los segmentos de una vez con GPIOA-&gt;ODR en binario o hexadecimal, y empaquetar el mensaje HOLA en un procedimiento con parámetro de retardo.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/bAaSFPANMwk/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros · Paso a paso">
+  <meta property="og:description" content="Abrir un proyecto existente en CubeIDE, cómo es por dentro un display de 7 segmentos (ánodo y cátodo común) y cómo probarlo con multímetro, conexión en Proteus con etiquetas, escribir todos los segmentos de una vez con GPIOA-&gt;ODR en binario o hexadecimal, y empaquetar el mensaje HOLA en un procedimiento con parámetro de retardo.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/bAaSFPANMwk/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/bAaSFPANMwk/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1>Display 7 segmentos con <span>ODR</span></h1>
+    <p class="lead">Clase en vivo del semestre 2026-I. Se muestran las formas de abrir un proyecto (el .ioc, File → Open Projects from File System). Se explica el display de 7 segmentos, se configuran siete pines seguidos del puerto A, se conecta en Proteus y se prenden los segmentos con HAL_GPIO_WritePin. Luego se escribe el puerto completo con el registro ODR, se usa una aplicación para obtener el código de cada letra y se crea un procedimiento hola con un parámetro para cambiar la velocidad.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=bAaSFPANMwk" target="_blank" rel="noopener">&#9654; Ver el video completo (73:09)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/3000.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros"></figure>
+    <ul class="materiales"><li>STM32CubeIDE con CubeMX</li><li>Proteus con la Black Pill y 7SEG-COM-CATHODE</li><li>Aplicación para calcular códigos de 7 segmentos</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Abrir</a><a href="#f2">2 · Display</a><a href="#f3">3 · ODR</a><a href="#f4">4 · Procedimientos</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Abrir un proyecto</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Desde el .ioc o desde la IDE</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=37" target="_blank" rel="noopener">&#9654; 0:37</a></div><p>Una opción es abrir el archivo .ioc (CubeMX) y generar código, que abre el proyecto en la IDE. Si solo se va a cambiar el software, en la IDE se usa <b>File → Open Projects from File System</b>, se escoge la carpeta del proyecto y se carga. Si dice que ya está importado, se borra el viejo del explorador y se vuelve a abrir.</p><div class="uno"><figure class="cap"><a href="img/160.webp" target="_blank"><img src="img/160.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>El display</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Qué hay dentro</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=324" target="_blank" rel="noopener">&#9654; 5:24</a></div><p>Son siete LED (segmentos a a g, más el punto). En el <b>cátodo común</b> todos los negativos están unidos y se prende con 1; en el <b>ánodo común</b> están unidos los positivos y se prende con 0.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Probarlo con multímetro</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=424" target="_blank" rel="noopener">&#9654; 7:04</a></div><p>Si se borró la referencia, con el multímetro en prueba de diodo se busca el común: si prende con la punta negra en el común es cátodo común. Luego se toca cada pin para saber qué segmento es.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Pines en CubeMX</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=631" target="_blank" rel="noopener">&#9654; 10:31</a></div><p>Se configuran siete pines de salida con nombres de mínimo tres letras (DPA, DPB… de display pin A). Conviene que sean seguidos en el mismo puerto (PA0 a PA6, a en PA0) para lo que viene después.</p><div class="uno"><figure class="cap"><a href="img/700.webp" target="_blank"><img src="img/700.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Prender con WritePin</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=1170" target="_blank" rel="noopener">&#9654; 19:30</a></div><p>Una línea de HAL_GPIO_WritePin por segmento, con 1 o 0 según el número. Como todos están en el puerto A, solo cambia el pin.</p><div class="uno"><figure class="cap"><a href="img/1240.webp" target="_blank"><img src="img/1240.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Conexión en Proteus</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=1563" target="_blank" rel="noopener">&#9654; 26:03</a></div><p>Se busca 7SEG-COM-CATHODE. En Proteus se pueden usar etiquetas de una sola letra (A, B, C…) en el micro y en el display, y copiarlas con <b>Block copy</b>. Una sola resistencia del común a tierra (en Proteus de 20 a 30 Ω, en la vida real 220 Ω); lo estricto es una resistencia por segmento.</p><div class="dos"><figure class="cap"><a href="img/1600.webp" target="_blank"><img src="img/1600.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure><figure class="cap"><a href="img/2300.webp" target="_blank"><img src="img/2300.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Registro ODR</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Escribir todo el puerto</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=2393" target="_blank" rel="noopener">&#9654; 39:53</a></div><p>Cada puerto tiene registros: <b>IDR</b> de entrada, <b>ODR</b> de salida y otros. Con GPIOA-&gt;ODR se escribe el puerto completo en una sola línea. El bit menos significativo (derecha) es PA0, el segmento a. Con 0b se escribe en binario y con 0x en hexadecimal.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>GPIOA-&amp;gt;ODR=0b1101101;  // el 5</code></pre></div><div class="dos"><figure class="cap"><a href="img/2430.webp" target="_blank"><img src="img/2430.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure><figure class="cap"><a href="img/2800.webp" target="_blank"><img src="img/2800.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Códigos con una aplicación</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=2870" target="_blank" rel="noopener">&#9654; 47:50</a></div><p>Una aplicación de 7 segmentos da el código de cada carácter en hexadecimal, decimal o binario (por ejemplo la H es 0xF6, 246 o 0b11110110). Se usa el sistema que resulte más cómodo: binario cuando hay pocos bits y hexadecimal cuando son muchos.</p><div class="dos"><figure class="cap"><a href="img/2910.webp" target="_blank"><img src="img/2910.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure><figure class="cap"><a href="img/3000.webp" target="_blank"><img src="img/3000.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Mensaje HOLA</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=3000" target="_blank" rel="noopener">&#9654; 50:00</a></div><p>Se ponen las letras una detrás de otra con un retardo entre ellas; sin retardo el ojo no alcanza a ver cada letra.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>GPIOA-&amp;gt;ODR=0b11110110;  // H
+HAL_Delay(500);
+GPIOA-&amp;gt;ODR=0b10111111;  // O
+// ...</code></pre></div><div class="uno"><figure class="cap"><a href="img/3120.webp" target="_blank"><img src="img/3120.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Procedimientos</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Crear un procedimiento</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=3216" target="_blank" rel="noopener">&#9654; 53:36</a></div><p>Un procedimiento es void nombre() { código }. Se puede declarar arriba con su código o dejar la cabecera arriba y el código abajo. Si no se llama en el while, no hace nada.</p><div class="dos"><figure class="cap"><a href="img/3330.webp" target="_blank"><img src="img/3330.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure><figure class="cap"><a href="img/3400.webp" target="_blank"><img src="img/3400.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Con parámetro</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=3426" target="_blank" rel="noopener">&#9654; 57:06</a></div><p>Para decir hola lento y rápido con el mismo procedimiento se le pasa el retardo como parámetro. Escoger bien el tipo: un retardo no es negativo ni decimal, así que no se usa int ni float.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void hola(uint16_t delay)
+{
+  // ... letras con GPIOA-&amp;gt;ODR
+  HAL_Delay(delay);
+}
+
+while (1)
+{
+  hola(1000);
+  hola(100);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/3620.webp" target="_blank"><img src="img/3620.webp" alt="Clase 2026-I: display de 7 segmentos con STM32, escribir el puerto completo con el registro ODR y procedimientos con parámetros" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Parcial y laboratorio</h3><a class="min" href="https://youtu.be/bAaSFPANMwk?t=3683" target="_blank" rel="noopener">&#9654; 61:23</a></div><p>El parcial: ocho procedimientos con parámetros repartidos entre juego de luces, display y melodías, llamando seis en el while. El laboratorio: crear el .hex, cargarlo con el programador, proteger el micro y cambiar el LED a otro pin montado en protoboard.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=bAaSFPANMwk" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
