@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DT-06: conexión a Ubidots, introducción al internet de las cosas · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Se crea en Ubidots un dispositivo con variables de monitoreo (LED y temperatura) y de control (switch y PWM), un dashboard con sus widgets, y se prueba enviando y pidiendo datos por HTTP, primero desde el PC con Hercules y luego a través del módulo WiFi DT-06 por puerto serial.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/ocliuvPF9bI/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="DT-06: conexión a Ubidots, introducción al internet de las cosas · Paso a paso">
+  <meta property="og:description" content="Se crea en Ubidots un dispositivo con variables de monitoreo (LED y temperatura) y de control (switch y PWM), un dashboard con sus widgets, y se prueba enviando y pidiendo datos por HTTP, primero desde el PC con Hercules y luego a través del módulo WiFi DT-06 por puerto serial.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/ocliuvPF9bI/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/ocliuvPF9bI/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#iot">&larr; Volver al curso</a>
+    <span class="etiqueta">// Internet de las cosas (IoT) · Paso a paso</span>
+    <h1>DT-06 conectado a <span>Ubidots</span></h1>
+    <p class="lead">Ubidots es una plataforma de IoT: el equipo envía datos con un POST por HTTP y lee las órdenes del tablero con un GET. Antes de conectar el STM32 se prueba todo a mano: primero con un cliente TCP en el PC y después configurando el DT-06 como cliente TCP de Ubidots, de modo que lo que llegue por su puerto serial (lo que enviará el micro en el siguiente video) salga a internet.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=ocliuvPF9bI" target="_blank" rel="noopener">&#9654; Ver el video completo (13:16)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/426.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas"></figure>
+    <ul class="materiales"><li>Cuenta en Ubidots (industrial.ubidots.com)</li><li>Módulo WiFi DT-06 (ESP8285)</li><li>Hercules SETUP utility (cliente TCP y terminal serial)</li><li>Adaptador USB-serial para el DT-06</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Ubidots</a><a href="#f2">2 · Hercules</a><a href="#f3">3 · DT-06</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Configurar Ubidots</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Crear el dispositivo</h3><a class="min" href="https://youtu.be/ocliuvPF9bI?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>En Devices se borra el dispositivo que viene por defecto y se crea uno nuevo en blanco (Blank Device). En el video se llama SUSCRIBETE.</p><div class="uno"><figure class="cap"><a href="img/10.webp" target="_blank"><img src="img/10.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Variables de monitoreo</h3><a class="min" href="https://youtu.be/ocliuvPF9bI?t=74" target="_blank" rel="noopener">&#9654; 1:14</a></div><p>Dentro del dispositivo se agregan las variables raw led y temperatura. Ojo con el API label: mayúsculas y minúsculas cuentan, porque es el nombre que se usa en la trama.</p><div class="uno"><figure class="cap"><a href="img/114.webp" target="_blank"><img src="img/114.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Dashboard</h3><a class="min" href="https://youtu.be/ocliuvPF9bI?t=106" target="_blank" rel="noopener">&#9654; 1:46</a></div><p>En Data, Dashboards se crea un tablero y se agregan widgets: un indicador para el LED y un termómetro para la temperatura, cada uno asociado a su dispositivo y variable. La apariencia y los colores se pueden configurar.</p><div class="uno"><figure class="cap"><a href="img/166.webp" target="_blank"><img src="img/166.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Probar desde el PC</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Enviar datos con POST</h3><a class="min" href="https://youtu.be/ocliuvPF9bI?t=174" target="_blank" rel="noopener">&#9654; 2:54</a></div><p>Con Hercules, en TCP Client, se conecta a things.ubidots.com puerto 80 y se envía la trama. El token es único de cada cuenta (en API Credentials) y no se debe compartir. El 30 de Content-Length es la longitud del JSON: si cambia la trama, hay que cambiarlo (el micro deberá calcularlo).</p><p>Al enviar, el LED del tablero se enciende y el termómetro marca la temperatura; cambiando los valores se apaga el LED o sube la temperatura. Eso es monitoreo.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>POST /api/v1.6/devices/SUSCRIBETE/?token=TU_TOKEN HTTP/1.1
+Host: things.ubidots.com
+Content-Type: application/json
+Content-Length: 30
+
+{&quot;led&quot;: 1,&quot;temperatura&quot;: 70.2}</code></pre></div><div class="uno"><figure class="cap"><a href="img/426.webp" target="_blank"><img src="img/426.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Variables de control</h3><a class="min" href="https://youtu.be/ocliuvPF9bI?t=309" target="_blank" rel="noopener">&#9654; 5:09</a></div><p>Se agregan las variables suiche y pwm, y en el tablero un widget switch y un slider asociados a ellas.</p><div class="dos"><figure class="cap"><a href="img/322.webp" target="_blank"><img src="img/322.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas" loading="lazy"></a></figure><figure class="cap"><a href="img/374.webp" target="_blank"><img src="img/374.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Leer el tablero con GET</h3><a class="min" href="https://youtu.be/ocliuvPF9bI?t=378" target="_blank" rel="noopener">&#9654; 6:18</a></div><p>Para saber qué ordenó el usuario se pide el último valor de la variable con GET. La respuesta es larga (el micro necesitará un buffer de 500 a 1000 bytes); el dato está después de "value": por ejemplo 1.0 si el switch está encendido o 84.0 si el slider del PWM está en 84.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>GET /api/v1.6/devices/SUSCRIBETE/pwm/values?page_size=1&amp;token=TU_TOKEN HTTP/1.1
+Host: things.ubidots.com
+
+(respuesta, resumida)
+HTTP/1.1 200 OK
+content-type: application/json
+...
+{&quot;count&quot;: true, ... &quot;results&quot;: [{&quot;timestamp&quot;: ..., &quot;value&quot;: 84.0, &quot;context&quot;: {}}]}</code></pre></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>A través del DT-06</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Conectar el módulo a la red WiFi</h3><a class="min" href="https://youtu.be/ocliuvPF9bI?t=514" target="_blank" rel="noopener">&#9654; 8:34</a></div><p>Desde la página de configuración del DT-06 (en su propia red, 192.168.4.1) se ponen en Station Settings el nombre y la clave de la red WiFi que tiene internet. Se guarda y se resetea el módulo.</p><div class="uno"><figure class="cap"><a href="img/530.webp" target="_blank"><img src="img/530.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Cliente TCP de Ubidots</h3><a class="min" href="https://youtu.be/ocliuvPF9bI?t=583" target="_blank" rel="noopener">&#9654; 9:43</a></div><p>En Network el módulo ya no es servidor sino cliente TCP: se pone things.ubidots.com y el puerto 80, se guarda y se resetea.</p><div class="uno"><figure class="cap"><a href="img/634.webp" target="_blank"><img src="img/634.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Enviar por el puerto serial</h3><a class="min" href="https://youtu.be/ocliuvPF9bI?t=656" target="_blank" rel="noopener">&#9654; 10:56</a></div><p>Ahora el PC puede estar en cualquier otra red. Se abre el puerto serial del DT-06 en Hercules y se envía la misma trama POST: el módulo la reenvía a Ubidots y el tablero cambia. Igual con el GET: por el serial llega la respuesta con el valor del switch o del PWM. Eso es lo que hará el STM32 en el siguiente video.</p><div class="uno"><figure class="cap"><a href="img/738.webp" target="_blank"><img src="img/738.webp" alt="DT-06: conexión a Ubidots, introducción al internet de las cosas" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=ocliuvPF9bI" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
