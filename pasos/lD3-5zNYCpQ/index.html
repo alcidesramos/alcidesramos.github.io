@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Primera clase de una serie para controlar la velocidad de un motor DC con encoder: qué dice el teorema de muestreo, por qué en la práctica se muestrea de 4 a 8 veces la frecuencia de la señal, cómo se comprueba con señales en Proteus y con audio remuestreado, y el montaje en Proteus del motor con puente H y frecuencímetro.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/lD3-5zNYCpQ/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada · Paso a paso">
+  <meta property="og:description" content="Primera clase de una serie para controlar la velocidad de un motor DC con encoder: qué dice el teorema de muestreo, por qué en la práctica se muestrea de 4 a 8 veces la frecuencia de la señal, cómo se comprueba con señales en Proteus y con audio remuestreado, y el montaje en Proteus del motor con puente H y frecuencímetro.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/lD3-5zNYCpQ/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/lD3-5zNYCpQ/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#conceptos-electronica">&larr; Volver al curso</a>
+    <span class="etiqueta">// Conceptos de electrónica · Paso a paso</span>
+    <h1>Teorema de <span>muestreo</span> de Nyquist-Shannon</h1>
+    <p class="lead">Para controlar un motor hay que leer su encoder lo bastante rápido. La teoría pide muestrear a más del doble de la frecuencia de la señal, pero eso solo asegura la frecuencia, no la forma: para la forma hacen falta entre 4 y 8 muestras por periodo. Se comprueba dibujando muestras sobre señales en Proteus, remuestreando tonos de audio y, al final, se arma en Proteus el sistema motor, puente H y frecuencímetro que se usará con el microcontrolador en los siguientes videos.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=lD3-5zNYCpQ" target="_blank" rel="noopener">&#9654; Ver el video completo (30:26)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1821.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada"></figure>
+    <ul class="materiales"><li>Proteus</li><li>Motorreductor DC con encoder de cuadratura (efecto Hall)</li><li>Puente H L298 (módulo tipo Arduino)</li><li>Un generador de tonos y un editor de audio (para el remuestreo)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Sistema</a><a href="#f2">2 · Teoría</a><a href="#f3">3 · Audio</a><a href="#f4">4 · Montaje</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El sistema</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Motor con encoder y puente H</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=32" target="_blank" rel="noopener">&#9654; 0:32</a></div><p>El sistema es un motorreductor (permite poner carga y crear perturbaciones) con un encoder de cuadratura de efecto Hall. El encoder da dos señales, A y B, desfasadas 90°: según cuál llegue primero se sabe el sentido de giro, y su frecuencia da la velocidad.</p><p>Para mover el motor basta un puente H como el módulo L298 que venden para Arduino, que recibe el PWM del microcontrolador.</p><div class="uno"><figure class="cap"><a href="img/130.webp" target="_blank"><img src="img/130.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>El motor con encoder en Proteus</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=164" target="_blank" rel="noopener">&#9654; 2:44</a></div><p>En Proteus, buscando «encoder», hay un motor con encoder. Alimentado con 12 V y con un osciloscopio en A y B se ven las dos señales desfasadas; la tercera salida (índice, una vez por vuelta) solo la traen algunos encoders.</p><p>Lo importante es muestrear esa señal lo bastante rápido, porque el motor cambia de velocidad muy deprisa.</p><div class="uno"><figure class="cap"><a href="img/251.webp" target="_blank"><img src="img/251.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>El teorema en teoría</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Qué dice el teorema</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=270" target="_blank" rel="noopener">&#9654; 4:30</a></div><p>Nyquist lo planteó en 1928 y Shannon lo publicó después: la frecuencia de muestreo debe ser mayor que dos veces la frecuencia de la señal para poder reconstruirla.</p><p>Con técnicas de sistemas embebidos en tiempo real (por ejemplo captura de entrada) se puede obtener la frecuencia de una señal conocida muestreando menos, pero eso no contradice el teorema.</p><div class="uno"><figure class="cap"><a href="img/372.webp" target="_blank"><img src="img/372.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Muestrear una señal cuadrada</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=469" target="_blank" rel="noopener">&#9654; 7:49</a></div><p>Con una resistencia de 1 kΩ como carga y un pulso de 0 a 5 V a 1 kHz, en una gráfica analógica de 3 ms se ve la señal. Si se toman muestras justo al doble (a mitad de periodo) se recupera la frecuencia, pero con esos mismos puntos se podrían dibujar formas distintas: la frecuencia sí, la forma no, salvo que ya se sepa qué tipo de señal es.</p><div class="uno"><figure class="cap"><a href="img/613.webp" target="_blank"><img src="img/613.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Muestrear una senoidal</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=706" target="_blank" rel="noopener">&#9654; 11:46</a></div><p>Con una senoidal de 5 V pico a pico, desplazada 2,5 V para que quede positiva, a 1 kHz: si se muestrea exactamente al doble y las muestras caen justo en los cruces, todas valen lo mismo y se reconstruye una línea recta. Por eso el teorema dice «mayor que el doble» y no «igual».</p><div class="dos"><figure class="cap"><a href="img/734.webp" target="_blank"><img src="img/734.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure><figure class="cap"><a href="img/790.webp" target="_blank"><img src="img/790.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>En la práctica: de 4 a 8 veces</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=842" target="_blank" rel="noopener">&#9654; 14:02</a></div><p>Más del doble asegura la frecuencia; para tener la forma de la señal se muestrea entre 4 y 8 veces su frecuencia.</p><p>Muestrear muchísimo más tampoco es gratis: el procesador gasta más tiempo y, si se guardan los datos, más memoria. En los microcontroladores ayuda usar el hardware (temporizadores, DMA) para que el muestreo no cargue el procesador.</p><div class="uno"><figure class="cap"><a href="img/855.webp" target="_blank"><img src="img/855.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Comprobación con audio</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Remuestrear un tono de 5 kHz</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=909" target="_blank" rel="noopener">&#9654; 15:09</a></div><p>Con un generador de tonos se crean dos archivos WAV de 1 segundo a 5 kHz, uno senoidal y otro cuadrado, y se abren en un editor de audio. Haciendo zoom en la senoidal original se ven varias muestras por periodo y la forma sale perfecta.</p><p>Remuestreada a 10 kHz (exactamente el doble) puede salir una línea recta porque las muestras caen en los mismos puntos; a 11 kHz la frecuencia se mantiene pero la forma ya no es senoidal. Con la frecuencia más alta la forma es perfecta, a cambio de mucha más memoria.</p><div class="dos"><figure class="cap"><a href="img/1060.webp" target="_blank"><img src="img/1060.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure><figure class="cap"><a href="img/1125.webp" target="_blank"><img src="img/1125.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Y con la cuadrada</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=1184" target="_blank" rel="noopener">&#9654; 19:44</a></div><p>La cuadrada remuestreada casi al doble sigue pareciendo cuadrada: si se sabe que la señal es cuadrada se puede recuperar muestreando al doble, pero una senoidal se pierde.</p><p>Resumen: teoría, mayor que el doble; práctica, de 4 a 8 veces.</p><div class="uno"><figure class="cap"><a href="img/1240.webp" target="_blank"><img src="img/1240.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Montaje en Proteus</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Motor y L298</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=1284" target="_blank" rel="noopener">&#9654; 21:24</a></div><p>Se pone el L298 con el motor en una salida. Con estados lógicos se controlan las entradas: el enable siempre encendido y el motor en un solo sentido, porque se va a controlar la velocidad. Más adelante el microcontrolador le dará la velocidad por PWM.</p><div class="uno"><figure class="cap"><a href="img/1458.webp" target="_blank"><img src="img/1458.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Simular varias velocidades</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=1426" target="_blank" rel="noopener">&#9654; 23:46</a></div><p>Para simular lo que hará el PWM se usa un selector rotativo de cuatro posiciones con 12, 8, 4 y 1 V. Con un osciloscopio en A y un frecuencímetro se mide la frecuencia del encoder: unos 66 Hz con 12 V y unos 44 Hz con 8 V.</p><p>Para pasar a rpm se usa el número de pulsos por vuelta del encoder (datasheet) y se multiplica por 60; eso se ve más adelante.</p><div class="uno"><figure class="cap"><a href="img/1640.webp" target="_blank"><img src="img/1640.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Ojo con los pines de sensado del L298</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=1576" target="_blank" rel="noopener">&#9654; 26:16</a></div><p>El motor no giraba porque faltaba conectar a tierra los pines de sensado (SENSA y SENSB), que es como viene el módulo para Arduino.</p><p>Si en vez de tierra se pone en cada uno una resistencia shunt muy baja (del orden de 0,1 a 0,2 Ω), su voltaje da la corriente del motor y se podría realimentar sin encoder. Queda como tarea.</p></article><article class="paso"><div class="paso-cab"><span class="num">4.4</span><h3>Cómo escoger la frecuencia de muestreo</h3><a class="min" href="https://youtu.be/lD3-5zNYCpQ?t=1677" target="_blank" rel="noopener">&#9654; 27:57</a></div><p>El sistema embebido debe muestrear la salida del encoder a más del doble, idealmente de 4 a 8 veces, de la frecuencia máxima del motor real. Una buena práctica es medir las rpm máximas del motor con un tacómetro y calcular a partir de ahí la frecuencia de muestreo.</p><p>En el siguiente video se hace con el microcontrolador: medir frecuencia, configurar el muestreo y ver qué pasa al bajar por debajo de lo que pide el teorema.</p><div class="uno"><figure class="cap"><a href="img/1821.webp" target="_blank"><img src="img/1821.webp" alt="Teorema de muestreo de Nyquist-Shannon, explicación teórica y simulada" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=lD3-5zNYCpQ" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

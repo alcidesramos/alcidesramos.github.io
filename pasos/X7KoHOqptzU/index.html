@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conociendo el módulo Bluetooth JDY-33, con librerías para Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="El JDY-33, reemplazo del HC-05 y HC-06 con los mismos pines y Bluetooth clásico y de bajo consumo: cómo conectarlo al PC con un cable USB serial, usarlo en Proteus con mi librería (un COMPIM con su dibujo) y comunicar el celular con Proteus.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/X7KoHOqptzU/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Conociendo el módulo Bluetooth JDY-33, con librerías para Proteus · Paso a paso">
+  <meta property="og:description" content="El JDY-33, reemplazo del HC-05 y HC-06 con los mismos pines y Bluetooth clásico y de bajo consumo: cómo conectarlo al PC con un cable USB serial, usarlo en Proteus con mi librería (un COMPIM con su dibujo) y comunicar el celular con Proteus.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/X7KoHOqptzU/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/X7KoHOqptzU/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#modulos-bluetooth">&larr; Volver al curso</a>
+    <span class="etiqueta">// Módulos Bluetooth · Paso a paso</span>
+    <h1>Módulo Bluetooth <span>JDY-33</span> con Proteus</h1>
+    <p class="lead">El JDY-33 es compatible pin a pin con el HC-05 y HC-06, y además trabaja en Bluetooth clásico y BLE. Conectado al PC con un USB serial crea un puerto COM; en Proteus el módulo de mi librería es un COMPIM con forma de módulo, así que lo que se escribe en el celular llega a la simulación y viceversa.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=X7KoHOqptzU" target="_blank" rel="noopener">&#9654; Ver el video completo (6:48)</a>
+      <a class="btn btn-sec" href="https://github.com/alcidesramos/archivos-youtube/tree/main/JDY-33_PROTEUS" target="_blank" rel="noopener">Descargar archivos</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/385.webp" alt="Conociendo el módulo Bluetooth JDY-33, con librerías para Proteus"></figure>
+    <ul class="materiales"><li>Módulo Bluetooth JDY-33</li><li>Cable o adaptador USB serial (aquí el puerto serial de un programador ST-Link)</li><li>Proteus con mi librería de módulos Bluetooth</li><li>Celular con una app de terminal Bluetooth</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Proteus</a><a href="#f2">2 · Conexión</a><a href="#f3">3 · Prueba</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>En Proteus</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El módulo JDY-33</h3><a class="min" href="https://youtu.be/X7KoHOqptzU?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Es un reemplazo del HC-05 y HC-06: tiene los mismos pines y es muy económico. Su ventaja es que funciona tanto con Bluetooth clásico como con Bluetooth de bajo consumo (BLE).</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>La librería de Proteus</h3><a class="min" href="https://youtu.be/X7KoHOqptzU?t=32" target="_blank" rel="noopener">&#9654; 0:32</a></div><p>En mi librería de Bluetooth están el HC-05, el HC-06 y el JDY-33; cualquiera funciona igual. Por dentro es un COMPIM (puerto COM) con un dibujo parecido al módulo, y solo usa TXD y RXD.</p><p>En el componente ya están cruzados; con un microcontrolador se conecta TX con RX y RX con TX. Para probar desde el PC se pone un Virtual Terminal.</p><div class="uno"><figure class="cap"><a href="img/108.webp" target="_blank"><img src="img/108.webp" alt="Conociendo el módulo Bluetooth JDY-33, con librerías para Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Conexión real</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Conectar el módulo al PC</h3><a class="min" href="https://youtu.be/X7KoHOqptzU?t=131" target="_blank" rel="noopener">&#9654; 2:11</a></div><p>Se necesita alimentarlo y un cable USB serial. Aquí se usa el puerto serial que trae el programador de STM32: 5 V, tierra, TX del cable al RX del módulo y RX del cable al TX del módulo.</p><p>Ojo con el orden de los cables: conectarlo mal puede dañar el módulo. Cuando está alimentado y sin conexión, el LED titila.</p><div class="dos"><figure class="cap"><a href="img/157.webp" target="_blank"><img src="img/157.webp" alt="Conociendo el módulo Bluetooth JDY-33, con librerías para Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/206.webp" target="_blank"><img src="img/206.webp" alt="Conociendo el módulo Bluetooth JDY-33, con librerías para Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Emparejar el celular</h3><a class="min" href="https://youtu.be/X7KoHOqptzU?t=229" target="_blank" rel="noopener">&#9654; 3:49</a></div><p>En el Bluetooth del celular se empareja el módulo; aparece dos veces, una como Bluetooth clásico y otra como BLE, y se puede usar cualquiera. Luego, en una app de terminal Bluetooth, se escoge el dispositivo y se conecta: el LED deja de titilar y queda fijo.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Celular con Proteus</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Saber qué puerto COM se creó</h3><a class="min" href="https://youtu.be/X7KoHOqptzU?t=335" target="_blank" rel="noopener">&#9654; 5:35</a></div><p>En el administrador de dispositivos, en «Puertos (COM y LPT)», se ve el COM que creó el cable USB serial; en este caso COM10.</p><p>En el COMPIM de Proteus la lista solo muestra algunos puertos, así que se escribe el valor (COM10) y los baudios del módulo.</p><div class="uno"><figure class="cap"><a href="img/353.webp" target="_blank"><img src="img/353.webp" alt="Conociendo el módulo Bluetooth JDY-33, con librerías para Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Enviar y recibir</h3><a class="min" href="https://youtu.be/X7KoHOqptzU?t=366" target="_blank" rel="noopener">&#9654; 6:06</a></div><p>Con la simulación corriendo, lo que se escribe en la terminal del celular aparece en el Virtual Terminal. Con clic derecho en el terminal se activa el eco y lo que se escribe en Proteus llega al celular.</p><p>Más adelante, en vez de la terminal, una app con botones, LED y sliders controlará lo que haya en Proteus o en un microcontrolador.</p><div class="dos"><figure class="cap"><a href="img/385.webp" target="_blank"><img src="img/385.webp" alt="Conociendo el módulo Bluetooth JDY-33, con librerías para Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/403.webp" target="_blank"><img src="img/403.webp" alt="Conociendo el módulo Bluetooth JDY-33, con librerías para Proteus" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=X7KoHOqptzU" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
