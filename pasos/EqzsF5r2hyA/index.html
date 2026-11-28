@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducción básica a LabVIEW · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Primeros pasos en LabVIEW: panel frontal y diagrama de bloques, controles e indicadores, propiedades, ciclo While, comparaciones, secuencias, variables locales, estructura Case y nodos de propiedad para cambiar colores.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/EqzsF5r2hyA/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Introducción básica a LabVIEW · Paso a paso">
+  <meta property="og:description" content="Primeros pasos en LabVIEW: panel frontal y diagrama de bloques, controles e indicadores, propiedades, ciclo While, comparaciones, secuencias, variables locales, estructura Case y nodos de propiedad para cambiar colores.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/EqzsF5r2hyA/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/EqzsF5r2hyA/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#labview">&larr; Volver al curso</a>
+    <span class="etiqueta">// LabVIEW · Paso a paso</span>
+    <h1>Introducción a <span>LabVIEW</span></h1>
+    <p class="lead">LabVIEW se programa con bloques y cables, y es muy útil para electrónicos: comunicación serial, USB, TCP/IP, monitoreo, control y filtros digitales. Con un ejemplo de termómetro, tanque, LEDs y un switch se ven las herramientas básicas para armar una interfaz.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=EqzsF5r2hyA" target="_blank" rel="noopener">&#9654; Ver el video completo (26:55)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1600.webp" alt="Introducción básica a LabVIEW"></figure>
+    <ul class="materiales"><li>LabVIEW</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Panel</a><a href="#f2">2 · Diagrama</a><a href="#f3">3 · Estructuras</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Panel frontal</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Las dos ventanas</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Un VI tiene dos ventanas: el panel frontal (gris), que es la interfaz que ve el usuario, y el diagrama de bloques (blanco), donde se programa. Con Ctrl+E se cambia entre ellas.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Controles e indicadores</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=68" target="_blank" rel="noopener">&#9654; 1:08</a></div><p>Con clic derecho en el panel sale la paleta: en Boolean se ponen un LED y un botón, en Numeric un tanque y un termómetro. Las mismas piezas existen en los estilos Modern, Silver y Classic; Silver tiene los botones más modernos.</p><div class="uno"><figure class="cap"><a href="img/222.webp" target="_blank"><img src="img/222.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Cambiar a control o a indicador</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=203" target="_blank" rel="noopener">&#9654; 3:23</a></div><p>En el diagrama, la flecha a la derecha indica control y a la izquierda indicador. Cualquier elemento se puede cambiar con clic derecho, Change to Control o Change to Indicator. El nombre, el color y el tamaño de las letras se cambian en el mismo panel, y en Properties se ajustan colores, escala y el display digital.</p><div class="uno"><figure class="cap"><a href="img/328.webp" target="_blank"><img src="img/328.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Diagrama</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Ciclo While</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=338" target="_blank" rel="noopener">&#9654; 5:38</a></div><p>El programa no se debe correr con Run Continuously; se pone un While (Structures) alrededor del código, como el while(1) de un micro, con su botón de stop para salir.</p><div class="uno"><figure class="cap"><a href="img/540.webp" target="_blank"><img src="img/540.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Personalizar la pantalla</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=404" target="_blank" rel="noopener">&#9654; 6:44</a></div><p>Con la herramienta de color (View, Tools Palette) se puede cambiar el color de cada parte: fondo, aguja, escala, botones. Todo es personalizable.</p><div class="uno"><figure class="cap"><a href="img/646.webp" target="_blank"><img src="img/646.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Ordenar y trabajar en paralelo</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=537" target="_blank" rel="noopener">&#9654; 8:57</a></div><p>El botón de la escoba (Clean Up Diagram) organiza los bloques seleccionados. LabVIEW es paralelo: todo lo que está dentro del ciclo corre a la vez.</p><p>Con un comparador Greater or Equal y una constante de 50, si la temperatura pasa de 50 se prende el indicador de alarma.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Estructuras</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Secuencias y variables locales</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=673" target="_blank" rel="noopener">&#9654; 11:13</a></div><p>Ctrl + arrastrar copia un objeto. Para hacer titilar un LED se usa una Flat Sequence: en un cuadro se prende el LED y se espera (Wait ms con 200), con clic derecho Add Frame After se crea el siguiente cuadro donde se apaga.</p><p>No se puede copiar y pegar el LED, porque crearía otro LED; para escribir el mismo objeto en otro lugar se usa una variable local (clic derecho, Create, Local Variable).</p><div class="dos"><figure class="cap"><a href="img/752.webp" target="_blank"><img src="img/752.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure><figure class="cap"><a href="img/858.webp" target="_blank"><img src="img/858.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Tiempo en segundos y secuencia apilada</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=874" target="_blank" rel="noopener">&#9654; 14:34</a></div><p>Para dar el tiempo en segundos se multiplica el control por 1000 antes del Wait. La Flat Sequence se puede cambiar con clic derecho, Replace with Stacked Sequence: un solo cuadro con varias escenas que se recorren con las flechas, el código queda más ordenado.</p><div class="uno"><figure class="cap"><a href="img/1070.webp" target="_blank"><img src="img/1070.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Estructura Case</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=1140" target="_blank" rel="noopener">&#9654; 19:00</a></div><p>Para que el LED solo titile cuando un switch esté activo, la secuencia se encierra en una Case Structure conectada al switch: en True titila; en False se escribe falso en una variable local del LED para dejarlo apagado.</p><div class="uno"><figure class="cap"><a href="img/1176.webp" target="_blank"><img src="img/1176.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Cambiar el color con un nodo de propiedad</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=1206" target="_blank" rel="noopener">&#9654; 20:06</a></div><p>Para que el termómetro pase a rojo por encima de 50: clic derecho sobre el termómetro, Create, Property Node, Fill Color, y Change to Write. Con un comparador y un Select se elige entre dos colores; las constantes de color se sacan de un Color Box (se busca en la paleta con la lupa o con Ctrl+Espacio).</p><div class="uno"><figure class="cap"><a href="img/1494.webp" target="_blank"><img src="img/1494.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.5</span><h3>Resultado</h3><a class="min" href="https://youtu.be/EqzsF5r2hyA?t=1541" target="_blank" rel="noopener">&#9654; 25:41</a></div><p>Al correr, el termómetro está verde y cambia a rojo cuando la temperatura pasa de 50, se prende la alarma y el LED titila mientras el switch esté activo.</p><div class="uno"><figure class="cap"><a href="img/1600.webp" target="_blank"><img src="img/1600.webp" alt="Introducción básica a LabVIEW" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=EqzsF5r2hyA" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leyendo el sensor XY-MD02 con LabVIEW usando Modbus RS485 · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Leer temperatura y humedad de un sensor industrial XY-MD02 por Modbus RTU sobre RS485, primero a mano con Hercules y luego en LabVIEW con la librería Modbus en modo maestro serial.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/Rj6jUsCbwRs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Leyendo el sensor XY-MD02 con LabVIEW usando Modbus RS485 · Paso a paso">
+  <meta property="og:description" content="Leer temperatura y humedad de un sensor industrial XY-MD02 por Modbus RTU sobre RS485, primero a mano con Hercules y luego en LabVIEW con la librería Modbus en modo maestro serial.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/Rj6jUsCbwRs/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/Rj6jUsCbwRs/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#labview">&larr; Volver al curso</a>
+    <span class="etiqueta">// LabVIEW · Paso a paso</span>
+    <h1>Sensor XY-MD02 por <span>Modbus RS485</span></h1>
+    <p class="lead">El XY-MD02 es un sensor de temperatura y humedad económico con interfaz industrial RS485 y protocolo Modbus. Conectado al PC con un convertidor USB–RS485, se entiende la trama con el manual y Hercules, y luego LabVIEW hace el trabajo con la librería Modbus: crear el maestro serial, leer dos registros de entrada y escalar los valores.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=Rj6jUsCbwRs" target="_blank" rel="noopener">&#9654; Ver el video completo (12:20)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/700.webp" alt="Leyendo el sensor XY-MD02 con LabVIEW usando Modbus RS485"></figure>
+    <ul class="materiales"><li>Sensor XY-MD02 (temperatura y humedad, RS485)</li><li>Convertidor USB a RS485</li><li>Hercules</li><li>LabVIEW con la librería Modbus de NI</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Sensor</a><a href="#f2">2 · LabVIEW</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Entender el sensor</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Conexión</h3><a class="min" href="https://youtu.be/Rj6jUsCbwRs?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>El sensor va a una tarjeta USB–RS485. Al conectarla al computador debe aparecer un puerto COM (en el Administrador de dispositivos); si no aparece, se desconecta y se vuelve a conectar.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>La trama en el manual</h3><a class="min" href="https://youtu.be/Rj6jUsCbwRs?t=97" target="_blank" rel="noopener">&#9654; 1:37</a></div><p>El manual trae el formato Modbus: dirección del dispositivo (0x01), código de función (0x04, leer registros de entrada), dirección inicial (alta y baja), cantidad de registros y CRC. El sensor responde con la dirección, la función, el número de bytes, el valor (alto y bajo) y el CRC.</p><p>El valor viene en décimas según el manual (por ejemplo 0x0131 = 305 → 30,5 °C); conviene verificarlo con el sensor real, porque en esta unidad el escalado resultó distinto.</p><div class="uno"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="Leyendo el sensor XY-MD02 con LabVIEW usando Modbus RS485" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Probar con Hercules</h3><a class="min" href="https://youtu.be/Rj6jUsCbwRs?t=130" target="_blank" rel="noopener">&#9654; 2:10</a></div><p>En Hercules, pestaña Serial, se abre el puerto a 9600 y se envía la trama en hexadecimal (marcando HEX). La respuesta llega como 01 04 02 seguido del valor. Con la calculadora en modo programador se pasa de hexadecimal a decimal.</p><p>Este sensor además tiene un protocolo propio en texto: al mandarle el comando de lectura responde directamente con la temperatura y la humedad en caracteres.</p><div class="uno"><figure class="cap"><a href="img/240.webp" target="_blank"><img src="img/240.webp" alt="Leyendo el sensor XY-MD02 con LabVIEW usando Modbus RS485" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>LabVIEW</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Librería Modbus y maestro serial</h3><a class="min" href="https://youtu.be/Rj6jUsCbwRs?t=235" target="_blank" rel="noopener">&#9654; 3:55</a></div><p>La librería Modbus se instala con VI Package Manager y aparece en Data Communication. Se usa Create Master Instance en su versión serial: se le conecta el VISA resource name (el COM del convertidor), la dirección del esclavo (1), la paridad como constante (este sensor no usa paridad: None) y el modo RTU.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Leer los registros</h3><a class="min" href="https://youtu.be/Rj6jUsCbwRs?t=373" target="_blank" rel="noopener">&#9654; 6:13</a></div><p>Dentro de un While, Read Input Registers con la dirección inicial y el número de registros como controles (2 registros: temperatura y humedad). La salida register values se muestra en un indicador. Al final Close y un manejador de errores.</p><p>Se agrega un Wait de 500 ms para no preguntar demasiado seguido.</p><div class="uno"><figure class="cap"><a href="img/600.webp" target="_blank"><img src="img/600.webp" alt="Leyendo el sensor XY-MD02 con LabVIEW usando Modbus RS485" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Escalar y mostrar</h3><a class="min" href="https://youtu.be/Rj6jUsCbwRs?t=578" target="_blank" rel="noopener">&#9654; 9:38</a></div><p>Con Index Array se separan los dos valores del arreglo. Cada uno se divide por el factor del sensor (en esta unidad, 100) y se muestran: la temperatura en un termómetro y la humedad en un Meter, con su display digital visible.</p><div class="uno"><figure class="cap"><a href="img/660.webp" target="_blank"><img src="img/660.webp" alt="Leyendo el sensor XY-MD02 con LabVIEW usando Modbus RS485" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Resultado</h3><a class="min" href="https://youtu.be/Rj6jUsCbwRs?t=678" target="_blank" rel="noopener">&#9654; 11:18</a></div><p>Al correr se lee la temperatura (unos 28 °C) y la humedad; al soplar sobre el sensor se ve cómo sube la humedad. El siguiente paso es hacer la misma lectura Modbus desde un microcontrolador.</p><div class="uno"><figure class="cap"><a href="img/700.webp" target="_blank"><img src="img/700.webp" alt="Leyendo el sensor XY-MD02 con LabVIEW usando Modbus RS485" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=Rj6jUsCbwRs" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
