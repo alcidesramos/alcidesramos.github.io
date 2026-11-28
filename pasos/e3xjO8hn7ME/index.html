@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usando LabVIEW para un controlador difuso · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo armar un controlador de lógica difusa en LabVIEW: dos entradas (error y derivada del error), una salida (un servo), conjuntos en el Fuzzy System Designer, reglas, prueba y uso del .fs en el diagrama con FL Fuzzy Controller.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/e3xjO8hn7ME/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Usando LabVIEW para un controlador difuso · Paso a paso">
+  <meta property="og:description" content="Cómo armar un controlador de lógica difusa en LabVIEW: dos entradas (error y derivada del error), una salida (un servo), conjuntos en el Fuzzy System Designer, reglas, prueba y uso del .fs en el diagrama con FL Fuzzy Controller.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/e3xjO8hn7ME/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/e3xjO8hn7ME/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#control-automatico">&larr; Volver al curso</a>
+    <span class="etiqueta">// Control automático · Paso a paso</span>
+    <h1>Controlador <span>difuso</span> en LabVIEW</h1>
+    <p class="lead">No es una clase de teoría de lógica difusa sino del procedimiento en LabVIEW. Se definen las entradas y su rango, se crean los conjuntos de pertenencia, se generan y ajustan las reglas, se prueba el sistema en el mismo diseñador y luego se carga el archivo en un VI para usarlo con los valores reales.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=e3xjO8hn7ME" target="_blank" rel="noopener">&#9654; Ver el video completo (34:43)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1760.webp" alt="Usando LabVIEW para un controlador difuso"></figure>
+    <ul class="materiales"><li>LabVIEW con Control Design and Simulation (Fuzzy Logic)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Variables</a><a href="#f2">2 · Diseñador</a><a href="#f3">3 · VI</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Entradas y salida</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Error y derivada del error</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Se crean dos entradas: el error (aquí de −10 a 10) y la derivada del error (de −4 a 4). Lo ideal es conocer el rango real del sistema.</p><p>La derivada del error dice qué tan rápido cambia el sistema: si se está acercando al punto deseado muy rápido conviene ir quitando señal antes. No es un sensor, es una variable calculada. La salida es un servo de 0 a 90.</p><div class="uno"><figure class="cap"><a href="img/600.webp" target="_blank"><img src="img/600.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Calcular la derivada en LabVIEW</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=300" target="_blank" rel="noopener">&#9654; 5:00</a></div><p>La derivada se puede calcular en el microcontrolador o en LabVIEW: dentro del ciclo, un Feedback Node guarda el error anterior y se hace (error − error anterior) / Ts, con Ts en milisegundos dividido entre 1000 para pasarlo a segundos. Lo ideal es hacerlo en el sistema embebido.</p><div class="uno"><figure class="cap"><a href="img/450.webp" target="_blank"><img src="img/450.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Fuzzy System Designer</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Cuántos conjuntos</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=603" target="_blank" rel="noopener">&#9654; 10:03</a></div><p>Se abre en Tools, Control Design and Simulation, Fuzzy System Designer. Se recomienda usar al menos cinco conjuntos por entrada: con 5 y 5 son 25 reglas. Aquí, para ver el concepto, se usan tres por entrada (3 × 3 = 9 reglas).</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Conjuntos del error</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=780" target="_blank" rel="noopener">&#9654; 13:00</a></div><p>Se agrega la variable ERROR con su rango y sus conjuntos: NEGATIVO (trapecio), NORMAL (triángulo) y POSITIVO (trapecio). Los puntos de cada conjunto se escriben en Points o se arrastran en la gráfica.</p><div class="uno"><figure class="cap"><a href="img/1060.webp" target="_blank"><img src="img/1060.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Conjuntos de la derivada</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=1080" target="_blank" rel="noopener">&#9654; 18:00</a></div><p>Igual con DERIVADAERROR de −4 a 4: NEGATIVA, CERO y POSITIVO. Una derivada positiva indica que se está moviendo hacia el punto deseado; negativa, que se está alejando por inercia.</p><div class="dos"><figure class="cap"><a href="img/1180.webp" target="_blank"><img src="img/1180.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure><figure class="cap"><a href="img/1270.webp" target="_blank"><img src="img/1270.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>La salida</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=1300" target="_blank" rel="noopener">&#9654; 21:40</a></div><p>La variable SERVO de 0 a 90 lleva cinco conjuntos: CE2, CER1, CERR, AB1 y AB2 (de cerrado a abierto). La salida no es tan crítica como las entradas.</p><div class="dos"><figure class="cap"><a href="img/1450.webp" target="_blank"><img src="img/1450.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure><figure class="cap"><a href="img/1487.webp" target="_blank"><img src="img/1487.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Reglas</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=1470" target="_blank" rel="noopener">&#9654; 24:30</a></div><p>En Rules, Operate, se generan todas las reglas automáticamente con AND (Minimum) y implicación Minimum, y se escoge el método de defuzzificación (aquí Mean of Maximum; también se puede usar centro de área). Luego se cambia el consecuente de cada regla según lo que se quiera que haga el sistema en cada caso: si ya se pasó del punto, cerrar; si falta mucho y se aleja, abrir bastante.</p><div class="dos"><figure class="cap"><a href="img/1580.webp" target="_blank"><img src="img/1580.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure><figure class="cap"><a href="img/1720.webp" target="_blank"><img src="img/1720.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.6</span><h3>Probar el sistema</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=1712" target="_blank" rel="noopener">&#9654; 28:32</a></div><p>En Test System se dan valores a las entradas y se ve la salida, las reglas que se activan y la superficie entrada-salida. Con error 0 y derivada 0 da 5 (con solo tres conjuntos no llega a 0); con error 1 sube a 5,42. Así se van puliendo las reglas. Al final se guarda el archivo .fs.</p><div class="dos"><figure class="cap"><a href="img/1760.webp" target="_blank"><img src="img/1760.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure><figure class="cap"><a href="img/2000.webp" target="_blank"><img src="img/2000.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Usarlo en el VI</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Cargar y ejecutar</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=1790" target="_blank" rel="noopener">&#9654; 29:50</a></div><p>En el diagrama, FL Load Fuzzy System recibe la ruta del archivo .fs y entrega el sistema a FL Fuzzy Controller en su versión MISO (varias entradas, una salida). Las entradas van en un arreglo armado con Build Array (error y derivada) y la salida va al indicador del servo.</p><div class="uno"><figure class="cap"><a href="img/2030.webp" target="_blank"><img src="img/2030.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Resultado y siguiente paso</h3><a class="min" href="https://youtu.be/e3xjO8hn7ME?t=2017" target="_blank" rel="noopener">&#9654; 33:37</a></div><p>Al mover el error y la derivada en el panel, el servo responde igual que en el diseñador (con error 3 da 50). Lo ideal sería leer el error del microcontrolador por el puerto serial, calcular la derivada, pasar por el sistema difuso y mandar la salida de vuelta al micro.</p><p class="ojo">Para la teoría de los conjuntos y las reglas conviene ver primero videos de introducción a la lógica difusa; aquí solo se muestra el procedimiento en LabVIEW.</p><div class="uno"><figure class="cap"><a href="img/2078.webp" target="_blank"><img src="img/2078.webp" alt="Usando LabVIEW para un controlador difuso" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=e3xjO8hn7ME" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
