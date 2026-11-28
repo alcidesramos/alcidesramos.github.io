@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Por qué el parlante no va directo al pin: transistor NPN en corte y saturación, diodo de protección por la carga inductiva, por qué no se puede saturar bajando RB ni subiendo RC, el Darlington (TIP122) con beta de 1000, y cuatro formas de alimentar la Black Pill y la carga.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/nw2PpVHQWO8/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill · Paso a paso">
+  <meta property="og:description" content="Por qué el parlante no va directo al pin: transistor NPN en corte y saturación, diodo de protección por la carga inductiva, por qué no se puede saturar bajando RB ni subiendo RC, el Darlington (TIP122) con beta de 1000, y cuatro formas de alimentar la Black Pill y la carga.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/nw2PpVHQWO8/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/nw2PpVHQWO8/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1>Darlington para el <span>parlante</span></h1>
+    <p class="lead">Clase en vivo del semestre 2026-I antes del parcial. Se completa el hardware del parlante: un transistor como interruptor con un diodo en inversa en paralelo con el parlante. En Proteus se analiza la saturación con amperímetros y voltímetros y se ve por qué en la práctica hay que subir el beta con un Darlington como el TIP122. Al final se muestran las opciones para alimentar la tarjeta y la carga: USB, 5 V del programador, fuente externa de 5 V y fuente de mayor voltaje solo para la carga.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=nw2PpVHQWO8" target="_blank" rel="noopener">&#9654; Ver el video completo (56:23)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1630.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill"></figure>
+    <ul class="materiales"><li>Proteus con la Black Pill y un parlante (SPEAKER)</li><li>Transistor Darlington TIP122</li><li>Diodo 1N4001 a 1N4007</li><li>Resistencia de 330 Ω a 1 kΩ para la base</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Switch</a><a href="#f2">2 · Saturación</a><a href="#f3">3 · Alimentación</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El transistor como switch</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>No conectar el parlante al pin</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Un parlante conectado directo al micro puede quemar el pin o la tarjeta. Se pone un transistor para que sea él quien maneje la corriente del parlante.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>NPN y PNP</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=101" target="_blank" rel="noopener">&#9654; 1:41</a></div><p>Hay transistores bipolares y MOSFET; aquí se usan bipolares. En el símbolo la flecha marca el emisor: en el NPN sale y en el PNP entra.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>El circuito</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=245" target="_blank" rel="noopener">&#9654; 4:05</a></div><p>El pin del micro va con una resistencia a la base, el emisor a tierra y el parlante entre el colector y la fuente (5 V o más si se quiere más volumen). El transistor trabaja como switch entre <b>corte</b> (abierto) y <b>saturación</b> (cerrado, VCE ≈ 0).</p><div class="uno"><figure class="cap"><a href="img/270.webp" target="_blank"><img src="img/270.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Diodo de protección</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=377" target="_blank" rel="noopener">&#9654; 6:17</a></div><p>El parlante es una bobina: no permite cambios bruscos de corriente y al apagar genera un voltaje inverso. Un diodo en inversa en paralelo con el parlante se traga ese pico para que no dañe el transistor. Sirve cualquier diodo de 1 A (1N4001 a 1N4007).</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Saturación en Proteus</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Medir el circuito</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=474" target="_blank" rel="noopener">&#9654; 7:54</a></div><p>Con amperímetros en base y colector y voltímetros en RC y en colector-emisor: con 3,3 V y RB de 10 k, IB = (3,3 − 0,7)/10 k ≈ 0,26 mA, IC = β·IB = 26 mA, VRC = 2,6 V y VCE = 10 − 2,6 = 7,4 V. No está saturado.</p><div class="uno"><figure class="cap"><a href="img/520.webp" target="_blank"><img src="img/520.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Bajar RB no sirve en la práctica</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=677" target="_blank" rel="noopener">&#9654; 11:17</a></div><p>Con RB de 100 Ω el transistor se satura, pero el pin del micro solo entrega unos 20 mA: se dañaría. RB depende del micro.</p><div class="uno"><figure class="cap"><a href="img/750.webp" target="_blank"><img src="img/750.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Subir RC tampoco</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=818" target="_blank" rel="noopener">&#9654; 13:38</a></div><p>Con RC grande también se satura, pero RC es la carga (el parlante, unos 8 Ω) y ya está dada. Cuando las cuentas dan un voltaje mayor que la fuente es porque hay saturación, y entonces solo vale IC = VCC/RC.</p><div class="uno"><figure class="cap"><a href="img/960.webp" target="_blank"><img src="img/960.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Subir el beta</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=1124" target="_blank" rel="noopener">&#9654; 18:44</a></div><p>Con el parlante de 8 Ω no hay saturación. Si se sube el β a 1000 casi se satura y con 10 000 se satura. Pero el β es propio del transistor.</p><div class="uno"><figure class="cap"><a href="img/1250.webp" target="_blank"><img src="img/1250.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Darlington</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=1230" target="_blank" rel="noopener">&#9654; 20:30</a></div><p>Dos transistores en cascada (emisor del primero a la base del segundo, colectores unidos) dan β = β1·β2. Se vende en un solo encapsulado: el <b>TIP122</b> es NPN Darlington con ganancia de 1000 y hasta 5 A. Para cargas inductivas de baja resistencia se usa casi siempre.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Montaje y alimentación</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Circuito final</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=1427" target="_blank" rel="noopener">&#9654; 23:47</a></div><p>Resistencia de base entre 330 Ω y 1 kΩ (con 330 el pin entrega menos de 20 mA y con 1 k sigue saturando), TIP122, diodo en paralelo con el parlante y la fuente en el colector. En simulación a veces se omite porque se pone lenta, pero en el montaje real es obligatorio. Si el parlante es de mucho voltaje, revisar el datasheet del transistor.</p><div class="uno"><figure class="cap"><a href="img/1630.webp" target="_blank"><img src="img/1630.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Por USB o programador</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=1776" target="_blank" rel="noopener">&#9654; 29:36</a></div><p>La tarjeta alimentada por su USB (unos 300 mA por el diodo) sirve para LED y display, no para el parlante. Los 5 V del programador dan algo más de corriente (menos de 800 mA): sirven para un buzzer o un parlante pequeño.</p><div class="dos"><figure class="cap"><a href="img/1830.webp" target="_blank"><img src="img/1830.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure><figure class="cap"><a href="img/1930.webp" target="_blank"><img src="img/1930.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Fuente externa de 5 V</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=1977" target="_blank" rel="noopener">&#9654; 32:57</a></div><p>Una fuente de laboratorio, un regulador o el cargador del celular con un cable USB: la fuente entrega solo la corriente que el circuito pide. El parlante se alimenta de esos 5 V en el colector.</p><div class="uno"><figure class="cap"><a href="img/2020.webp" target="_blank"><img src="img/2020.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Más de 5 V para la carga</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=2172" target="_blank" rel="noopener">&#9654; 36:12</a></div><p>Si se quiere más volumen, la fuente alta va solo al parlante a través del driver de potencia, con tierra común, y la tarjeta se alimenta aparte con 5 V. Se puede usar un convertidor DC-DC reductor en vez de un 7805, que necesita más de 7,5 V y se calienta.</p><div class="uno"><figure class="cap"><a href="img/2200.webp" target="_blank"><img src="img/2200.webp" alt="Clase 2026-I: transistor como switch y Darlington para manejar un parlante con STM32, y opciones de alimentación de la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.5</span><h3>Buzzer y módulos</h3><a class="min" href="https://youtu.be/nw2PpVHQWO8?t=2303" target="_blank" rel="noopener">&#9654; 38:23</a></div><p>El buzzer debe ser <b>pasivo</b>. Los módulos de buzzer para Arduino ya traen el transistor (muchos sin diodo): si se usa uno, no se pone otro transistor.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=nw2PpVHQWO8" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

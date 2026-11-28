@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte) · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Requisitos del proyecto de la materia: STM32 como micro principal, mínimo dos sensores y dos actuadores, comunicación inalámbrica y aplicaciones de monitoreo y control. Qué lleva la exposición (requerimientos técnicos, diagrama de bloques, selección de componentes, diagrama de flujo) y qué se entrega en el segundo y tercer corte.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/ECaU9QpL5Is/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte) · Paso a paso">
+  <meta property="og:description" content="Requisitos del proyecto de la materia: STM32 como micro principal, mínimo dos sensores y dos actuadores, comunicación inalámbrica y aplicaciones de monitoreo y control. Qué lleva la exposición (requerimientos técnicos, diagrama de bloques, selección de componentes, diagrama de flujo) y qué se entrega en el segundo y tercer corte.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/ECaU9QpL5Is/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/ECaU9QpL5Is/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1>El proyecto con <span>STM32</span></h1>
+    <p class="lead">Clase en vivo del semestre 2026-I dedicada al proyecto final. Se muestran proyectos de semestres anteriores y se explica qué debe tener el proyecto, qué debe llevar la exposición inicial, cómo escribir requerimientos técnicos y hacer la tabla de selección de componentes, y qué se entrega en el segundo corte (monitoreo en tarjeta PCB, esquemático, PCB y 3D) y en el tercero (proyecto completo en baquelita, en caja y presentable).</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=ECaU9QpL5Is" target="_blank" rel="noopener">&#9654; Ver el video completo (37:37)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/800.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)"></figure>
+    <ul class="materiales"><li>Presentación del proyecto</li><li>Software de diseño de esquemáticos y PCB (Proteus, Eagle, Altium u otro)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Proyecto</a><a href="#f2">2 · Exposición</a><a href="#f3">3 · Entregas</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El proyecto</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Ideas de semestres anteriores</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=33" target="_blank" rel="noopener">&#9654; 0:33</a></div><p>Se muestran proyectos aprobados que quedaron funcionando: cultivos hidropónicos con luces, estación meteorológica en la nube, dispensador de medicinas, incubadora de huevos, banda transportadora que separa por colores, ayudas para personas con discapacidad visual y robots de competencia. Todos terminados en caja, con conectores y cables adecuados.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Modo de prueba</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=499" target="_blank" rel="noopener">&#9654; 8:19</a></div><p>Se recomienda que el proyecto tenga un modo de prueba (con un switch, un teclado o una pantalla táctil) para demostrar en la sustentación que funciona sin esperar la condición real.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Qué debe tener</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=793" target="_blank" rel="noopener">&#9654; 13:13</a></div><p>Un <b>STM32</b> como microcontrolador principal (puede haber otros, pero el STM32 debe ser el central), mínimo <b>dos sensores</b> y <b>dos actuadores</b> (si solo hay un actuador, otro sensor), un visualizador (pantalla o tira de LED), alimentación externa o batería con regulador, <b>comunicación inalámbrica</b> (Bluetooth, módem, RF, Wi-Fi) y aplicaciones de <b>monitoreo y control</b> en el celular y en el PC (LabVIEW, Python, Java…). Los grupos de tres deben agregar más sensores, actuadores e IoT.</p><div class="dos"><figure class="cap"><a href="img/800.webp" target="_blank"><img src="img/800.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)" loading="lazy"></a></figure><figure class="cap"><a href="img/900.webp" target="_blank"><img src="img/900.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>La exposición</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Contenido de la exposición</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=962" target="_blank" rel="noopener">&#9654; 16:02</a></div><p>Deben estar todos los integrantes. Lleva: integrantes, título, objetivo general, descripción, justificación, requerimientos técnicos, diagrama de bloques, selección de componentes y diagrama de flujo del firmware.</p><div class="uno"><figure class="cap"><a href="img/980.webp" target="_blank"><img src="img/980.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Requerimientos técnicos</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=1031" target="_blank" rel="noopener">&#9654; 17:11</a></div><p>Son las condiciones que debe cumplir el sistema antes de escoger referencias: por ejemplo un sensor de temperatura de -15 a 20 °C cableado a un metro, un sensor de distancia hasta 2 m, un motor que levante 2 kg o una batería con 2 horas de autonomía.</p><div class="uno"><figure class="cap"><a href="img/1150.webp" target="_blank"><img src="img/1150.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Diagrama de bloques</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=1196" target="_blank" rel="noopener">&#9654; 19:56</a></div><p>Se pone el tipo de sensor o actuador (no la referencia), la fuente, el regulador, la comunicación y los drivers que hagan falta (un motor DC o un parlante necesitan driver; el servo recibe la señal del micro y la alimentación de otro lado).</p><div class="uno"><figure class="cap"><a href="img/1210.webp" target="_blank"><img src="img/1210.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Selección de componentes</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=1264" target="_blank" rel="noopener">&#9654; 21:04</a></div><p>Una tabla que compara dos o tres opciones por elemento (voltaje, rango, resolución, tipo de señal y protocolo) con la elegida resaltada en otro color. Hay que conocer el protocolo de cada sensor (I2C, SPI, analógico…). El diagrama de flujo se hace con rectángulos, rombos de decisión y óvalos.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Entregas</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Segundo corte</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=1363" target="_blank" rel="noopener">&#9654; 22:43</a></div><p>Se implementa solo la parte de <b>monitoreo</b>: batería, reguladores, sensores, micro, una pantalla y la comunicación. Ya no se acepta protoboard: mínimo una tarjeta perforada. Además el diseño completo: esquemático, PCB y vista 3D, en el software que quieran.</p><div class="uno"><figure class="cap"><a href="img/1380.webp" target="_blank"><img src="img/1380.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Esquemático, PCB y 3D</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=1627" target="_blank" rel="noopener">&#9654; 27:07</a></div><p>El esquemático puede usar bloques por sensor o conectores. El profesor revisa el PCB en el programa (pistas, todo) y el 3D debe parecerse al proyecto real. Si lo hacen con tiempo pueden mandar a fabricar la tarjeta.</p><div class="dos"><figure class="cap"><a href="img/1640.webp" target="_blank"><img src="img/1640.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)" loading="lazy"></a></figure><figure class="cap"><a href="img/1700.webp" target="_blank"><img src="img/1700.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Tercer corte</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=1760" target="_blank" rel="noopener">&#9654; 29:20</a></div><p>El proyecto completo con monitoreo y control, en baquelita (no perforada), dentro de una caja, con conectores y cables adecuados y presentable para la feria.</p><div class="uno"><figure class="cap"><a href="img/1800.webp" target="_blank"><img src="img/1800.webp" alt="Clase 2026-I: qué debe contener el proyecto de sistemas embebidos con STM32 (segundo y tercer corte)" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Librerías</h3><a class="min" href="https://youtu.be/ECaU9QpL5Is?t=1897" target="_blank" rel="noopener">&#9654; 31:37</a></div><p>Para el proyecto se trabaja con librerías: la siguiente clase se crea una librería propia. Si un sensor no tiene librería, hay que leer el datasheet y crearla, o mejorar una existente.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=ECaU9QpL5Is" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
