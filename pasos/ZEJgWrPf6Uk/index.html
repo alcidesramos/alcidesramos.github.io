@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32 · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo escoger el tipo de variable (uint8_t, int16_t, uint32_t, float, double), el espectro desde el audio hasta las radiaciones ionizantes, retardos en microsegundos con el contador DWT, un tono de 1 kHz en un pin y una función Sound_play(frecuencia, duración) para armar melodías en Proteus.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/ZEJgWrPf6Uk/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32 · Paso a paso">
+  <meta property="og:description" content="Cómo escoger el tipo de variable (uint8_t, int16_t, uint32_t, float, double), el espectro desde el audio hasta las radiaciones ionizantes, retardos en microsegundos con el contador DWT, un tono de 1 kHz en un pin y una función Sound_play(frecuencia, duración) para armar melodías en Proteus.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/ZEJgWrPf6Uk/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/ZEJgWrPf6Uk/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1>Tonos y <span>melodías</span></h1>
+    <p class="lead">Clase en vivo del semestre 2026-I. Se repasan los tipos de variables y su rango para no gastar memoria ni tiempo de cálculo, y se recorre el espectro de frecuencias (audio, voz, ultrasonido, RF, microondas, ionizantes). Luego se genera un tono conmutando un pin con un retardo en microsegundos basado en el contador de ciclos DWT, se ve en el osciloscopio de Proteus y se crea Sound_play para hacer melodías con varias notas y silencios.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=ZEJgWrPf6Uk" target="_blank" rel="noopener">&#9654; Ver el video completo (81:31)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/4200.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32"></figure>
+    <ul class="materiales"><li>STM32CubeIDE con CubeMX</li><li>Proteus con la Black Pill, SPEAKER y osciloscopio</li><li>Parlante pequeño o buzzer pasivo (en la vida real con transistor)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Variables</a><a href="#f2">2 · Espectro</a><a href="#f3">3 · Tono</a><a href="#f4">4 · Melodías</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Tipos de variables</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Escoger según el rango</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>En un micro hay que optimizar memoria y velocidad: no es lo mismo operar con variables de 1 byte que de 4. Con stdint.h se usan nombres claros: <b>uint8_t</b> (0 a 255), <b>int8_t</b> (−128 a 127), <b>uint16_t</b>, <b>int16_t</b>, <b>uint32_t</b>, <b>int32_t</b> y de 64 bits.</p><p>Ejemplos: alumnos que entran al salón cabe en uint8_t; un gasto diario en pesos necesita uint16_t o uint32_t según el valor máximo.</p><div class="uno"><figure class="cap"><a href="img/600.webp" target="_blank"><img src="img/600.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Flotantes</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=572" target="_blank" rel="noopener">&#9654; 9:32</a></div><p>Para decimales, <b>float</b> (32 bits, unos 7 dígitos de precisión) o <b>double</b> (64 bits, unos 15). Las operaciones con flotantes son más lentas, y no se debe comparar un float con == (la temperatura puede dar 20,001 y nunca ser 20).</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Frecuencias</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Un pin que conmuta en un parlante</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=774" target="_blank" rel="noopener">&#9654; 12:54</a></div><p>Si en vez de un LED se pone un parlante y se conmuta cada 500 ms, la frecuencia es 1 Hz y no es audible. El parlante es una bobina de 4 u 8 Ω: no se puede conectar directo al micro en la vida real.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Audio, ultrasonido y RF</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=941" target="_blank" rel="noopener">&#9654; 15:41</a></div><p>El oído escucha de unos 20 Hz a 20 kHz; la voz humana va aproximadamente de 300 Hz a 3,3 kHz. Por encima está el ultrasonido (ecografías, sonar, ahuyentadores) y desde unos 100 kHz la radiofrecuencia. Por encima de 1 GHz las microondas se comunican en línea de vista. A mayor frecuencia, menor longitud de onda.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Exposición y potencia</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=1470" target="_blank" rel="noopener">&#9654; 24:30</a></div><p>Lo que importa es la combinación de frecuencia, potencia y tiempo de exposición. Las radiaciones <b>ionizantes</b> (ultravioleta alto, rayos X) golpean los átomos y son peligrosas; por eso se usa plomo en los exámenes de rayos X.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Generar un tono</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Proyecto</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=2283" target="_blank" rel="noopener">&#9654; 38:03</a></div><p>Nuevo proyecto con un pin de salida llamado <b>Parlante</b>.</p><div class="uno"><figure class="cap"><a href="img/2350.webp" target="_blank"><img src="img/2350.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Retardo en microsegundos con DWT</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=2488" target="_blank" rel="noopener">&#9654; 41:28</a></div><p>HAL_Delay solo llega a milisegundos. El contador de ciclos <b>DWT</b> (usado por el depurador) permite retardos en microsegundos: se activa, se calcula cuántos ciclos hay en 1 µs con la frecuencia del reloj y se espera hasta contar los necesarios. La variable pasos es global y la inicialización se llama antes del while.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>uint32_t pasos;
+
+void delay_us_dwt_init()
+{
+  CoreDebug-&amp;gt;DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+  DWT-&amp;gt;CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+  pasos=(HAL_RCC_GetSysClockFreq()/1000000);
+}
+
+void delay_us_dwt(uint32_t reta)
+{
+  DWT-&amp;gt;CYCCNT=0;
+  while( DWT-&amp;gt;CYCCNT&amp;lt;=pasos*reta);
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/2620.webp" target="_blank"><img src="img/2620.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/2780.webp" target="_blank"><img src="img/2780.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Tono de 1 kHz</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=2832" target="_blank" rel="noopener">&#9654; 47:12</a></div><p>1 kHz tiene un periodo de 1 ms: 500 µs en alto y 500 µs en bajo. Para otra frecuencia se calcula el semiperiodo.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>delay_us_dwt_init();
+while (1)
+{
+  HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin, 1);
+  delay_us_dwt(500);
+  HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin, 0);
+  delay_us_dwt(500);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/2950.webp" target="_blank"><img src="img/2950.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Simular</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=3210" target="_blank" rel="noopener">&#9654; 53:30</a></div><p>En Proteus se pone un SPEAKER en el pin (solo en simulación va directo). En la simulación se pierde el tiempo real, pero en el montaje suena bien.</p><div class="uno"><figure class="cap"><a href="img/3430.webp" target="_blank"><img src="img/3430.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.5</span><h3>Osciloscopio</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=3658" target="_blank" rel="noopener">&#9654; 60:58</a></div><p>Con el osciloscopio de Proteus se ve la onda cuadrada que sale del pin. Si el proyecto se hizo con otro micro, en CubeMX se puede crear uno nuevo con el F401 e <b>importar</b> la configuración (File → Import project).</p><div class="uno"><figure class="cap"><a href="img/4200.webp" target="_blank"><img src="img/4200.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Melodías</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Sound_play</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=4247" target="_blank" rel="noopener">&#9654; 70:47</a></div><p>Suena una frecuencia durante un tiempo en milisegundos. Calcula el semiperiodo (500000/frec) y cuántas veces repetir el ciclo para completar la duración.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void Sound_play(uint32_t frec,uint32_t dura)
+{
+  uint32_t dela=500000/frec;   // la mitad del periodo en us
+  uint32_t repe=frec*dura/1000; // cuántas veces se repite
+  while(repe--)
+  {
+    HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin,1);
+    delay_us_dwt(dela);
+    HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin,0);
+    delay_us_dwt(dela);
+  }
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/4290.webp" target="_blank"><img src="img/4290.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Una melodía</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=4346" target="_blank" rel="noopener">&#9654; 72:26</a></div><p>Una melodía es una sucesión de Sound_play con distintas frecuencias y tiempos; un HAL_Delay hace un silencio.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void melodia1()
+{
+  Sound_play(500, 200);
+  Sound_play(800, 300);
+  Sound_play(600, 100);
+  HAL_Delay(500);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/4480.webp" target="_blank"><img src="img/4480.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Llamarlas en el while</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=4557" target="_blank" rel="noopener">&#9654; 75:57</a></div><p>El tono fijo se comenta y en el while se llaman las melodías.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>while (1)
+{
+  melodia2();
+  melodia1();
+  melodia2();
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/4620.webp" target="_blank"><img src="img/4620.webp" alt="Clase 2026-I: tipos de variables en C, espectro de frecuencias y generación de tonos y melodías con STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.4</span><h3>Parlante o buzzer pasivo</h3><a class="min" href="https://youtu.be/ZEJgWrPf6Uk?t=4661" target="_blank" rel="noopener">&#9654; 77:41</a></div><p>Sirve un parlante pequeño (0,25 o 0,5 W) o un buzzer <b>pasivo</b>. El activo ya trae su tono y no sirve. Antes de comprarlo, pedir que lo prueben con una batería.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=ZEJgWrPf6Uk" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
