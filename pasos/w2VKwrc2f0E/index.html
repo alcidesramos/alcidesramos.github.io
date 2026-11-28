@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Diodos Schottky en paralelo dentro de un arrancador de carro, cálculo de la resistencia de un LED, proyecto nuevo en CubeMX con el STM32F401 (reloj, PC13 como salida con nombre, Project Manager), el main.c y sus zonas USER CODE, HAL_GPIO_WritePin, crear el .hex y simular la Black Pill en Proteus.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/w2VKwrc2f0E/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill · Paso a paso">
+  <meta property="og:description" content="Diodos Schottky en paralelo dentro de un arrancador de carro, cálculo de la resistencia de un LED, proyecto nuevo en CubeMX con el STM32F401 (reloj, PC13 como salida con nombre, Project Manager), el main.c y sus zonas USER CODE, HAL_GPIO_WritePin, crear el .hex y simular la Black Pill en Proteus.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/w2VKwrc2f0E/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/w2VKwrc2f0E/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1>Primer programa con <span>STM32</span></h1>
+    <p class="lead">Primera clase práctica del semestre 2026-I. Se arranca analizando por qué un arrancador de batería para carro usa diodos Schottky en paralelo. Luego se calcula la resistencia de un LED, se crea el proyecto en CubeMX (microcontrolador favorito, reloj, pin de salida con nombre y Project Manager), se abre en CubeIDE, se escribe el código para encender el LED, se habilita el .hex y se simula en Proteus con la Black Pill, configurando las líneas de alimentación y el reset.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=w2VKwrc2f0E" target="_blank" rel="noopener">&#9654; Ver el video completo (73:41)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/4200.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill"></figure>
+    <ul class="materiales"><li>STM32CubeMX y STM32CubeIDE</li><li>Proteus con la librería de la Black Pill</li><li>LED y resistencia de 330 Ω</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Teoría</a><a href="#f2">2 · CubeMX</a><a href="#f3">3 · CubeIDE</a><a href="#f4">4 · Proteus</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Antes de programar</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Diodos Schottky en un arrancador</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>Un arrancador de batería para carro entrega corrientes de 80 A o más. Por dentro tiene diodos <b>Schottky</b> en paralelo (encapsulados de tres pines con dos diodos) para repartir la corriente y conmutar rápido, de modo que la batería entregue corriente pero no reciba la del alternador.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Resistencia del LED</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=620" target="_blank" rel="noopener">&#9654; 10:20</a></div><p>Un LED nunca va directo a la fuente. R = (V fuente − V LED) / I LED. El voltaje del LED depende del color (el rojo y el verde menos, el azul y el blanco cerca de 3 V) y la corriente suele estar entre 15 y 30 mA. Se escoge la potencia de la resistencia con margen, sin exagerar.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>CubeMX</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Escoger el micro</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=1092" target="_blank" rel="noopener">&#9654; 18:12</a></div><p>En CubeMX: Access to MCU selector, se busca STM32F401CCU y se marca como favorito para la próxima vez. Doble clic para empezar el proyecto.</p><div class="uno"><figure class="cap"><a href="img/1100.webp" target="_blank"><img src="img/1100.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Reloj</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=1195" target="_blank" rel="noopener">&#9654; 19:55</a></div><p>El F401 trabaja hasta 84 MHz (el F411 hasta 100). En Clock Configuration se ve el máximo. La Black Pill trae cristal externo (de 25 MHz, algunas de 8) y el PLL sube la frecuencia; por ahora se trabaja con el oscilador interno de 16 MHz, que es lo que simula Proteus.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Pin de salida con nombre</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=1358" target="_blank" rel="noopener">&#9654; 22:38</a></div><p>El LED de la Black Pill está en <b>PC13</b>. Clic en el pin → GPIO_Output, y clic derecho → Enter User Label para darle un nombre corto (LED).</p><div class="dos"><figure class="cap"><a href="img/1380.webp" target="_blank"><img src="img/1380.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure><figure class="cap"><a href="img/1470.webp" target="_blank"><img src="img/1470.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Project Manager</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=1495" target="_blank" rel="noopener">&#9654; 24:55</a></div><p>Nombre del proyecto sin ñ, tildes ni espacios. La ruta tampoco debe tener tildes (evitar el escritorio si el usuario de Windows tiene tilde). En Toolchain/IDE se escoge <b>STM32CubeIDE</b> y se genera código. Si falta el paquete del micro, lo descarga.</p><div class="uno"><figure class="cap"><a href="img/1560.webp" target="_blank"><img src="img/1560.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>CubeIDE</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Ordenar el espacio de trabajo</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=1842" target="_blank" rel="noopener">&#9654; 30:42</a></div><p>Se cierran los proyectos que no tienen que ver (Close unrelated projects). Si se pierde una ventana: Window → Perspective → Reset Perspective.</p><div class="uno"><figure class="cap"><a href="img/1920.webp" target="_blank"><img src="img/1920.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>El main.c</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=2118" target="_blank" rel="noopener">&#9654; 35:18</a></div><p>En Core → Src → main.c está el código generado. Lo propio se escribe entre USER CODE BEGIN y USER CODE END para que no se borre al regenerar. Lo que va antes del while(1) se ejecuta una vez (configuración); lo de adentro se repite.</p><div class="uno"><figure class="cap"><a href="img/2130.webp" target="_blank"><img src="img/2130.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Encender el LED</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=2518" target="_blank" rel="noopener">&#9654; 41:58</a></div><p>Las librerías empiezan por HAL. Se escribe HAL_GPIO y con <b>Ctrl+espacio</b> se escoge WritePin; luego LED + Ctrl+espacio para el puerto y el pin. Con 1 prende en Proteus (LED a tierra); en la Black Pill el LED va a positivo y prende con 0.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/* USER CODE BEGIN 2 */
+HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, 1);
+/* USER CODE END 2 */</code></pre></div><div class="uno"><figure class="cap"><a href="img/2870.webp" target="_blank"><img src="img/2870.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Compilar y crear el .hex</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=2990" target="_blank" rel="noopener">&#9654; 49:50</a></div><p>Se compila con el martillo (modo Debug). Para el .hex: clic derecho en el proyecto → Properties → C/C++ Build → Settings → MCU Post build outputs → Convert to Intel Hex file. Se hace una vez por proyecto y se vuelve a compilar.</p><div class="uno"><figure class="cap"><a href="img/3420.webp" target="_blank"><img src="img/3420.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Simular en Proteus</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Black Pill, resistencia y LED</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=3475" target="_blank" rel="noopener">&#9654; 57:55</a></div><p>Se buscan BLACKPILL, la resistencia de 330 Ω y un LED amarillo. Los elementos se rotan antes de ponerlos, con el + y − numérico o con clic derecho. No se pegan los componentes: se separan y se unen con cable. La tierra está en Terminals → GROUND.</p><div class="dos"><figure class="cap"><a href="img/3550.webp" target="_blank"><img src="img/3550.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure><figure class="cap"><a href="img/3720.webp" target="_blank"><img src="img/3720.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure><figure class="cap"><a href="img/3870.webp" target="_blank"><img src="img/3870.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Líneas de alimentación y reset</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=3982" target="_blank" rel="noopener">&#9654; 66:22</a></div><p>En Design → Configure Power Rails se agregan VCC/VDD y VDDA a 3,3 V. El reset se conecta a un POWER para que el micro no quede reseteado.</p><div class="uno"><figure class="cap"><a href="img/3990.webp" target="_blank"><img src="img/3990.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Cargar el programa</h3><a class="min" href="https://youtu.be/w2VKwrc2f0E?t=4084" target="_blank" rel="noopener">&#9654; 68:04</a></div><p>Doble clic al micro → Program File → carpeta del proyecto → Debug → el .hex. Play abajo a la izquierda y el LED prende. Si no está el .hex, falta habilitarlo y compilar.</p><div class="uno"><figure class="cap"><a href="img/4200.webp" target="_blank"><img src="img/4200.webp" alt="Clase 2026-I: primer programa en STM32 con CubeMX y CubeIDE, encender un LED y simularlo en Proteus con la Black Pill" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=w2VKwrc2f0E" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
