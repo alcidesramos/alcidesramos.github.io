@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Con un PIC12F1822 en MikroC se genera un PWM de 100 Hz para manejar el motor con el MOSFET directo y con transistor de mando; se agrega la resistencia de protección en la compuerta y se corrige la lógica invertida restando el ciclo útil al máximo.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/vJhSSLljL8E/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro · Paso a paso">
+  <meta property="og:description" content="Con un PIC12F1822 en MikroC se genera un PWM de 100 Hz para manejar el motor con el MOSFET directo y con transistor de mando; se agrega la resistencia de protección en la compuerta y se corrige la lógica invertida restando el ciclo útil al máximo.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/vJhSSLljL8E/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/vJhSSLljL8E/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#electronica-analoga">&larr; Volver al curso</a>
+    <span class="etiqueta">// Electrónica análoga · Paso a paso</span>
+    <h1>Conmutar un <span>MOSFET</span> desde un micro (parte 2)</h1>
+    <p class="lead">Continuación de la parte 1. Para que el PWM por hardware llegue a frecuencias bajas se pone el micro a 1 MHz con el oscilador interno. Se prueba el IRL530 manejado directo, la resistencia que evita que el motor arranque cuando el pin del micro queda suelto, y el circuito con 2N3904, que invierte la señal.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=vJhSSLljL8E" target="_blank" rel="noopener">&#9654; Ver el video completo (11:38)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/693.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro"></figure>
+    <ul class="materiales"><li>MikroC PRO for PIC</li><li>PIC12F1822</li><li>Proteus</li><li>MOSFET IRL530 (o IRF530 con transistor de mando)</li><li>Transistor 2N3904, diodo 1N4007, motor de 12 V</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · MikroC</a><a href="#f2">2 · Directo</a><a href="#f3">3 · Transistor</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Programa</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Proyecto a 1 MHz</h3><a class="min" href="https://youtu.be/vJhSSLljL8E?t=36" target="_blank" rel="noopener">&#9654; 0:36</a></div><p>Se crea el proyecto para el PIC12F1822 con reloj de 1 MHz y oscilador interno (INTOSC), sin cambio automático de oscilador. Con el oscilador interno este micro llega hasta 16 MHz, o 32 MHz con el PLL ×4; aquí se baja a 1 MHz para tener frecuencias de PWM bajas.</p><div class="uno"><figure class="cap"><a href="img/62.webp" target="_blank"><img src="img/62.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Oscilador y PWM</h3><a class="min" href="https://youtu.be/vJhSSLljL8E?t=104" target="_blank" rel="noopener">&#9654; 1:44</a></div><p>Se configura el oscilador interno a 1 MHz con los bits IRCF (1011 según la hoja de datos), todo digital y como salida, y el PWM por hardware: 100 Hz y ciclo útil de 127 (la mitad).</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void main() {
+  // oscilador interno
+  SCS1_bit = 1;
+  SCS0_bit = 0;
+
+  // oscilador interno a 1 MHz
+  IRCF3_bit = 1;
+  IRCF2_bit = 0;
+  IRCF1_bit = 1;
+  IRCF0_bit = 1;
+
+  ANSELA = 0;   // todo digital
+  TRISA = 0;    // todo salida
+  PWM1_Init(100);
+  PWM1_Set_Duty(127);
+  PWM1_Start();
+  while (1) {
+  }
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/220.webp" target="_blank"><img src="img/220.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>MOSFET directo</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Probar con el IRL530</h3><a class="min" href="https://youtu.be/vJhSSLljL8E?t=204" target="_blank" rel="noopener">&#9654; 3:24</a></div><p>El motor está a 12 V. En la gráfica, la señal del drenador es la inversa del PWM: con ciclo útil 255 el motor va a máxima velocidad y con 0 se apaga. El pico que se ve en la señal es de la carga inductiva.</p><div class="uno"><figure class="cap"><a href="img/272.webp" target="_blank"><img src="img/272.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Resistencia de protección</h3><a class="min" href="https://youtu.be/vJhSSLljL8E?t=340" target="_blank" rel="noopener">&#9654; 5:40</a></div><p>Si el pin del micro queda suelto (por ejemplo mientras arranca), el motor puede arrancar solo. Se pone una resistencia de la compuerta a tierra, mucho mayor que la de compuerta para no formar un divisor que baje el voltaje: con ella, al soltar el cable el motor ya no gira.</p><div class="uno"><figure class="cap"><a href="img/430.webp" target="_blank"><img src="img/430.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Con transistor de mando</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>La lógica se invierte</h3><a class="min" href="https://youtu.be/vJhSSLljL8E?t=445" target="_blank" rel="noopener">&#9654; 7:25</a></div><p>Con el 2N3904 se puede conmutar prácticamente cualquier MOSFET, pero la lógica queda invertida: con 255 el motor se queda quieto y con 0 gira a máxima velocidad.</p><div class="uno"><figure class="cap"><a href="img/482.webp" target="_blank"><img src="img/482.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Restar al máximo</h3><a class="min" href="https://youtu.be/vJhSSLljL8E?t=553" target="_blank" rel="noopener">&#9654; 9:13</a></div><p>Se declara una variable con el máximo del PWM (255) y se manda el máximo menos el valor deseado. Con un ciclo útil pequeño el motor va lento, como debe ser.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>unsigned char max = 255;   // máximo del PWM
+// ...
+PWM1_Set_Duty(max - 20);  // el motor va lento</code></pre></div><div class="uno"><figure class="cap"><a href="img/640.webp" target="_blank"><img src="img/640.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Circuito completo</h3><a class="min" href="https://youtu.be/vJhSSLljL8E?t=623" target="_blank" rel="noopener">&#9654; 10:23</a></div><p>Para terminar se pone también la resistencia de protección en la base del transistor, de modo que nada se mueva cuando el micro está apagado. Con 200 el motor va más rápido, siempre restando al máximo.</p><div class="uno"><figure class="cap"><a href="img/693.webp" target="_blank"><img src="img/693.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 2: conexión con el micro" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=vJhSSLljL8E" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

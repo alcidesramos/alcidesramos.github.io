@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Se compara en Proteus un MOSFET IRF530 con uno de nivel lógico IRL530 manejando un motor desde 3 y 5 V, se calcula si necesita disipador y se ve por qué con PWM conviene manejar la compuerta con un transistor.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/VSpzVmsOD1Y/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM · Paso a paso">
+  <meta property="og:description" content="Se compara en Proteus un MOSFET IRF530 con uno de nivel lógico IRL530 manejando un motor desde 3 y 5 V, se calcula si necesita disipador y se ve por qué con PWM conviene manejar la compuerta con un transistor.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/VSpzVmsOD1Y/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/VSpzVmsOD1Y/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#electronica-analoga">&larr; Volver al curso</a>
+    <span class="etiqueta">// Electrónica análoga · Paso a paso</span>
+    <h1>Conmutar un <span>MOSFET</span> desde un micro (parte 1)</h1>
+    <p class="lead">Los MOSFET como el IRF530 o el IRFZ44 necesitan unos 10 V entre compuerta y surtidor para cerrarse del todo, así que con un micro de 3 V no conducen. Los de nivel lógico (IRL530, IRLZ44) conmutan con 3 o 5 V. Pero con PWM la capacitancia de compuerta deforma la señal, y la solución es manejarla con un transistor bipolar, que además sirve para cualquier MOSFET.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=VSpzVmsOD1Y" target="_blank" rel="noopener">&#9654; Ver el video completo (17:11)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/822.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM"></figure>
+    <ul class="materiales"><li>Proteus</li><li>MOSFET IRF530 e IRL530 (o IRFZ44 / IRLZ44)</li><li>Transistor 2N3904</li><li>Diodo 1N4007, motor de 12 V, resistencias de 1 kΩ</li><li>Hojas de datos de los MOSFET</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · IRF530</a><a href="#f2">2 · Disipador</a><a href="#f3">3 · IRL530</a><a href="#f4">4 · Con transistor</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>MOSFET normal</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El circuito de prueba</h3><a class="min" href="https://youtu.be/VSpzVmsOD1Y?t=136" target="_blank" rel="noopener">&#9654; 2:16</a></div><p>El IRF530 maneja un motor de 12 V con un diodo 1N4007 en paralelo como protección de la carga inductiva. Un amperímetro mide la corriente de drenador y un voltímetro el voltaje drenador-surtidor (para calcular la potencia). La compuerta va por una resistencia de 1 kΩ (con un micro no conviene bajarla de 180-220 Ω) a un selector que simula la salida del micro: tierra, 3 V, 5 V o un PWM.</p><div class="uno"><figure class="cap"><a href="img/213.webp" target="_blank"><img src="img/213.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Con 3 V no conduce</h3><a class="min" href="https://youtu.be/VSpzVmsOD1Y?t=310" target="_blank" rel="noopener">&#9654; 5:10</a></div><p>La hoja de datos dice que el umbral está entre 2 y 4 V, pero para cerrarse del todo pide 10 V. Con 3 V el motor sigue apagado; con 5 V enciende y el MOSFET queda con 0,16 V entre drenador y surtidor: funciona, pero un micro de 3 V no lo maneja.</p><div class="uno"><figure class="cap"><a href="img/348.webp" target="_blank"><img src="img/348.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>¿Necesita disipador?</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Calcular la temperatura</h3><a class="min" href="https://youtu.be/VSpzVmsOD1Y?t=375" target="_blank" rel="noopener">&#9654; 6:15</a></div><p>Potencia en el MOSFET = voltaje drenador-surtidor × corriente; en la simulación unos 0,06 W. En la hoja de datos está la resistencia térmica unión-ambiente (62 °C/W; en el video se muestra la del IRF630, con el mismo valor): 0,06 × 62 ≈ 3,8 °C, que se suman a la temperatura ambiente (32 °C en su ciudad), unos 36 °C en la unión.</p><p>El MOSFET soporta hasta 150 °C en la unión. Si el cálculo da cerca de 100 °C hay que ponerle disipador; con 35-40 °C no hace falta.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>T_union = P * R_thJA + T_ambiente
+P = V_DS * I_D</code></pre></div><div class="uno"><figure class="cap"><a href="img/416.webp" target="_blank"><img src="img/416.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>MOSFET de nivel lógico</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>IRL530</h3><a class="min" href="https://youtu.be/VSpzVmsOD1Y?t=508" target="_blank" rel="noopener">&#9654; 8:28</a></div><p>Los IRL tienen un voltaje compuerta-surtidor mucho más bajo: el IRL530 se especifica a 4 y 5 V. Con él el motor enciende tanto con 3 V como con 5 V y se apaga con 0. Es un poco más costoso, pero un micro de 3,3 o 5 V lo maneja directamente.</p><div class="dos"><figure class="cap"><a href="img/551.webp" target="_blank"><img src="img/551.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM" loading="lazy"></a></figure><figure class="cap"><a href="img/619.webp" target="_blank"><img src="img/619.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>El problema con PWM</h3><a class="min" href="https://youtu.be/VSpzVmsOD1Y?t=575" target="_blank" rel="noopener">&#9654; 9:35</a></div><p>Entre compuerta y surtidor hay una capacitancia que retarda y deforma la señal si no recibe suficiente corriente. Con una gráfica analógica en el drenador: con 5 V y 1 kHz la señal sale cuadrada; con 3 V ya se distorsiona, y al subir a 10 o 20 kHz se daña por completo.</p><div class="uno"><figure class="cap"><a href="img/755.webp" target="_blank"><img src="img/755.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Solución: transistor de mando</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Manejar la compuerta con un 2N3904</h3><a class="min" href="https://youtu.be/VSpzVmsOD1Y?t=754" target="_blank" rel="noopener">&#9654; 12:34</a></div><p>La salida del micro va por una resistencia a la base de un 2N3904 y el colector maneja la compuerta, con una resistencia de colector a la fuente. Así se puede bajar la resistencia de compuerta y la señal sale cuadrada aun con 3 V. Ojo: este montaje invierte la lógica (se corrige en la parte 2).</p><div class="uno"><figure class="cap"><a href="img/822.webp" target="_blank"><img src="img/822.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Sirve para cualquier MOSFET</h3><a class="min" href="https://youtu.be/VSpzVmsOD1Y?t=825" target="_blank" rel="noopener">&#9654; 13:45</a></div><p>Con el transistor de mando la gráfica es igual con el IRF530 o con el IRL530: ya no importa el voltaje del micro ni el umbral del MOSFET. La resistencia de colector no debe ser muy alta, porque la corriente baja y vuelve la distorsión; algo intermedio, y si se puede hasta unos 500 Ω, teniendo en cuenta el consumo si es con batería.</p><p>En resumen: para solo prender y apagar, un IRL manejado directo por el micro; para PWM, poner el transistor de mando.</p><div class="uno"><figure class="cap"><a href="img/958.webp" target="_blank"><img src="img/958.webp" alt="Conmutación de MOSFET con circuitos microcontrolados, parte 1: disipación y PWM" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=VSpzVmsOD1Y" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
