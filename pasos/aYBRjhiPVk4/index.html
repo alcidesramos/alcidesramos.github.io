@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diseño de una fuente sin transformador óptima · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Se diseña paso a paso, con cálculos y simulación en Proteus, una fuente de 5 V sin transformador para alimentar un micro desde la red: puente rectificador, capacitor en serie como limitador, zener, filtro, resistencia o bobina de arranque y resistencia de descarga.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/aYBRjhiPVk4/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Diseño de una fuente sin transformador óptima · Paso a paso">
+  <meta property="og:description" content="Se diseña paso a paso, con cálculos y simulación en Proteus, una fuente de 5 V sin transformador para alimentar un micro desde la red: puente rectificador, capacitor en serie como limitador, zener, filtro, resistencia o bobina de arranque y resistencia de descarga.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/aYBRjhiPVk4/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/aYBRjhiPVk4/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#electronica-analoga">&larr; Volver al curso</a>
+    <span class="etiqueta">// Electrónica análoga · Paso a paso</span>
+    <h1>Fuente <span>sin transformador</span> bien diseñada</h1>
+    <p class="lead">Estas fuentes se usan en licuadoras, controles de luz dentro de un toma o protectores de neveras: cargas que solo necesitan unas decenas de miliamperios para el micro. Muchos circuitos de internet funcionan pero no están optimizados: usan media onda, dependen de dónde quede el neutro o ponen resistencias que no hacen falta. Aquí se explica por qué va cada componente y cómo calcularlo.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=aYBRjhiPVk4" target="_blank" rel="noopener">&#9654; Ver el video completo (27:21)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1527.webp" alt="Diseño de una fuente sin transformador óptima"></figure>
+    <ul class="materiales"><li>Proteus</li><li>Puente rectificador 2W02G (o de 400 V)</li><li>Capacitor de poliéster de 1 µF y 220 V o más</li><li>Zener BZV85C5V1 (5,1 V, 1 W)</li><li>Electrolítico de 220 µF y cerámico de 100 nF</li><li>Resistencia de 180 Ω 1 W o bobina de 330 µH</li><li>Resistencia de 1 MΩ</li><li>Excel con los cálculos</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Concepto</a><a href="#f2">2 · Básico</a><a href="#f3">3 · Arranque</a><a href="#f4">4 · Descarga</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Por qué así</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Puente rectificador, no media onda</h3><a class="min" href="https://youtu.be/aYBRjhiPVk4?t=135" target="_blank" rel="noopener">&#9654; 2:15</a></div><p>Los circuitos con dos diodos hacen rectificación de media onda: menos eficiente y con los cálculos sobredimensionados. Además el neutro tiene que ir a la tierra del micro, y en muchos países el enchufe se puede poner al revés. Con un puente rectificador no importa dónde quede el vivo: siempre hay un positivo y un negativo.</p><div class="uno"><figure class="cap"><a href="img/335.webp" target="_blank"><img src="img/335.webp" alt="Diseño de una fuente sin transformador óptima" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>No una resistencia sino un capacitor</h3><a class="min" href="https://youtu.be/aYBRjhiPVk4?t=340" target="_blank" rel="noopener">&#9654; 5:40</a></div><p>Para 5 V con unos 50 mA, una resistencia en serie tendría que ser de unos 2 kΩ y disiparía 110² / 2 000 ≈ 6 W: una plancha. Un capacitor en serie da la misma oposición (reactancia) sin calentarse. Con 1 µF a 60 Hz la reactancia es de 2,65 kΩ y limita la corriente a unos 41 mA. Si se necesita más corriente se sube el capacitor (con 4,7 µF casi 200 mA), pero son grandes y costosos.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Diseño básico</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Zener y filtro</h3><a class="min" href="https://youtu.be/aYBRjhiPVk4?t=685" target="_blank" rel="noopener">&#9654; 11:25</a></div><p>Después del puente van el electrolítico (220 µF) y el zener de 5,1 V. El zener no necesita resistencia propia: el capacitor ya limita la corriente. Un zener de 1 W aguanta 196 mA, más que los 41 mA máximos. El LED de muchos circuitos tampoco necesita resistencia en este punto.</p><div class="uno"><figure class="cap"><a href="img/877.webp" target="_blank"><img src="img/877.webp" alt="Diseño de una fuente sin transformador óptima" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Mediciones</h3><a class="min" href="https://youtu.be/aYBRjhiPVk4?t=787" target="_blank" rel="noopener">&#9654; 13:07</a></div><p>Con amperímetros se ve que la corriente rectificada que pasa por el zener es mayor que la eficaz medida en alterna. Sin carga, toda la corriente pasa por el zener; al conectar la carga, la corriente del zener baja en lo que consume la carga. Por eso conviene que la carga esté conectada cuando la fuente esté enchufada.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Capacitor contra el ruido</h3><a class="min" href="https://youtu.be/aYBRjhiPVk4?t=958" target="_blank" rel="noopener">&#9654; 15:58</a></div><p>Se agrega un capacitor cerámico de 100 nF en paralelo con el electrolítico: a alta frecuencia se comporta como un corto y manda el ruido a tierra en lugar de a la carga.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Protección al conectar</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>La resistencia en serie</h3><a class="min" href="https://youtu.be/aYBRjhiPVk4?t=1024" target="_blank" rel="noopener">&#9654; 17:04</a></div><p>Al enchufar, el capacitor puede estar descargado y comportarse como un corto: si se conecta justo en el pico, los 155 V llegan al zener y lo destruyen. Por eso se pone una resistencia en serie que limite ese pico. Se calcula con el pico menos la caída del puente y del zener, dividido por la corriente pico que soporta el zener (unos 0,8 A en la práctica): 180 Ω. En operación normal disipa 0,3 W, pero se usa de 1 W para aguantar los picos.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>Red: 110 V eficaces, 60 Hz  -&gt;  Vpico = 110 * 1.41 = 155 V
+
+Capacitor en serie (poliéster, de 220 V o más):
+  Xc   = 1 / (2 * pi * f * C) = 1 / (2*pi*60*1uF) = 2.65 k
+  Imax = Vrms / Xc = 110 / 2653 = 41 mA
+
+Zener 5.1 V, 1 W:  Iz_max = 1 W / 5.1 V = 196 mA  (&gt; 41 mA: no se daña)
+
+Resistencia de arranque (limita el pico al conectar):
+  R = (Vpico - 1.4 - Vz) / Ipico = (155 - 1.4 - 5.1) / 0.8 A = 186  -&gt;  180 ohm
+  P = Imax^2 * R = 0.041^2 * 180 = 0.3 W  -&gt;  se usa de 1 W
+
+Resistencia de descarga en paralelo con el capacitor: 1 M
+  t = 5 * R * C = 5 * 1M * 1uF = 5 s</code></pre></div><div class="dos"><figure class="cap"><a href="img/1094.webp" target="_blank"><img src="img/1094.webp" alt="Diseño de una fuente sin transformador óptima" loading="lazy"></a></figure><figure class="cap"><a href="img/1202.webp" target="_blank"><img src="img/1202.webp" alt="Diseño de una fuente sin transformador óptima" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Mejor una bobina</h3><a class="min" href="https://youtu.be/aYBRjhiPVk4?t=1319" target="_blank" rel="noopener">&#9654; 21:59</a></div><p>Las fuentes profesionales ponen en lugar de la resistencia una bobina de 220 a 330 µH que soporte los 41 mA. La bobina no deja que la corriente cambie de golpe al conectar, y en operación casi no consume ni se calienta, porque su reactancia a 60 Hz es muy baja. Puede ser de montaje superficial.</p><div class="uno"><figure class="cap"><a href="img/1419.webp" target="_blank"><img src="img/1419.webp" alt="Diseño de una fuente sin transformador óptima" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Seguridad</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Resistencia de descarga</h3><a class="min" href="https://youtu.be/aYBRjhiPVk4?t=1424" target="_blank" rel="noopener">&#9654; 23:44</a></div><p>Al desconectar, el capacitor en serie puede quedar cargado y dar un choque a quien abra el equipo. Se le pone en paralelo una resistencia de 1 MΩ: mucho mayor que su reactancia (2,65 kΩ), así que no cambia el funcionamiento, disipa muy poco (puede ser de 1/8 W) y lo descarga en unos 5 segundos.</p><p>Ojo: este tipo de fuente no aísla de la red. Todo el circuito, incluido el micro, queda a voltaje de red: no se debe tocar con la fuente enchufada.</p><div class="uno"><figure class="cap"><a href="img/1527.webp" target="_blank"><img src="img/1527.webp" alt="Diseño de una fuente sin transformador óptima" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=aYBRjhiPVk4" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
