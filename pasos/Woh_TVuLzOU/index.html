@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32 · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Convertir el código del display en procedimientos (void), llamarlos desde el while, pasarles un parámetro de velocidad, repaso de tipos de variables (uint8_t, int16_t, uint32_t, float), generar un tono en un parlante, retardos en microsegundos y melodías, y el circuito con transistor Darlington y diodo para conectar el parlante.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/Woh_TVuLzOU/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32 · Paso a paso">
+  <meta property="og:description" content="Convertir el código del display en procedimientos (void), llamarlos desde el while, pasarles un parámetro de velocidad, repaso de tipos de variables (uint8_t, int16_t, uint32_t, float), generar un tono en un parlante, retardos en microsegundos y melodías, y el circuito con transistor Darlington y diodo para conectar el parlante.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/Woh_TVuLzOU/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/Woh_TVuLzOU/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1>Procedimientos, variables y <span>melodías</span></h1>
+    <p class="lead">Clase virtual del semestre 2025-II donde un estudiante comparte pantalla y sigue las indicaciones. Se toma el programa que escribía HOLA en el display de 7 segmentos y se convierte en procedimientos, se ve que hay que llamarlos para que se ejecuten y se agrega un parámetro para cambiar la velocidad. Se repasan los tipos de variables y cuándo usar cada uno en sistemas embebidos. Luego se conecta un parlante en Proteus, se genera un tono con HAL_Delay, se agregan procedimientos de retardo en microsegundos y una melodía, y se explica el parcial. Al final se arma el circuito correcto del parlante con un transistor Darlington, resistencia de base, fuente externa y diodo de protección.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=Woh_TVuLzOU" target="_blank" rel="noopener">&#9654; Ver el video completo (82:01)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/4840.webp" alt="Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la Black Pill y el display de 7 segmentos de la clase anterior</li><li>Parlante (SPEAKER en Proteus)</li><li>Transistor Darlington, resistencia de 330 Ω y diodo 1N4001–1N4007</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · void</a><a href="#f2">2 · Variables</a><a href="#f3">3 · Parlante</a><a href="#f4">4 · Hardware</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Procedimientos</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Abrir el proyecto anterior</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=156" target="_blank" rel="noopener">&#9654; 2:36</a></div><p>Un proyecto comprimido no se puede abrir: primero se descomprime. Se deja solo ese proyecto abierto (Close Unrelated Projects) y se abren el .ioc y el main.c.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Crear el procedimiento</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=388" target="_blank" rel="noopener">&#9654; 6:28</a></div><p>Un procedimiento agrupa un fragmento de código bajo un nombre para llamarlo después; hace el programa más legible y ahorra memoria si se usa varias veces. En C se define con <b>void</b>, el nombre y paréntesis (vacíos o con void). Se escribe arriba del main, en una zona USER CODE, y adentro se pega el código que escribía HOLA.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/* USER CODE BEGIN 0 */
+void hola(void)
+{
+  // ... el código que mostraba H, O, L, A con sus retardos
+}
+/* USER CODE END 0 */</code></pre></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Hay que llamarlo</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=692" target="_blank" rel="noopener">&#9654; 11:32</a></div><p>Si solo se define, al simular no pasa nada: el micro ejecuta lo que está en el while. Se llama escribiendo su nombre (Ctrl+espacio lo sugiere). Con doble clic sobre el nombre la IDE salta a su definición.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>while (1)
+{
+  hola();
+  hola();
+}</code></pre></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Procedimiento vs función</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=1043" target="_blank" rel="noopener">&#9654; 17:23</a></div><p>Un procedimiento no retorna nada (void). Una función empieza con el tipo de dato que retorna (int, char…). Se crea otro procedimiento, conteo, que muestra 0, 1, 2, 3 con los códigos de la calculadora de 7 segmentos.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Parámetros y variables</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Un parámetro de velocidad</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=1537" target="_blank" rel="noopener">&#9654; 25:37</a></div><p>Para que el primer HOLA vaya lento y el segundo rápido no se hacen dos procedimientos: se agrega un <b>parámetro</b>. Dentro del paréntesis va el tipo y el nombre, y se usa en los retardos.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void hola(int tiempo)
+{
+  GPIOA-&gt;ODR = 0b1110110;  // H
+  HAL_Delay(tiempo);
+  // ... O, L, A
+}
+
+while (1)
+{
+  hola(1000);
+  hola(100);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/1790.webp" target="_blank"><img src="img/1790.webp" alt="Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Tipos de variables</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=1833" target="_blank" rel="noopener">&#9654; 30:33</a></div><p>uint8_t (0 a 255), int8_t (−128 a 127), uint16_t (0 a 65 535), int16_t, uint32_t (hasta unos 4 mil millones), float y double. En un embebido se escoge el tipo más pequeño que alcance: una variable de 32 bits ocupa más RAM y es más lenta que una de 8.</p><p>Ejemplo: lo que se gasta un estudiante al día cabe en uint16_t; un gasto de 150 000 pesos ya pide uint32_t. Si el valor puede ser negativo, se usa el tipo con signo (el rango se parte a la mitad).</p><div class="uno"><figure class="cap"><a href="img/1870.webp" target="_blank"><img src="img/1870.webp" alt="Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Sonido</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Parlante en Proteus</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=2368" target="_blank" rel="noopener">&#9654; 39:28</a></div><p>Se busca un SPEAKER que salga por la tarjeta de audio y se conecta entre un pin y tierra (solo en simulación). En el .ioc ese pin (PB9 en la clase) va como GPIO_Output con el nombre PARLANTE y se genera el código.</p><div class="uno"><figure class="cap"><a href="img/2460.webp" target="_blank"><img src="img/2460.webp" alt="Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Un tono con HAL_Delay</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=2570" target="_blank" rel="noopener">&#9654; 42:50</a></div><p>Con Ctrl+7 se comenta el código anterior. 1 ms en alto y 1 ms en bajo dan un periodo de 2 ms: 500 Hz, una frecuencia audible. HAL_Delay no baja de 1 ms, así que no sirve para tonos más agudos.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>HAL_GPIO_WritePin(PARLANTE_GPIO_Port, PARLANTE_Pin, 1);
+HAL_Delay(1);
+HAL_GPIO_WritePin(PARLANTE_GPIO_Port, PARLANTE_Pin, 0);
+HAL_Delay(1);</code></pre></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Retardos en microsegundos</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=2893" target="_blank" rel="noopener">&#9654; 48:13</a></div><p>El profesor entrega dos procedimientos: uno de inicialización que usa el contador del depurador y calcula cuántos pasos le toman al micro un microsegundo (frecuencia del reloj entre 1 000 000), y otro de retardo en microsegundos. Se pegan con los procedimientos y la variable de pasos se declara como global de 32 bits en la zona de variables privadas.</p><p>En el main se llama primero la inicialización y luego se usa el retardo: 500 µs en alto y 500 µs en bajo dan 1 kHz.</p></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Notas y melodías</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=3432" target="_blank" rel="noopener">&#9654; 57:12</a></div><p>Un tercer procedimiento recibe la frecuencia y la duración de una nota y genera la onda (divide entre 500 000 porque medio periodo va en alto y medio en bajo). Con él se arma un procedimiento melodia1() con varias notas y se llama en el while.</p></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Parcial y circuito real</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Qué pide el parcial</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=3886" target="_blank" rel="noopener">&#9654; 64:46</a></div><p>Varios procedimientos: mostrar datos en el display, melodías y juegos de luces con mínimo cuatro LEDs; algunos con parámetros (por ejemplo de tiempo) y al menos uno que se repita. Se presenta simulación y montaje, con sustentación.</p></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Transistor Darlington</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=4254" target="_blank" rel="noopener">&#9654; 70:54</a></div><p>El parlante no se conecta directo al micro. Se usa un transistor Darlington: resistencia de 330 Ω entre el pin (PB9) y la base, emisor a tierra, y el parlante entre el colector y una fuente <b>externa</b> (5, 9 o 12 V según el parlante), nunca los 5 V de la tarjeta.</p><div class="dos"><figure class="cap"><a href="img/4480.webp" target="_blank"><img src="img/4480.webp" alt="Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/4560.webp" target="_blank"><img src="img/4560.webp" alt="Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Diodo de protección</h3><a class="min" href="https://youtu.be/Woh_TVuLzOU?t=4599" target="_blank" rel="noopener">&#9654; 76:39</a></div><p>El parlante es una carga inductiva (como un relé o un solenoide) y al conmutar genera picos de voltaje. Se pone un diodo en paralelo con el parlante, con el cátodo hacia el positivo: cualquiera de 1 A, del 1N4001 al 1N4007.</p><div class="dos"><figure class="cap"><a href="img/4760.webp" target="_blank"><img src="img/4760.webp" alt="Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/4840.webp" target="_blank"><img src="img/4840.webp" alt="Clase 2025-II (virtual): procedimientos y parámetros en C, tipos de variables y melodías con un parlante en STM32" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=Woh_TVuLzOU" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
