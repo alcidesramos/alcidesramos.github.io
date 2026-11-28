@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32 · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="El código que escribía HOLA convertido en procedimientos (Hola, Conteo), llamarlos en el while, pasarles un parámetro de tiempo, tipos de variables en C, parlante en Proteus, retardos en microsegundos con el contador DWT, Sound_play para notas y melodías, y el circuito con TIP122 y diodo 1N4001.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/0EuEyjE5P-g/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32 · Paso a paso">
+  <meta property="og:description" content="El código que escribía HOLA convertido en procedimientos (Hola, Conteo), llamarlos en el while, pasarles un parámetro de tiempo, tipos de variables en C, parlante en Proteus, retardos en microsegundos con el contador DWT, Sound_play para notas y melodías, y el circuito con TIP122 y diodo 1N4001.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/0EuEyjE5P-g/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/0EuEyjE5P-g/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1>Procedimientos y <span>melodías</span> en STM32</h1>
+    <p class="lead">Clase presencial del semestre 2025-II. Se parte del programa que mostraba HOLA en el display de 7 segmentos y se convierte en procedimientos con void, se agrega otro de conteo y se llaman desde el while; luego se les pasa un parámetro de tiempo. Se repasan los tipos de variables y por qué en un micro hay que escoger el tamaño justo. Después se conecta un parlante en Proteus, se ve que HAL_Delay solo llega a 500 Hz y se agregan procedimientos de retardo en microsegundos con el contador DWT, uno para tocar notas (Sound_play) y una melodía. Se explica el parcial y se arma el circuito real del parlante con un transistor Darlington TIP122, fuente externa y diodo de protección.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=0EuEyjE5P-g" target="_blank" rel="noopener">&#9654; Ver el video completo (74:02)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/4190.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la Black Pill y el display de la clase anterior</li><li>Parlante o buzzer pasivo</li><li>TIP122, resistencia de 330 Ω y diodo 1N4001–1N4007</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · void</a><a href="#f2">2 · Variables</a><a href="#f3">3 · Parlante</a><a href="#f4">4 · DWT</a><a href="#f5">5 · Melodías</a><a href="#f6">6 · Hardware</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Procedimientos</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Procedimiento o función</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=38" target="_blank" rel="noopener">&#9654; 0:38</a></div><p>Una función siempre retorna un valor y empieza con su tipo (int, float…). Un procedimiento no retorna nada y empieza con <b>void</b>. Entre paréntesis van los parámetros, o void si no tiene.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Crear Hola()</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=207" target="_blank" rel="noopener">&#9654; 3:27</a></div><p>Los procedimientos se escriben arriba del main, entre USER CODE BEGIN 0 y END 0. Se corta (Ctrl+X) el código que escribía HOLA y se pega dentro de las llaves.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/* USER CODE BEGIN 0 */
+void Hola()
+{
+  // ... el código que escribe H, O, L, A en GPIOA-&gt;ODR con sus retardos
+}
+/* USER CODE END 0 */</code></pre></div><div class="uno"><figure class="cap"><a href="img/300.webp" target="_blank"><img src="img/300.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Llamarlo en el while</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=350" target="_blank" rel="noopener">&#9654; 5:50</a></div><p>Definido arriba no hace nada: hay que llamarlo dentro del while con su nombre, paréntesis y punto y coma. Se compila y se carga el .hex en Proteus.</p><div class="uno"><figure class="cap"><a href="img/400.webp" target="_blank"><img src="img/400.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Conteo de 0 a 3</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=490" target="_blank" rel="noopener">&#9654; 8:10</a></div><p>Se crea otro procedimiento, Conteo (los nombres empiezan con letra), con los códigos de 0, 1, 2 y 3. En el while: Hola() dos veces y Conteo(). Sin procedimientos habría que pegar el código varias veces: gasta más memoria y se lee peor.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>while (1)
+{
+  Hola();
+  Hola();
+  Conteo();
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/600.webp" target="_blank"><img src="img/600.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/740.webp" target="_blank"><img src="img/740.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.5</span><h3>Un parámetro de tiempo</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=769" target="_blank" rel="noopener">&#9654; 12:49</a></div><p>Para un HOLA lento y otro rápido se agrega un parámetro: tipo y nombre dentro del paréntesis, y se reemplaza cada retardo fijo de 500 por el parámetro.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void Hola(int retardo)
+{
+  GPIOA-&gt;ODR = 0b01110110;  // H
+  HAL_Delay(retardo);
+  // ...
+}
+
+Hola(1000);
+Hola(100);
+Conteo();</code></pre></div><div class="uno"><figure class="cap"><a href="img/950.webp" target="_blank"><img src="img/950.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Variables en C</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Escoger el tipo justo</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=974" target="_blank" rel="noopener">&#9654; 16:14</a></div><p>El tamaño de int cambia según el compilador (16 o 32 bits); por eso existen uint8_t, int8_t, uint16_t, int16_t, uint32_t… La u es sin signo y el número son los bits. Con signo, el rango se parte a la mitad (int8_t va de −128 a 127).</p><p>Para contar los que llegan tarde basta uint8_t (0–255); 8000 pesos piden uint16_t; 200 000 pesos piden uint32_t. En un micro con poca memoria no se pone todo como int.</p><p>float da unos 7 dígitos de precisión y double unos 15. Ojo al comparar flotantes con ==: 5.0001 no es igual a 5.</p><div class="uno"><figure class="cap"><a href="img/1100.webp" target="_blank"><img src="img/1100.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Sonido</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Parlante en Proteus</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=1509" target="_blank" rel="noopener">&#9654; 25:09</a></div><p>Se pone un SPEAKER (sale por la tarjeta de audio) con un extremo a tierra y el otro a un terminal DEFAULT con nombre; otro terminal igual en PB9. Clic derecho → Highlight net comprueba la unión. Un pin entrega unos 25 mA; los parlantes comunes son de 8 Ω.</p><div class="dos"><figure class="cap"><a href="img/1560.webp" target="_blank"><img src="img/1560.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/1700.webp" target="_blank"><img src="img/1700.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Pin del parlante</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=1844" target="_blank" rel="noopener">&#9654; 30:44</a></div><p>En el .ioc, PB9 como GPIO_Output con el nombre Parlante y engranaje. En el main se comenta lo anterior con Ctrl+7.</p><div class="uno"><figure class="cap"><a href="img/1900.webp" target="_blank"><img src="img/1900.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Tono con HAL_Delay</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=1987" target="_blank" rel="noopener">&#9654; 33:07</a></div><p>Un 1, un retardo, un 0 y otro retardo. Con 100 ms el periodo es 200 ms: 5 Hz, no se oye (el oído va de 20 Hz a 20 kHz). Con 1 ms se llega a 500 Hz, el máximo con HAL_Delay. Para más frecuencia se necesitan microsegundos.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin, 1);
+HAL_Delay(1);
+HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin, 0);
+HAL_Delay(1);</code></pre></div><div class="dos"><figure class="cap"><a href="img/2100.webp" target="_blank"><img src="img/2100.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/2190.webp" target="_blank"><img src="img/2190.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Retardos en microsegundos</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Procedimientos con el DWT</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=2410" target="_blank" rel="noopener">&#9654; 40:10</a></div><p>El contador de ciclos del depurador (DWT) cuenta a la frecuencia del reloj. delay_us_dwt_init lo habilita y calcula <b>pasos</b>: los ciclos que hay en un microsegundo (frecuencia del reloj entre 1 000 000). delay_us_dwt pone el contador en cero y espera pasos × microsegundos.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void delay_us_dwt_init()
+{
+  CoreDebug-&gt;DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+  DWT-&gt;CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+  pasos = (HAL_RCC_GetSysClockFreq()/1000000);
+}
+
+void delay_us_dwt(uint32_t reta)
+{
+  DWT-&gt;CYCCNT = 0;
+  while (DWT-&gt;CYCCNT &lt; pasos*reta);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/2500.webp" target="_blank"><img src="img/2500.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Variable global</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=2674" target="_blank" rel="noopener">&#9654; 44:34</a></div><p>pasos se usa en varios procedimientos, así que es global: se declara arriba, entre USER CODE BEGIN PV y END PV, como uint32_t. Fuera de esas zonas la IDE la borra al regenerar.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/* USER CODE BEGIN PV */
+uint32_t pasos;
+/* USER CODE END PV */</code></pre></div><div class="uno"><figure class="cap"><a href="img/2720.webp" target="_blank"><img src="img/2720.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Un tono de 1 kHz</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=2782" target="_blank" rel="noopener">&#9654; 46:22</a></div><p>delay_us_dwt_init() se llama una sola vez, en USER CODE BEGIN 2 (como el setup de Arduino). En el while, 500 µs en alto y 500 µs en bajo: periodo de 1 ms, 1 kHz.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin, 1);
+delay_us_dwt(500);
+HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin, 0);
+delay_us_dwt(500);</code></pre></div><div class="uno"><figure class="cap"><a href="img/2930.webp" target="_blank"><img src="img/2930.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f5"><div class="contenedor"><span class="etiqueta">Fase 5</span><h2>Notas y melodías</h2><article class="paso"><div class="paso-cab"><span class="num">5.1</span><h3>Sound_play</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=2993" target="_blank" rel="noopener">&#9654; 49:53</a></div><p>Recibe la frecuencia y la duración en ms. Medio periodo es 500 000 / frecuencia (en µs) y el número de ciclos es frecuencia × duración / 1000.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void Sound_play(uint32_t frec, uint32_t dura)
+{
+  uint32_t dela = 500000/frec;      // la mitad de un periodo
+  uint32_t repe = frec*dura/1000;   // cuántas veces se repite
+  while (repe--)
+  {
+    HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin, 1);
+    delay_us_dwt(dela);
+    HAL_GPIO_WritePin(Parlante_GPIO_Port, Parlante_Pin, 0);
+    delay_us_dwt(dela);
+  }
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/3100.webp" target="_blank"><img src="img/3100.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">5.2</span><h3>Melodia1</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=3133" target="_blank" rel="noopener">&#9654; 52:13</a></div><p>Un procedimiento melodia1() con varias llamadas a Sound_play (por ejemplo 1 kHz por 200 ms, 2 kHz por 100 ms…) y se llama en el while. Para el parcial cada grupo crea las suyas.</p><div class="uno"><figure class="cap"><a href="img/3290.webp" target="_blank"><img src="img/3290.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">5.3</span><h3>Qué pide el parcial</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=3377" target="_blank" rel="noopener">&#9654; 56:17</a></div><p>Ocho procedimientos: melodías, display y juego de luces con mínimo cuatro LEDs; al menos dos con parámetros; siete se llaman en el while y uno queda sin llamar. Se presentan simulación y montaje, con sustentación individual.</p></article></div></section><section class="fase" id="f6"><div class="contenedor"><span class="etiqueta">Fase 6</span><h2>Circuito real</h2><article class="paso"><div class="paso-cab"><span class="num">6.1</span><h3>TIP122</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=3683" target="_blank" rel="noopener">&#9654; 61:23</a></div><p>El parlante no va directo al pin. Se usa el Darlington <b>TIP122</b>: emisor a tierra, base a PB9 con 330 Ω y el parlante entre el colector y una fuente externa (+9 V en la simulación). No usar los 5 V de la tarjeta; sirve un adaptador o un cable USB cortado (rojo 5 V, negro tierra).</p><div class="dos"><figure class="cap"><a href="img/3900.webp" target="_blank"><img src="img/3900.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/4010.webp" target="_blank"><img src="img/4010.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">6.2</span><h3>Diodo de protección</h3><a class="min" href="https://youtu.be/0EuEyjE5P-g?t=4108" target="_blank" rel="noopener">&#9654; 68:28</a></div><p>El parlante es una carga inductiva: al conmutar produce un voltaje inverso que daña el transistor. Se pone un diodo 1N4001 (hasta 1N4007) en paralelo con el parlante, en inverso. Sirve igual para un buzzer pasivo.</p><div class="uno"><figure class="cap"><a href="img/4190.webp" target="_blank"><img src="img/4190.webp" alt="Clase 2025-II (presencial): procedimientos y parámetros en C, tipos de variables, retardos en microsegundos y melodías en STM32" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=0EuEyjE5P-g" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
