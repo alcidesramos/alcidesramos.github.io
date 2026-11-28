@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HuskyLens parte 2: análisis del protocolo y reconocimiento de caras · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Entender el protocolo serial de la HuskyLens para no depender de las librerías de Arduino: el comando que pide los bloques, la respuesta con posición, tamaño e ID, y una prueba con Hercules reconociendo caras aprendidas.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/n1xefhP8FX0/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="HuskyLens parte 2: análisis del protocolo y reconocimiento de caras · Paso a paso">
+  <meta property="og:description" content="Entender el protocolo serial de la HuskyLens para no depender de las librerías de Arduino: el comando que pide los bloques, la respuesta con posición, tamaño e ID, y una prueba con Hercules reconociendo caras aprendidas.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/n1xefhP8FX0/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/n1xefhP8FX0/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#huskylens">&larr; Volver al curso</a>
+    <span class="etiqueta">// Cámara de IA HuskyLens · Paso a paso</span>
+    <h1>HuskyLens: <span>protocolo</span> serial</h1>
+    <p class="lead">Los ejemplos oficiales están hechos para Arduino, pero la cámara ocupa un puerto serial y para procesar lo que detecta conviene un micro de 32 bits como el STM32. Por eso se estudia el protocolo: se le manda un comando y la cámara responde con los bloques detectados.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=n1xefhP8FX0" target="_blank" rel="noopener">&#9654; Ver el video completo (8:10)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/210.webp" alt="HuskyLens parte 2: análisis del protocolo y reconocimiento de caras"></figure>
+    <ul class="materiales"><li>Cámara HuskyLens</li><li>Convertidor USB a serial</li><li>Hercules</li><li>El documento del protocolo de HuskyLens (repositorio oficial en GitHub)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Protocolo</a><a href="#f2">2 · Prueba</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El protocolo</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Qué hace la cámara</h3><a class="min" href="https://youtu.be/n1xefhP8FX0?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>La HuskyLens reconoce caras, objetos, líneas, colores y etiquetas (tags), y puede aprender varias caras u objetos. Los ejemplos del fabricante son para Arduino; aquí se busca entender el protocolo para usarla con cualquier microcontrolador.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Pedir los bloques</h3><a class="min" href="https://youtu.be/n1xefhP8FX0?t=131" target="_blank" rel="noopener">&#9654; 2:11</a></div><p>La cámara trabaja con bloques: cada cosa que detecta en la pantalla es un bloque. No manda nada por sí sola; hay que pedírselo. El comando COMMAND_REQUEST_BLOCKS (0x21) es la trama 55 AA 11 00 21 31 (encabezados, dirección, longitud de datos, comando y checksum).</p><div class="uno"><figure class="cap"><a href="img/180.webp" target="_blank"><img src="img/180.webp" alt="HuskyLens parte 2: análisis del protocolo y reconocimiento de caras" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>La respuesta</h3><a class="min" href="https://youtu.be/n1xefhP8FX0?t=165" target="_blank" rel="noopener">&#9654; 2:45</a></div><p>La cámara contesta con COMMAND_RETURN_BLOCK (0x2A): el centro del bloque en X y en Y, el ancho y el alto (qué tan cerca o lejos está) y el ID de lo aprendido (cara 1, 2, 3…), en bytes bajo y alto. El último byte es el checksum, así que el ID queda en el antepenúltimo y penúltimo byte.</p><div class="uno"><figure class="cap"><a href="img/210.webp" target="_blank"><img src="img/210.webp" alt="HuskyLens parte 2: análisis del protocolo y reconocimiento de caras" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Prueba con Hercules</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Conexión</h3><a class="min" href="https://youtu.be/n1xefhP8FX0?t=268" target="_blank" rel="noopener">&#9654; 4:28</a></div><p>Cables de la cámara: rojo a 5 V, negro a tierra, azul (RX de la cámara) al TX del micro y verde (TX de la cámara) al RX del micro, cruzados. Aquí, en lugar de micro, un cable USB–serial alimenta la cámara y crea un puerto COM en el computador, que se abre a 9600.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Mandar el comando</h3><a class="min" href="https://youtu.be/n1xefhP8FX0?t=301" target="_blank" rel="noopener">&#9654; 5:01</a></div><p>En Hercules hay que marcar HEX en la casilla de envío; si no, se manda texto y la cámara responde basura (si pasa, se desconecta y se vuelve a conectar).</p><p>Sin caras a la vista la respuesta tiene 16 bytes: la cámara está mirando pero no ve a nadie. Con una cara aprendida delante responde 32 bytes y el antepenúltimo byte trae el ID: 1, 2, 3… según la cara. Si la cara no la conoce, el ID es 0.</p><div class="uno"><figure class="cap"><a href="img/360.webp" target="_blank"><img src="img/360.webp" alt="HuskyLens parte 2: análisis del protocolo y reconocimiento de caras" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Siguiente paso</h3><a class="min" href="https://youtu.be/n1xefhP8FX0?t=465" target="_blank" rel="noopener">&#9654; 7:45</a></div><p>Con esto el microcontrolador puede saber quién está delante de la cámara y actuar. En el siguiente video se hace la función para leer la cámara con el STM32.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=n1xefhP8FX0" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
