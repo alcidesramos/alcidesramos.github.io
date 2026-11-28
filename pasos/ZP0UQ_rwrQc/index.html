@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo seguir usando los componentes de LabVIEW Robotics en las últimas versiones de LabVIEW · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="LabVIEW Robotics solo tiene soporte hasta la versión 2019. Copiando sus carpetas desde LabVIEW 2019 a la versión nueva (aquí 2023) se recuperan la brújula, el horizonte artificial y el indicador de rango.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/ZP0UQ_rwrQc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Cómo seguir usando los componentes de LabVIEW Robotics en las últimas versiones de LabVIEW · Paso a paso">
+  <meta property="og:description" content="LabVIEW Robotics solo tiene soporte hasta la versión 2019. Copiando sus carpetas desde LabVIEW 2019 a la versión nueva (aquí 2023) se recuperan la brújula, el horizonte artificial y el indicador de rango.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/ZP0UQ_rwrQc/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/ZP0UQ_rwrQc/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#labview">&larr; Volver al curso</a>
+    <span class="etiqueta">// LabVIEW · Paso a paso</span>
+    <h1>LabVIEW <span>Robotics</span> en versiones nuevas</h1>
+    <p class="lead">LabVIEW Robotics trae indicadores muy útiles para vehículos no tripulados: brújula (yaw), horizonte artificial (pitch y roll) y un indicador de rango tipo radar. Como dejó de tener soporte después de 2019, el truco es instalar LabVIEW 2019 básico con el módulo Robotics y copiar sus carpetas a la versión moderna.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=ZP0UQ_rwrQc" target="_blank" rel="noopener">&#9654; Ver el video completo (6:11)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/50.webp" alt="Cómo seguir usando los componentes de LabVIEW Robotics en las últimas versiones de LabVIEW"></figure>
+    <ul class="materiales"><li>Instalador de LabVIEW 2019 (básico) y del módulo Robotics 2019</li><li>La versión de LabVIEW que se quiera usar (aquí 2023)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Instalar</a><a href="#f2">2 · Copiar</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Instalación</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El problema</h3><a class="min" href="https://youtu.be/ZP0UQ_rwrQc?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>La última versión estable de LabVIEW Robotics es de 2018–2019, y en la página de NI solo se puede instalar con LabVIEW 2019, que ya no se deja descargar fácilmente. En la versión más nueva no aparecen la brújula, el horizonte artificial ni el indicador de rango.</p><div class="uno"><figure class="cap"><a href="img/50.webp" target="_blank"><img src="img/50.webp" alt="Cómo seguir usando los componentes de LabVIEW Robotics en las últimas versiones de LabVIEW" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Qué instalar</h3><a class="min" href="https://youtu.be/ZP0UQ_rwrQc?t=102" target="_blank" rel="noopener">&#9654; 1:42</a></div><p>Se instala LabVIEW 2019 básico (sin módulos extra), luego el módulo Robotics 2019 y después la versión nueva de LabVIEW, que sí se descarga de la página.</p><p>Ojo: instalar LabVIEW de 32 bits; muchos toolkits no funcionan en la versión de 64 bits.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Copiar las carpetas</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Carpetas a copiar</h3><a class="min" href="https://youtu.be/ZP0UQ_rwrQc?t=204" target="_blank" rel="noopener">&#9654; 3:24</a></div><p>En Archivos de programa (x86), National Instruments, se abren la carpeta de LabVIEW 2019 y la de la versión nueva. De cada una de estas carpetas se copia lo que diga Robotics desde 2019 a la misma carpeta de la versión nueva:</p><ul><li>menus\Controls (la carpeta Robotics)</li><li>instr.lib</li><li>resource</li><li>examples (opcional)</li><li>vi.lib</li></ul></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Resultado</h3><a class="min" href="https://youtu.be/ZP0UQ_rwrQc?t=302" target="_blank" rel="noopener">&#9654; 5:02</a></div><p>Al abrir la versión nueva, en la paleta de controles aparece Robotics con la brújula, el sensor inercial (horizonte artificial) y el indicador de rango, listos para proyectos con vehículos no tripulados.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=ZP0UQ_rwrQc" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tip: cómo salir de dos ciclos while en LabVIEW con un solo botón de stop · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="En un programa con un ciclo para transmitir y otro para recibir, cómo parar los dos con un solo botón Salir usando una variable global.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/Pk64HXQar04/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Tip: cómo salir de dos ciclos while en LabVIEW con un solo botón de stop · Paso a paso">
+  <meta property="og:description" content="En un programa con un ciclo para transmitir y otro para recibir, cómo parar los dos con un solo botón Salir usando una variable global.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/Pk64HXQar04/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/Pk64HXQar04/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#labview">&larr; Volver al curso</a>
+    <span class="etiqueta">// LabVIEW · Paso a paso</span>
+    <h1>Salir de dos <span>while</span> con un botón</h1>
+    <p class="lead">En la aplicación de comunicación full duplex había dos ciclos infinitos (transmisión y recepción) y el programa no salía con su propio botón. Una variable local no sirve para comunicar dos ciclos; la solución es un evento del botón que escribe una variable global, que el otro ciclo lee.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=Pk64HXQar04" target="_blank" rel="noopener">&#9654; Ver el video completo (4:56)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/140.webp" alt="Tip: cómo salir de dos ciclos while en LabVIEW con un solo botón de stop"></figure>
+    <ul class="materiales"><li>LabVIEW</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Tip</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El problema y la solución</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El problema</h3><a class="min" href="https://youtu.be/Pk64HXQar04?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>La aplicación prende y apaga LEDs del microcontrolador y monitorea la temperatura con un ciclo de transmisión y otro de recepción. Al presionar Salir el programa no terminaba: había que pararlo con el botón de LabVIEW. Una aplicación real debe salir con su propio botón.</p><div class="uno"><figure class="cap"><a href="img/20.webp" target="_blank"><img src="img/20.webp" alt="Tip: cómo salir de dos ciclos while en LabVIEW con un solo botón de stop" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Por qué no sirve una variable local</h3><a class="min" href="https://youtu.be/Pk64HXQar04?t=32" target="_blank" rel="noopener">&#9654; 0:32</a></div><p>Lo primero que se piensa es crear una variable local del botón (clic derecho, Create, Local Variable, Change to Read) y llevarla al otro ciclo, pero el botón con acción mecánica de latch no admite variables locales, y así no se comunica bien un ciclo infinito con otro.</p><div class="uno"><figure class="cap"><a href="img/60.webp" target="_blank"><img src="img/60.webp" alt="Tip: cómo salir de dos ciclos while en LabVIEW con un solo botón de stop" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Variable global</h3><a class="min" href="https://youtu.be/Pk64HXQar04?t=67" target="_blank" rel="noopener">&#9654; 1:07</a></div><p>En la estructura de eventos se crea un evento nuevo: el botón de stop, Value Change. En Structures se pone una Global Variable, se le da doble clic y en su panel se crea un booleano (por ejemplo SAL). Se guarda con cualquier nombre, en la misma carpeta del VI. Es un solo archivo para todas las variables globales del proyecto.</p><div class="uno"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="Tip: cómo salir de dos ciclos while en LabVIEW con un solo botón de stop" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Conectar y probar</h3><a class="min" href="https://youtu.be/Pk64HXQar04?t=163" target="_blank" rel="noopener">&#9654; 2:43</a></div><p>En el evento se escribe la global; se copia, se cambia a lectura (Change to Read) y se conecta a la condición de parada del otro ciclo. Para hacerlo más estricto, en el evento se escribe una constante verdadera en la global: cuando el botón cambia de valor es porque se presionó.</p><p>Al dar Salir terminan los dos ciclos y el programa cierra.</p><div class="uno"><figure class="cap"><a href="img/280.webp" target="_blank"><img src="img/280.webp" alt="Tip: cómo salir de dos ciclos while en LabVIEW con un solo botón de stop" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=Pk64HXQar04" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

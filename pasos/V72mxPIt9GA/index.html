@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usar LabVIEW Robotics en la última versión de LabVIEW · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="El mismo procedimiento para recuperar los controles de LabVIEW Robotics (brújula, horizonte artificial, rango), hecho en vivo con LabVIEW 2025.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/V72mxPIt9GA/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Usar LabVIEW Robotics en la última versión de LabVIEW · Paso a paso">
+  <meta property="og:description" content="El mismo procedimiento para recuperar los controles de LabVIEW Robotics (brújula, horizonte artificial, rango), hecho en vivo con LabVIEW 2025.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/V72mxPIt9GA/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/V72mxPIt9GA/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#labview">&larr; Volver al curso</a>
+    <span class="etiqueta">// LabVIEW · Paso a paso</span>
+    <h1>LabVIEW <span>Robotics</span> en LabVIEW 2025</h1>
+    <p class="lead">LabVIEW Robotics tuvo soporte solo hasta 2019. Instalando LabVIEW 2019 con el módulo Robotics y copiando las carpetas de robótica a la versión actual, los controles vuelven a aparecer. Se probó hasta la versión 2025.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=V72mxPIt9GA" target="_blank" rel="noopener">&#9654; Ver el video completo (11:33)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/670.webp" alt="Usar LabVIEW Robotics en la última versión de LabVIEW"></figure>
+    <ul class="materiales"><li>Instaladores de LabVIEW 2019 y del módulo Robotics 2019</li><li>LabVIEW actual (aquí 2025)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Procedimiento</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Procedimiento</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Instalar 2019 y el módulo</h3><a class="min" href="https://youtu.be/V72mxPIt9GA?t=36" target="_blank" rel="noopener">&#9654; 0:36</a></div><p>Primero se instala LabVIEW 2019 (solo lo básico, con las opciones por defecto) y luego el módulo LabVIEW Robotics 2019. No hace falta abrir la versión 2019: solo sirve para sacar sus archivos.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Copiar lo de robótica</h3><a class="min" href="https://youtu.be/V72mxPIt9GA?t=204" target="_blank" rel="noopener">&#9654; 3:24</a></div><p>En la carpeta de National Instruments se abre LabVIEW 2019 en una pestaña y la versión nueva en otra. Desde 2019 se copia todo lo que tenga que ver con robotics y se pega en la misma ubicación de la versión nueva:</p><ul><li>menus\Controls: la carpeta de Robotics</li><li>instr.lib: las carpetas de Robotics</li><li>examples (samples): lo de Robotics</li><li>vi.lib: lo de Robotics</li><li>resource: Robotics</li></ul></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Probar</h3><a class="min" href="https://youtu.be/V72mxPIt9GA?t=518" target="_blank" rel="noopener">&#9654; 8:38</a></div><p>Se abre otra vez LabVIEW y un VI nuevo. Puede tardar un momento en cargar la primera vez; luego, en la paleta de controles aparece Robotics con la brújula y el indicador de rango.</p><div class="uno"><figure class="cap"><a href="img/670.webp" target="_blank"><img src="img/670.webp" alt="Usar LabVIEW Robotics en la última versión de LabVIEW" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=V72mxPIt9GA" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

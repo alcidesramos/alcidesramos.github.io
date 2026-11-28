@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tips de configuración de VISA en LabVIEW para evitar errores · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Una opción de LabVIEW que evita que el puerto serial quede bloqueado después de desconectar el dispositivo o de usarlo con otra aplicación.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/7yWnq-vczDc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Tips de configuración de VISA en LabVIEW para evitar errores · Paso a paso">
+  <meta property="og:description" content="Una opción de LabVIEW que evita que el puerto serial quede bloqueado después de desconectar el dispositivo o de usarlo con otra aplicación.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/7yWnq-vczDc/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/7yWnq-vczDc/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#labview">&larr; Volver al curso</a>
+    <span class="etiqueta">// LabVIEW · Paso a paso</span>
+    <h1>Tip de <span>VISA</span> en LabVIEW</h1>
+    <p class="lead">Muchas veces, al desconectar el dispositivo serial o abrir el puerto con otro programa, LabVIEW no vuelve a conectarse y toca cerrarlo por completo. Se arregla con una opción del entorno que se configura una sola vez.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=7yWnq-vczDc" target="_blank" rel="noopener">&#9654; Ver el video completo (1:27)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/75.webp" alt="Tips de configuración de VISA en LabVIEW para evitar errores"></figure>
+    <ul class="materiales"><li>LabVIEW con VISA</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Configuración</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Configuración</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Cerrar las sesiones VISA automáticamente</h3><a class="min" href="https://youtu.be/7yWnq-vczDc?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>En Tools, Options, Environment se habilita Automatically close VISA sessions (viene deshabitada). Se hace una sola vez y queda para todas las aplicaciones.</p><p>Así se puede parar el programa, desconectar y volver a conectar el dispositivo, correr otra vez y no hay errores con el puerto; además LabVIEW libera el puerto para compartirlo con otras aplicaciones.</p><div class="uno"><figure class="cap"><a href="img/75.webp" target="_blank"><img src="img/75.webp" alt="Tips de configuración de VISA en LabVIEW para evitar errores" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=7yWnq-vczDc" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
