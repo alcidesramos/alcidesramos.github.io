@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Repaso de prescaler y periodo, cómo elegirlos para que el registro del contador quede entre 200 y 65 535 (buena resolución del ciclo útil), las librerías servos y PWM del profesor (SERVO_init, SERVO_ANG, PWM_init, PWM_valor) y una primera interrupción por timer cada 100 ms que hace titilar un LED mientras el programa sigue.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/DPGlUPQ_wgo/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer · Paso a paso">
+  <meta property="og:description" content="Repaso de prescaler y periodo, cómo elegirlos para que el registro del contador quede entre 200 y 65 535 (buena resolución del ciclo útil), las librerías servos y PWM del profesor (SERVO_init, SERVO_ANG, PWM_init, PWM_valor) y una primera interrupción por timer cada 100 ms que hace titilar un LED mientras el programa sigue.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/DPGlUPQ_wgo/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/DPGlUPQ_wgo/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Librerías de PWM y servos, e <span>interrupciones</span></h1>
+    <p class="lead">Clase del semestre 2025-II. Se repasa que el prescaler divide la frecuencia y el periodo (registro del contador) fija la frecuencia del PWM, y con una hoja de Excel se ve cómo elegirlos: el registro debe quedar por encima de 200 para tener resolución de 0 a 100 % y por debajo de 65 535 en los timers de 16 bits. Luego se pasan los servos y los motores a librerías: se configura en servos.c el timer y canal de cada servo y sus límites, y en PWM.c los canales de los motores, que se manejan con un valor de 0 a 100. Al final se introducen las interrupciones (prioridad y anidamiento) y se configura el TIM3 para interrumpir cada 100 ms y cambiar un LED dentro de TIM3_IRQHandler.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=DPGlUPQ_wgo" target="_blank" rel="noopener">&#9654; Ver el video completo (58:54)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/3300.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la Black Pill, el robot de la clase anterior y un LED</li><li>Librerías servos y PWM del profesor</li><li>Hoja de Excel para calcular prescaler y periodo</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Cálculo</a><a href="#f2">2 · Servos</a><a href="#f3">3 · PWM</a><a href="#f4">4 · Timer IT</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Prescaler y periodo</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Repaso</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=33" target="_blank" rel="noopener">&#9654; 0:33</a></div><p>El PWM lo generan los timers. El <b>prescaler</b> divide la frecuencia del micro (que es muy rápida) y el <b>periodo</b> (Counter Period) es hasta dónde cuenta: eso fija la frecuencia. El ancho de pulso se cambia en el registro CCR del canal.</p><div class="uno"><figure class="cap"><a href="img/130.webp" target="_blank"><img src="img/130.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Elegir valores con resolución</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=232" target="_blank" rel="noopener">&#9654; 3:52</a></div><p>Con la hoja de Excel: frecuencia del micro, frecuencia deseada y prescaler (menos 1) dan el valor del registro. Ese valor debe ser <b>mayor de 200</b> (para tener pasos de 0,5 % entre 0 y 100 %) y, en timers de 16 bits, <b>menor de 65 535</b>. Si a 30 kHz da 33, se pierde resolución: se baja el prescaler.</p><p>Para 1 kHz a 16 MHz, prescaler 10 − 1 da un registro de 1600. TIM2 y TIM5 son de 32 bits y admiten valores mucho mayores.</p><div class="dos"><figure class="cap"><a href="img/250.webp" target="_blank"><img src="img/250.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure><figure class="cap"><a href="img/400.webp" target="_blank"><img src="img/400.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Librería de servos</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Configurar el servo</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=563" target="_blank" rel="noopener">&#9654; 9:23</a></div><p>Se copia la librería a la carpeta de librerías y se incluye servos.h. En el .ioc el timer del servo queda a 50 Hz (16 − 1 y 20 000), con el canal en PWM Generation y Pulse en 0: el valor lo da la librería.</p><p>En servos.c se declara el timer que se usa (extern) y cada servo con su timer, su registro CCR y su canal.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>extern TIM_HandleTypeDef htim2;
+
+SERVOS SERVO1 = {&amp;htim2, &amp;(TIM2-&gt;CCR2), TIM_CHANNEL_2};</code></pre></div><div class="uno"><figure class="cap"><a href="img/870.webp" target="_blank"><img src="img/870.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Límites</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=970" target="_blank" rel="noopener">&#9654; 16:10</a></div><p>En servos.h se ponen los límites del pulso del servo (1,0 a 2,0 ms) y el rango de ángulos con que se le darán órdenes (−90 a 90). Si el servo no tiene hoja de datos, se ajustan probando.</p><div class="uno"><figure class="cap"><a href="img/950.webp" target="_blank"><img src="img/950.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Usarla</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=1039" target="_blank" rel="noopener">&#9654; 17:19</a></div><p>SERVO_init reemplaza el HAL_TIM_PWM_Start de la clase anterior. Luego se mueve por ángulo con SERVO_ANG o por milisegundos con SERVO_MILI.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>SERVO_init(&amp;SERVO1);
+SERVO_ANG(&amp;SERVO1, 30);     // en ángulo
+SERVO_MILI(&amp;SERVO1, 1.3);   // en milisegundos</code></pre></div><div class="dos"><figure class="cap"><a href="img/1120.webp" target="_blank"><img src="img/1120.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure><figure class="cap"><a href="img/1350.webp" target="_blank"><img src="img/1350.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Librería de PWM</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Timer de los motores</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=1500" target="_blank" rel="noopener">&#9654; 25:00</a></div><p>El timer de los motores: prescaler <b>10 − 1</b> y Counter Period 1600 (1 kHz), auto-reload preload en Enable y dos canales en PWM.</p><div class="uno"><figure class="cap"><a href="img/1520.webp" target="_blank"><img src="img/1520.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>PWM.c</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=1567" target="_blank" rel="noopener">&#9654; 26:07</a></div><p>En PWM.c está la escala (normalmente 100, para trabajar de 0 a 100 %; no puede superar el registro) y cada salida PWM con su timer, registro y canal. PWM_init arranca el timer y el canal.</p><div class="uno"><figure class="cap"><a href="img/1700.webp" target="_blank"><img src="img/1700.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Funciones</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=1708" target="_blank" rel="noopener">&#9654; 28:28</a></div><p>PWM_valor da el ciclo útil en la escala (0 a 100); PWM_RAW carga el registro directamente y PWM_valor_escala usa otra escala.</p><div class="uno"><figure class="cap"><a href="img/1780.webp" target="_blank"><img src="img/1780.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>En el main</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=1773" target="_blank" rel="noopener">&#9654; 29:33</a></div><p>Se inicializan los dos PWM y se les da la misma velocidad (si son diferentes, el robot gira).</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>PWM_init(&amp;PWM1);
+PWM_init(&amp;PWM2);
+PWM_valor(&amp;PWM1, 40);
+PWM_valor(&amp;PWM2, 40);
+
+SERVO_init(&amp;SERVO1);
+SERVO_ANG(&amp;SERVO1, 30);
+HAL_Delay(200);
+SERVO_ANG(&amp;SERVO1, -45);
+HAL_Delay(200);
+SERVO_ANG(&amp;SERVO1, 90);</code></pre></div><div class="uno"><figure class="cap"><a href="img/1850.webp" target="_blank"><img src="img/1850.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Interrupciones</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Qué es una interrupción</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=2102" target="_blank" rel="noopener">&#9654; 35:02</a></div><p>Una interrupción es atender algo que llega en cualquier momento, rápido, y volver exactamente a donde se iba. Si llegan dos a la vez, la <b>prioridad</b> decide cuál va primero; atender una dentro de otra es el <b>anidamiento</b>. Hay interrupciones por timer, por flanco de subida o bajada, por serial, I2C, SPI…</p></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Timer cada 100 ms</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=2236" target="_blank" rel="noopener">&#9654; 37:16</a></div><p>Con la hoja de Excel se calculan prescaler y periodo para 100 ms en un timer de 16 bits (por ejemplo prescaler 64 − 1 y periodo 25 000 a 16 MHz). En el .ioc: TIM3 → Internal Clock, sin canales (los canales son para sacar o leer señales).</p><div class="dos"><figure class="cap"><a href="img/2320.webp" target="_blank"><img src="img/2320.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure><figure class="cap"><a href="img/2450.webp" target="_blank"><img src="img/2450.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>NVIC</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=2640" target="_blank" rel="noopener">&#9654; 44:00</a></div><p>En NVIC Settings del timer se habilita <b>TIM3 global interrupt</b>. En System Core → NVIC se ven todas, su prioridad y el Priority Group: 4 bits que se reparten entre prioridad y subprioridad.</p><div class="dos"><figure class="cap"><a href="img/2700.webp" target="_blank"><img src="img/2700.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure><figure class="cap"><a href="img/2800.webp" target="_blank"><img src="img/2800.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.4</span><h3>Arrancar con interrupción</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=2907" target="_blank" rel="noopener">&#9654; 48:27</a></div><p>El timer se arranca en modo interrupción antes del while.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>HAL_TIM_Base_Start_IT(&amp;htim3);</code></pre></div><div class="uno"><figure class="cap"><a href="img/3000.webp" target="_blank"><img src="img/3000.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.5</span><h3>TIM3_IRQHandler</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=3047" target="_blank" rel="noopener">&#9654; 50:47</a></div><p>En stm32f4xx_it.c está TIM3_IRQHandler. Se configura un pin de salida llamado LEDV y ahí se cambia su estado. Tarda microsegundos y el micro sigue con lo demás.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void TIM3_IRQHandler(void)
+{
+  /* USER CODE BEGIN TIM3_IRQn 0 */
+  HAL_GPIO_TogglePin(LEDV_GPIO_Port, LEDV_Pin);
+  /* USER CODE END TIM3_IRQn 0 */
+  HAL_TIM_IRQHandler(&amp;htim3);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/3150.webp" target="_blank"><img src="img/3150.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.6</span><h3>Probar y tarea</h3><a class="min" href="https://youtu.be/DPGlUPQ_wgo?t=3294" target="_blank" rel="noopener">&#9654; 54:54</a></div><p>En Proteus el LED titila mientras el robot sigue su programa.</p><p>Tarea: tres LED, uno cada 100 ms, otro cada 500 ms y otro cada 2 s, con <b>un solo timer</b> y variables que cuentan las interrupciones.</p><div class="uno"><figure class="cap"><a href="img/3300.webp" target="_blank"><img src="img/3300.webp" alt="Clase 2025-II: librerías de PWM y servos en STM32 (prescaler y periodo para buena resolución) e introducción a las interrupciones por timer" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=DPGlUPQ_wgo" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
