@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Sobre el proyecto del parcial: carpeta Librerias con archivos .c y .h, agregarla al include path, mover los procedimientos del display, luces y melodías a librerías, variables extern, esperar un pulsador con while y HAL_GPIO_ReadPin, pull-up/pull-down y push-pull/open drain, y una librería de macros con parámetros (PIN_ON, PIN_OFF, PIN_BLINK, PIN_READ).">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/I-rznvr91rk/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C · Paso a paso">
+  <meta property="og:description" content="Sobre el proyecto del parcial: carpeta Librerias con archivos .c y .h, agregarla al include path, mover los procedimientos del display, luces y melodías a librerías, variables extern, esperar un pulsador con while y HAL_GPIO_ReadPin, pull-up/pull-down y push-pull/open drain, y una librería de macros con parámetros (PIN_ON, PIN_OFF, PIN_BLINK, PIN_READ).">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/I-rznvr91rk/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/I-rznvr91rk/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#pic-mikroc">&larr; Volver al curso</a>
+    <span class="etiqueta">// Curso MikroC PRO for PIC · Paso a paso</span>
+    <h1>Librerías propias y <span>macros</span> en C</h1>
+    <p class="lead">Clase del semestre 2025-II que toma el proyecto del parcial de un estudiante y lo ordena en librerías. Se explica qué va en el .h (definiciones y cabeceras) y qué en el .c (el código), se crea la carpeta Librerias, se agrega al include path y se pasan a librerías los procedimientos del display, de las luces y de las melodías. Aparece el problema de las variables compartidas y se resuelve con extern. Luego se agrega un pulsador para que el programa arranque al presionarlo, se repasan pull-up y pull-down internos, push-pull y open drain, y se usa una librería de macros en C con parámetros para manejar pines con menos código.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=I-rznvr91rk" target="_blank" rel="noopener">&#9654; Ver el video completo (62:12)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/3330.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proyecto del parcial (display, LEDs y parlante)</li><li>Proteus con la Black Pill</li><li>Pulsador</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Teoría</a><a href="#f2">2 · Display</a><a href="#f3">3 · Melodías</a><a href="#f4">4 · Pulsador</a><a href="#f5">5 · Macros</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Qué es una librería</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Archivos .h y .c</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=36" target="_blank" rel="noopener">&#9654; 0:36</a></div><p>Una librería en C son dos archivos: el <b>.h</b> (header o cabecera) con definiciones, cabeceras de los procedimientos y variables que se comparten, y el <b>.c</b> con el código. Se pueden hacer propias o usar las de terceros (por ejemplo, las de un sensor).</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Crear la librería del display</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Carpeta Librerias</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=243" target="_blank" rel="noopener">&#9654; 4:03</a></div><p>Clic derecho sobre el proyecto → New → Folder y se crea la carpeta Librerias. El profesor prefiere una sola carpeta con todas las librerías: así se copia completa a otro proyecto y la ruta se agrega una sola vez.</p><div class="uno"><figure class="cap"><a href="img/290.webp" target="_blank"><img src="img/290.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Archivo .c y .h</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=379" target="_blank" rel="noopener">&#9654; 6:19</a></div><p>Clic derecho en la carpeta → New → Source File (display.c) y New → Header File (display.h). Los nombres no deben empezar con número. La IDE pone el autor y la fecha en el comentario inicial.</p><div class="dos"><figure class="cap"><a href="img/400.webp" target="_blank"><img src="img/400.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure><figure class="cap"><a href="img/470.webp" target="_blank"><img src="img/470.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Agregar al include path</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=513" target="_blank" rel="noopener">&#9654; 8:33</a></div><p>Para que el compilador encuentre los .h: clic derecho sobre la carpeta Librerias → <b>Add/remove include path</b> → OK con Debug y Release marcados.</p><div class="uno"><figure class="cap"><a href="img/560.webp" target="_blank"><img src="img/560.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>El .c</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=650" target="_blank" rel="noopener">&#9654; 10:50</a></div><p>Se incluye su propio .h entre comillas dobles (Ctrl+espacio ayuda) y se cortan del main los procedimientos del display (HOLA, chao…) y se pegan aquí.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#include &quot;display.h&quot;
+
+void HOLA(void)
+{
+  // ... código que estaba en el main
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/640.webp" target="_blank"><img src="img/640.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure><figure class="cap"><a href="img/760.webp" target="_blank"><img src="img/760.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>El .h</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=858" target="_blank" rel="noopener">&#9654; 14:18</a></div><p>Entre el #ifndef y el #endif que crea la IDE se incluye main.h (allí están los nombres de los pines y HAL) y las cabeceras de los procedimientos, terminadas en punto y coma.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#ifndef LIBRERIAS_DISPLAY_H_
+#define LIBRERIAS_DISPLAY_H_
+#include &quot;main.h&quot;
+
+void HOLA(void);
+void chao(int speed);
+
+#endif /* LIBRERIAS_DISPLAY_H_ */</code></pre></div><div class="dos"><figure class="cap"><a href="img/900.webp" target="_blank"><img src="img/900.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure><figure class="cap"><a href="img/990.webp" target="_blank"><img src="img/990.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.6</span><h3>Usarla en el main</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=987" target="_blank" rel="noopener">&#9654; 16:27</a></div><p>En el main.c, en USER CODE BEGIN Includes: #include "display.h". El main queda más corto y la librería se puede llevar a otro proyecto. Si queda la definición en los dos lados sale el error <i>multiple definition</i>: hay que borrarla del main.</p><div class="uno"><figure class="cap"><a href="img/1100.webp" target="_blank"><img src="img/1100.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.7</span><h3>Reto: librería de luces</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=1121" target="_blank" rel="noopener">&#9654; 18:41</a></div><p>Lo mismo con los procedimientos de los LEDs (luces.c y luces.h). Ojo: el nombre del proyecto no debe tener espacios ni puntos.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Librería de melodías</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>melodia.c y melodia.h</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=1624" target="_blank" rel="noopener">&#9654; 27:04</a></div><p>Se pasan delay_us_dwt_init, delay_us_dwt y Sound_play a melodia.c, con sus cabeceras en melodia.h. Las melodías propias se siguen armando en el main.</p><div class="dos"><figure class="cap"><a href="img/1740.webp" target="_blank"><img src="img/1740.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure><figure class="cap"><a href="img/1960.webp" target="_blank"><img src="img/1960.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Variables globales y extern</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=1851" target="_blank" rel="noopener">&#9654; 30:51</a></div><p>Al compilar sale error porque la variable <b>pasos</b> estaba en el main. Se mueve al .c de la librería. Si además el main la necesita, en el .h se declara con <b>extern</b> (sin valor inicial; el valor se da en el .c).</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/* melodia.c */
+uint32_t pasos;
+
+/* melodia.h */
+extern uint32_t pasos;
+void delay_us_dwt_init(void);
+void delay_us_dwt(uint32_t reta);
+void Sound_play(uint32_t frec, uint32_t dura);</code></pre></div><div class="uno"><figure class="cap"><a href="img/2170.webp" target="_blank"><img src="img/2170.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Arrancar con un pulsador</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Pin de entrada</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=2322" target="_blank" rel="noopener">&#9654; 38:42</a></div><p>Para que el programa no arranque solo, se espera un pulsador. En el .ioc un pin como GPIO_Input con el nombre PULSADOR y engranaje.</p><div class="dos"><figure class="cap"><a href="img/2500.webp" target="_blank"><img src="img/2500.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure><figure class="cap"><a href="img/2610.webp" target="_blank"><img src="img/2610.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Pull-up y pull-down</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=2524" target="_blank" rel="noopener">&#9654; 42:04</a></div><p>Si el pulsador va a positivo, el pin necesita <b>pull-down</b> (en reposo lee 0); si va a tierra, <b>pull-up</b>. Sin eso el pin queda flotando y cualquier ruido lo cambia. El micro los trae internos: GPIO → el pin → GPIO Pull-up/Pull-down.</p><p>Las entradas de estos micros toleran 5 V en la mayoría de pines.</p><div class="dos"><figure class="cap"><a href="img/2700.webp" target="_blank"><img src="img/2700.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure><figure class="cap"><a href="img/2780.webp" target="_blank"><img src="img/2780.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Push-pull y open drain</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=2691" target="_blank" rel="noopener">&#9654; 44:51</a></div><p>En salida, <b>push-pull</b> entrega 0 y 3,3 V (lo normal). <b>Open drain</b> solo conecta a tierra: hace falta una resistencia (1k–10k) a la tensión que se quiera reflejar, por ejemplo 5 o 12 V. Con transistor bipolar se llama colector abierto.</p></article><article class="paso"><div class="paso-cab"><span class="num">4.4</span><h3>Esperar con while</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=2894" target="_blank" rel="noopener">&#9654; 48:14</a></div><p>Antes del while(1), después de delay_us_dwt_init: un while que se queda esperando mientras el pin lea 0. Ojo: == compara, = asigna.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>/* USER CODE BEGIN 2 */
+delay_us_dwt_init();
+while (HAL_GPIO_ReadPin(PULSADOR_GPIO_Port, PULSADOR_Pin) == 0);
+/* USER CODE END 2 */</code></pre></div><div class="dos"><figure class="cap"><a href="img/2950.webp" target="_blank"><img src="img/2950.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure><figure class="cap"><a href="img/3110.webp" target="_blank"><img src="img/3110.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f5"><div class="contenedor"><span class="etiqueta">Fase 5</span><h2>Macros en C</h2><article class="paso"><div class="paso-cab"><span class="num">5.1</span><h3>Librería de macros</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=3248" target="_blank" rel="noopener">&#9654; 54:08</a></div><p>Un #define con parámetro es una <b>macro</b>: reemplaza el texto antes de compilar. Con ## se pega el nombre del pin a _GPIO_Port y _Pin, así basta escribir el nombre que se le dio en el .ioc.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#define PIN_ON(pin)    HAL_GPIO_WritePin(pin##_GPIO_Port, pin##_Pin, 1)
+#define PIN_OFF(pin)   HAL_GPIO_WritePin(pin##_GPIO_Port, pin##_Pin, 0)
+#define PIN_PUT(pin, value) ((value) ? PIN_ON(pin) : PIN_OFF(pin))
+#define PIN_BLINK(pin) HAL_GPIO_TogglePin(pin##_GPIO_Port, pin##_Pin)
+#define PIN_READ(pin)  HAL_GPIO_ReadPin(pin##_GPIO_Port, pin##_Pin)</code></pre></div><div class="uno"><figure class="cap"><a href="img/3330.webp" target="_blank"><img src="img/3330.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">5.2</span><h3>Usarla</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=3387" target="_blank" rel="noopener">&#9654; 56:27</a></div><p>Se copia pinout.h a la carpeta Librerias (ya está en el include path), se incluye en el main y el while del pulsador queda más corto.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#include &quot;pinout.h&quot;
+
+while (PIN_READ(PULSADOR) == 0);</code></pre></div><div class="dos"><figure class="cap"><a href="img/3420.webp" target="_blank"><img src="img/3420.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure><figure class="cap"><a href="img/3490.webp" target="_blank"><img src="img/3490.webp" alt="Clase 2025-II: crear librerías propias (.c y .h) en STM32CubeIDE, variables extern, pull-up/pull-down, open drain y macros en C" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">5.3</span><h3>Próxima clase</h3><a class="min" href="https://youtu.be/I-rznvr91rk?t=3586" target="_blank" rel="noopener">&#9654; 59:46</a></div><p>Pantallas: LCD alfanumérica, OLED (gráficos monocromáticos) y TFT a color, usando sus librerías.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=I-rznvr91rk" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
