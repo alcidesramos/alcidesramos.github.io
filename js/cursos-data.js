@@ -1288,7 +1288,7 @@ const CURSOS = {
 },
 {
 "id": "D1Dr36pIfhE",
-"n": 110,
+"n": 109,
 "t": "Deteccion de nivel de audio de un pc o celular con el STM32",
 "d": "Muestra como llevar una señal de audio de pc o celular a un stm32 y detectar nivel de audio para vumetros u otras aplicaciones.",
 "c": [
@@ -1315,7 +1315,7 @@ const CURSOS = {
 },
 {
 "id": "vybuO7JDNUk",
-"n": 111,
+"n": 110,
 "t": "Conceptos basicos fuente conmutada con STM32 lazo abierto",
 "d": "Muestra como controlar con un Stm32 una fuente conmutada BUCK a lazo abierto.",
 "c": [
@@ -1326,7 +1326,7 @@ const CURSOS = {
 },
 {
 "id": "f2-Re_lqEPY",
-"n": 112,
+"n": 111,
 "t": "Conceptos basicos fuente conmutada con STM32 lazo cerrado. PID en STM32",
 "d": "Muestra mis Liberarías PID aplicada a una fuente conmutada.",
 "c": [
@@ -1337,7 +1337,7 @@ const CURSOS = {
 },
 {
 "id": "NRudNTw0RFM",
-"n": 113,
+"n": 112,
 "t": "Capitulo 1 control motor DC. Control a lazo abierto",
 "d": "Muestra como controlar la velocidad de un motor dc a lazo abierto Explicacion detallada librerias de PWM y Frecuencia.",
 "c": [
@@ -1348,7 +1348,7 @@ const CURSOS = {
 },
 {
 "id": "Chyq1VGmcv8",
-"n": 114,
+"n": 113,
 "t": "Capitulo 2 control motor DC. Tiempo de muestreo del sistema de control",
 "d": "Muestra como seleccionar y establecer un tiempo de muestreo preciso en el sistema de control.",
 "c": [
@@ -1359,7 +1359,7 @@ const CURSOS = {
 },
 {
 "id": "twqMAYntxLo",
-"n": 115,
+"n": 114,
 "t": "Capitulo 3 control motor DC. Adquisicion y grafica de los datos",
 "d": "Muestra como adecuar la entrada y salida del sistema y graficarlas en serial osciloscopio y en Teleplot para posterior identificación.",
 "c": [
@@ -1370,7 +1370,7 @@ const CURSOS = {
 },
 {
 "id": "R3MppyNEEbU",
-"n": 116,
+"n": 115,
 "t": "Capitulo 4 control motor DC. Matlab identificacion de la planta y PID tuner",
 "d": "Muestra como graficar datos en Matlab, a una respuesta pulso y usar el PID tuner para identificación de la planta y sintonización.",
 "c": [
@@ -1381,7 +1381,7 @@ const CURSOS = {
 },
 {
 "id": "TBlBqf17pjU",
-"n": 117,
+"n": 116,
 "t": "Capitulo 5 sintonizacion PID con datos de entrada y salida, Matlab",
 "d": "Muestra como identificar una planta y sintonizar un PID con Matlab usando PID Turner basado en los datos de entrada y salida del sistema.",
 "c": [
@@ -1392,7 +1392,7 @@ const CURSOS = {
 },
 {
 "id": "m47blusdFIo",
-"n": 118,
+"n": 117,
 "t": "Librerias para leer altura, presion y temperatura con el sensor ms5611",
 "d": "Muestra como leer por i2c el sensor MS5611.",
 "c": [
@@ -1403,7 +1403,7 @@ const CURSOS = {
 },
 {
 "id": "I733nHpXUoA",
-"n": 119,
+"n": 118,
 "t": "Usar liberrias C++ en STM32CubeIDE, convertir proyecto de de c a C++",
 "d": "Muestra como usar librerías C++ en mi proyecto, o convertir un proyecto que tenia en c , para que use librerías c++.",
 "c": [
@@ -1427,7 +1427,7 @@ const CURSOS = {
 },
 {
 "id": "3WruOv8mNvg",
-"n": 120,
+"n": 119,
 "t": "Pantalla TFT ili9225, dibujar figuras y colocar texto,cualquier tipo de font",
 "d": "Muestra como usar mis librerías para mostrar imágenes y texto en una pantalla TFT.",
 "c": [
@@ -1448,7 +1448,7 @@ const CURSOS = {
 },
 {
 "id": "7mPNZSDV8dQ",
-"n": 121,
+"n": 120,
 "t": "Pantalla TFT ILI9488 textos personalizados",
 "d": "Muestra como configurar y sacar textos en un TFT ocn el driver ili9488.",
 "c": [
@@ -1459,7 +1459,7 @@ const CURSOS = {
 },
 {
 "id": "P2XmxowY0so",
-"n": 122,
+"n": 121,
 "t": "Pantalla TFT ILI9488 Figuras e Imágenes",
 "d": "Muestra como mostrar figuras e imágenes en una pantalla con driver ILI9488.",
 "c": [
@@ -1470,7 +1470,7 @@ const CURSOS = {
 },
 {
 "id": "R8GJqsuhCuM",
-"n": 123,
+"n": 122,
 "t": "Pantalla TFT ili9488, dashboard, variables animada",
 "d": "Muestra como usar la pantalla TFT para agregar interactividad a las variables.",
 "c": [
@@ -1481,7 +1481,7 @@ const CURSOS = {
 },
 {
 "id": "lLgp0dJeypw",
-"n": 124,
+"n": 123,
 "t": "Mis librrerias sensor adxl345 acelerometro",
 "d": "Muestra como leer el sensor adxl365.",
 "c": [
@@ -1492,7 +1492,7 @@ const CURSOS = {
 },
 {
 "id": "U9vyOKXWfso",
-"n": 125,
+"n": 124,
 "t": "Librerias para la pantalla TFT ili9341 o la TFT st7789v",
 "d": "Muestra como adapte unas librerías de tercero para usar la pantalla TFT ILI9341 o la ST7789V.",
 "c": [
@@ -1510,7 +1510,7 @@ const CURSOS = {
 },
 {
 "id": "JTgzs6NTqwE",
-"n": 126,
+"n": 125,
 "t": "Librerias para texto personalizado ,figuras y formas en la TFT ili9341",
 "d": "Muestra como cerrar texto (font) personalizables con un STM32 y la pantalla TFT ili9341, ademas de figuras y formas.",
 "c": [
@@ -1519,7 +1519,7 @@ const CURSOS = {
 },
 {
 "id": "74NMjwjy_8s",
-"n": 127,
+"n": 126,
 "t": "Librerias para imagenes personalizadas para TFT ili9341",
 "d": "Muestra como mostrar imágenes en la pantalla TFT ILI9341.",
 "c": [
@@ -1528,7 +1528,7 @@ const CURSOS = {
 },
 {
 "id": "3CfcHX2QIck",
-"n": 128,
+"n": 127,
 "t": "Librerias para graficos y dashboard con TFT ili9341",
 "d": "Muestra como lograr interactividad visual con animaciones ,gráficas y objetos , en un dashboard con la pantalla ili9341.",
 "c": [
@@ -1537,7 +1537,7 @@ const CURSOS = {
 },
 {
 "id": "KJcRYse5oiw",
-"n": 129,
+"n": 128,
 "t": "Usando el ili9341 tactil, con el touchgfx, parte 1",
 "d": "OJO: Se em olvido decir el proyecto no debe quedar en carpetas que tengan espacios, porque touchgfx molesta con eso. Muestra la forma de diseñar inter.",
 "c": [
@@ -1546,7 +1546,7 @@ const CURSOS = {
 },
 {
 "id": "fBA59MDcl4U",
-"n": 130,
+"n": 129,
 "t": "Usando el ili9341 tactil, con el touchgfx, cambio pantalla por hardware",
 "d": "Muestra como cambiar entre pantallas, por hardware, si la pantalla no es grafica.",
 "c": [
@@ -1564,7 +1564,7 @@ const CURSOS = {
 },
 {
 "id": "GzdwIHHubHk",
-"n": 131,
+"n": 130,
 "t": "Usando el ili9341 tactil, con el touchgfx, leer variables, switch virtual",
 "d": "Muestra como agregar suiches en la TFT y manipular hardware así como leer variables en el micro y mostrarlas en el TFT.",
 "c": [
@@ -1573,7 +1573,7 @@ const CURSOS = {
 },
 {
 "id": "tA5lkkPL3l0",
-"n": 132,
+"n": 131,
 "t": "Usando el ili9341 tactil leyendo un slider control",
 "d": "Muestra como leer un slider en touchgfx. codigó.",
 "c": [
@@ -1582,7 +1582,7 @@ const CURSOS = {
 },
 {
 "id": "VTZwLRSAWvc",
-"n": 133,
+"n": 132,
 "t": "Usando el ili9341 tactil,usando graficas",
 "d": "Muestra como hacer graficas usando el touchgfx.",
 "c": [
@@ -1591,7 +1591,7 @@ const CURSOS = {
 },
 {
 "id": "285zk-qkUFs",
-"n": 134,
+"n": 133,
 "t": "Librerias para escanear dispositivos I2C",
 "d": "Librerias para escanear dispositivos I2C con STM32.",
 "c": [
@@ -1600,7 +1600,7 @@ const CURSOS = {
 },
 {
 "id": "LE-9Fr4t4jI",
-"n": 135,
+"n": 134,
 "t": "Librerias para multiplexar varios sensores LIDAR I2C, modulo tca9548",
 "d": "Tca9548.",
 "c": [
@@ -1609,7 +1609,7 @@ const CURSOS = {
 },
 {
 "id": "8z1CsXhhNhw",
-"n": 136,
+"n": 135,
 "t": "Actualizacion de mis librerias ADC DMA modo automatico",
 "d": "IMPORTANTE: si tiene conectado potenciómetro o sensores de baja impedancia menor de 10k a los canales del ADC, debe dejar el Sampling Time de cada ran.",
 "c": [
@@ -1618,7 +1618,7 @@ const CURSOS = {
 },
 {
 "id": "dZ0rydFtviU",
-"n": 137,
+"n": 136,
 "t": "Librerias imu mpu6050, conceptos basicos de funcionamiento",
 "d": "",
 "c": [
@@ -1627,7 +1627,7 @@ const CURSOS = {
 },
 {
 "id": "T7_PQD8NArY",
-"n": 138,
+"n": 137,
 "t": "Librerias imu mpu6050, filtros de kalman y complementario lectura python",
 "d": "",
 "c": [
@@ -1636,7 +1636,7 @@ const CURSOS = {
 },
 {
 "id": "_wUhyWrHVMw",
-"n": 139,
+"n": 138,
 "t": "Recepcion de tramas seriales en phyton, envio desde el micro",
 "d": "",
 "c": [
@@ -1645,7 +1645,7 @@ const CURSOS = {
 },
 {
 "id": "XLmR5wKwPUA",
-"n": 140,
+"n": 139,
 "t": "Librerias sensor imu bno055",
 "d": "Librerías para leer el sensor BNO055 , mostrar datos en Python.",
 "c": [
@@ -1654,7 +1654,7 @@ const CURSOS = {
 },
 {
 "id": "kuXrNddgaN8",
-"n": 141,
+"n": 140,
 "t": "Uso del iwdg perro guardian independiente en los STM32",
 "d": "Uso del iwdg perro guardian independiente en los STM32.",
 "c": [
@@ -1663,7 +1663,7 @@ const CURSOS = {
 },
 {
 "id": "3mVI_m3O3QQ",
-"n": 142,
+"n": 141,
 "t": "Medicion de corriente y voltaje usando el ina219",
 "d": "Medicion de corriente y voltaje usando el ina219.",
 "c": [
@@ -1672,7 +1672,7 @@ const CURSOS = {
 },
 {
 "id": "wGhlog8ZpiE",
-"n": 143,
+"n": 142,
 "t": "Librerias para el sensor max30102 pulso cardiaco y saturacion de oxigeno",
 "d": "Y temperatura.",
 "c": [
@@ -1682,7 +1682,7 @@ const CURSOS = {
 },
 {
 "id": "ky_6VdHmMU4",
-"n": 144,
+"n": 143,
 "t": "Utilizando el DAC modo simple y DMA",
 "d": "Muestra el potencial del DAC de 12 bit de un stm32 para generar voltajes o crear señales, modo simple o avanzado con DMA.",
 "c": [
@@ -1691,7 +1691,7 @@ const CURSOS = {
 },
 {
 "id": "s8fngYMbWYI",
-"n": 145,
+"n": 144,
 "t": "Mis librerias para el uso del DAC simple y con DMA, generador de señales",
 "d": "Muestra el uso de las librerias de Alcides ramos, para general señales con el DAC de algunos STM32.",
 "c": [
@@ -1700,7 +1700,7 @@ const CURSOS = {
 },
 {
 "id": "CUJvHptUIrM",
-"n": 146,
+"n": 145,
 "t": "Mis librerias para ,manejo de motores paso a paso con driver drv8825",
 "d": "Muestro como manejar varios motores paso paso con el driver drv8825.",
 "c": [
@@ -1785,7 +1785,7 @@ const CURSOS = {
 },
 {
 "id": "4SsyAn_Q-zY",
-"n": 147,
+"n": 146,
 "t": "Actualizacion de mis librerías para leer datos desde un GPS",
 "d": "Alarma de ubicacion. Software.",
 "c": [
@@ -1809,7 +1809,7 @@ const CURSOS = {
 },
 {
 "id": "F9JoXDH9YHs",
-"n": 148,
+"n": 147,
 "t": "MQTT control y monitoreo IoT con STM32 y ThingsBoard, con el modulo DT-06",
 "d": "",
 "c": [
@@ -2968,7 +2968,7 @@ const CURSOS = {
 },
 {
 "id": "4SsyAn_Q-zY",
-"n": 147,
+"n": 146,
 "t": "Actualizacion de mis librerías para leer datos desde un GPS",
 "d": "Alarma de ubicacion. Software.",
 "c": [
@@ -6244,7 +6244,7 @@ const CURSOS = {
 },
 {
 "id": "F9JoXDH9YHs",
-"n": 148,
+"n": 147,
 "t": "MQTT control y monitoreo IoT con STM32 y ThingsBoard, con el modulo DT-06",
 "d": "",
 "c": [
@@ -6743,7 +6743,7 @@ const CURSOS = {
 },
 {
 "id": "R3MppyNEEbU",
-"n": 116,
+"n": 115,
 "t": "Capitulo 4 control motor DC. Matlab identificacion de la planta y PID tuner",
 "d": "Muestra como graficar datos en Matlab, a una respuesta pulso y usar el PID tuner para identificación de la planta y sintonización.",
 "c": [
@@ -6755,7 +6755,7 @@ const CURSOS = {
 },
 {
 "id": "TBlBqf17pjU",
-"n": 117,
+"n": 116,
 "t": "Capitulo 5 sintonizacion PID con datos de entrada y salida, Matlab",
 "d": "Muestra como identificar una planta y sintonizar un PID con Matlab usando PID Turner basado en los datos de entrada y salida del sistema.",
 "c": [
@@ -7056,7 +7056,7 @@ const CURSOS = {
 },
 {
 "id": "NRudNTw0RFM",
-"n": 113,
+"n": 112,
 "t": "Capitulo 1 control motor DC.  Control a lazo abierto",
 "d": "Muestra como controlar la velocidad de un motor dc a lazo abierto Explicacion detallada librerias de PWM y Frecuencia.",
 "c": [
@@ -7071,7 +7071,7 @@ const CURSOS = {
 },
 {
 "id": "Chyq1VGmcv8",
-"n": 114,
+"n": 113,
 "t": "Capitulo 2 control motor DC. Tiempo de muestreo del sistema de control",
 "d": "Muestra como seleccionar y establecer un tiempo de muestreo preciso en el sistema de control.",
 "c": [
@@ -7086,7 +7086,7 @@ const CURSOS = {
 },
 {
 "id": "twqMAYntxLo",
-"n": 115,
+"n": 114,
 "t": "Capitulo 3 control motor DC. Adquisicion y grafica de los datos",
 "d": "Muestra como adecuar la entrada y salida del sistema y graficarlas en serial osciloscopio y en Teleplot para posterior identificación.",
 "c": [
@@ -7101,7 +7101,7 @@ const CURSOS = {
 },
 {
 "id": "R3MppyNEEbU",
-"n": 116,
+"n": 115,
 "t": "Capitulo 4 control motor DC. Matlab identificacion de la planta y PID tuner",
 "d": "Muestra como graficar datos en Matlab, a una respuesta pulso y usar el PID tuner para identificación de la planta y sintonización.",
 "c": [
@@ -7116,7 +7116,7 @@ const CURSOS = {
 },
 {
 "id": "TBlBqf17pjU",
-"n": 117,
+"n": 116,
 "t": "Capitulo 5 sintonizacion PID con datos de entrada y salida, Matlab",
 "d": "Muestra como identificar una planta y sintonizar un PID con Matlab usando PID Turner basado en los datos de entrada y salida del sistema.",
 "c": [
