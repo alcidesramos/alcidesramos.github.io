@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32 · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Solución de la tarea de tres LED con un solo timer, un pulsador leído primero en el while y luego por interrupción externa por flanco (EXTI), y la recepción serial por interrupción con DMA e IDLE line usando la librería del profesor: órdenes puntuales (led1_on, derecha) y comandos con parámetro (servo=30/) con strstr, strtok y atoi.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/3LaygrA0ZcM/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32 · Paso a paso">
+  <meta property="og:description" content="Solución de la tarea de tres LED con un solo timer, un pulsador leído primero en el while y luego por interrupción externa por flanco (EXTI), y la recepción serial por interrupción con DMA e IDLE line usando la librería del profesor: órdenes puntuales (led1_on, derecha) y comandos con parámetro (servo=30/) con strstr, strtok y atoi.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/3LaygrA0ZcM/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/3LaygrA0ZcM/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Interrupción por flanco y <span>serial</span>: comandos</h1>
+    <p class="lead">Clase del semestre 2025-II. Se resuelve la tarea: un TIM3 que interrumpe cada 100 ms y, con variables que cuentan las interrupciones, hace cambiar tres LED a ritmos distintos. Se agrega un pulsador con pull-up interno: leerlo en el while depende de lo que tarde el ciclo, así que se configura como interrupción externa por flanco de bajada, con su prioridad en el NVIC (0 es la máxima). Luego se configura el USART1 con interrupción y DMA de recepción y se usa la librería del profesor, que aprovecha la detección de línea en reposo (IDLE) y redefine el callback débil (weak) de la HAL para levantar una bandera. En el while se revisa la bandera y se procesa la trama: órdenes puntuales con strstr y comandos con parámetro (inicio, valor y fin) con strtok y atoi para mover un servo o cambiar la velocidad de un motor desde Hércules. Termina con lo que lleva el laboratorio.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=3LaygrA0ZcM" target="_blank" rel="noopener">&#9654; Ver el video completo (83:36)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/4570.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la Black Pill, LED, pulsador, el robot con motores y servo, y COMPIM</li><li>Librería de recepción serial (UARTRX) del profesor y las de PWM y servos</li><li>Hércules y un par de puertos virtuales</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Timer</a><a href="#f2">2 · EXTI</a><a href="#f3">3 · Serial</a><a href="#f4">4 · Comandos</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Tarea: tres LED con un timer</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Contar interrupciones</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=33" target="_blank" rel="noopener">&#9654; 0:33</a></div><p>El TIM3 interrumpe cada 100 ms. En TIM3_IRQHandler el primer LED cambia en cada interrupción; con variables contadoras, el segundo cambia cada 5 interrupciones (500 ms) y el tercero cada 20 (2 s). Así un solo timer maneja varios tiempos.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void TIM3_IRQHandler(void)
+{
+  /* USER CODE BEGIN TIM3_IRQn 0 */
+  led2+=1;
+  led3++;
+  HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+  if(led2&gt;=5){
+      HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+      led2=0;
+  }
+
+  if(led3&gt;=20){
+      HAL_GPIO_TogglePin(LED3_GPIO_Port, LED3_Pin);
+      led3=0;
+  }
+  /* USER CODE END TIM3_IRQn 0 */
+  HAL_TIM_IRQHandler(&amp;htim3);
+  // ...
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/340.webp" target="_blank"><img src="img/340.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/520.webp" target="_blank"><img src="img/520.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Pulsador por interrupción externa</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Pulsador con pull-up</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=698" target="_blank" rel="noopener">&#9654; 11:38</a></div><p>En Proteus el pulsador va a tierra, sin resistencia: se usa el <b>pull-up interno</b> del micro (si hay ruido se puede poner una externa de 4,7 k). En el .ioc el pin queda como entrada con Pull-up (llamada SW) y se agrega otra salida para un LED.</p><div class="uno"><figure class="cap"><a href="img/800.webp" target="_blank"><img src="img/800.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Leerlo en el while no basta</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=896" target="_blank" rel="noopener">&#9654; 14:56</a></div><p>Si el pulsador se lee en el while, el LED solo responde cuando el ciclo pasa por esa línea: si el programa está ocupado en otra cosa (por ejemplo moviendo el robot) la respuesta se retrasa o se pierde.</p><div class="uno"><figure class="cap"><a href="img/1000.webp" target="_blank"><img src="img/1000.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Interrupción por flanco</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=1145" target="_blank" rel="noopener">&#9654; 19:05</a></div><p>Se cambia el pin a <b>GPIO_EXTI</b> (interrupción externa). En GPIO se elige el flanco: como hay pull-up, al presionar la señal baja, así que se usa <b>flanco de bajada</b>. Subida y bajada a la vez sirve, por ejemplo, para medir un ancho de pulso.</p><div class="uno"><figure class="cap"><a href="img/1230.webp" target="_blank"><img src="img/1230.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>NVIC y prioridades</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=1310" target="_blank" rel="noopener">&#9654; 21:50</a></div><p>En NVIC se habilita <b>EXTI line[9:5] interrupts</b>. Ahí se ven las prioridades: <b>0 es la máxima</b>. Con dos interrupciones activas (timer y externa) se puede decidir cuál es más prioritaria, y si hace falta usar subprioridades.</p><div class="uno"><figure class="cap"><a href="img/1360.webp" target="_blank"><img src="img/1360.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>EXTI9_5_IRQHandler</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=1375" target="_blank" rel="noopener">&#9654; 22:55</a></div><p>Se genera el código y en stm32f4xx_it.c, dentro de EXTI9_5_IRQHandler (USER CODE BEGIN), se cambia el LED con HAL_GPIO_TogglePin. Ahora el LED responde al instante aunque el while esté ocupado.</p><div class="uno"><figure class="cap"><a href="img/1440.webp" target="_blank"><img src="img/1440.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Recepción serial por interrupción</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>DMA e IDLE line</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=1533" target="_blank" rel="noopener">&#9654; 25:33</a></div><p>El micro debe poder recibir una orden en cualquier momento, aunque esté enviando datos. Con <b>DMA</b> cada byte que llega se guarda solo en un buffer, sin que el programa lo vaya buscando.</p><p>La <b>IDLE line detection</b> detecta la línea en reposo: si deja de llegar información por un tiempo mínimo, se da por terminada la trama y se genera la interrupción.</p></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Configurar el USART1</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=1675" target="_blank" rel="noopener">&#9654; 27:55</a></div><p>Connectivity → USART1 en modo Asynchronous. Para simular en Proteus se usa <b>9600</b> baudios. En NVIC Settings se habilita <b>USART1 global interrupt</b> y en DMA Settings se agrega un DMA para <b>USART1_RX</b> (recepción). Se genera el código.</p><div class="dos"><figure class="cap"><a href="img/1790.webp" target="_blank"><img src="img/1790.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/1830.webp" target="_blank"><img src="img/1830.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Probar el envío</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=1842" target="_blank" rel="noopener">&#9654; 30:42</a></div><p>Se incluye la librería serial y se prueba enviar con uartx_write_text dentro del while. En Proteus se pone el COMPIM a 9600 (sin cruzar TX y RX) con un puerto virtual, y se abre ese puerto en Hércules.</p><div class="uno"><figure class="cap"><a href="img/1960.webp" target="_blank"><img src="img/1960.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Configurar la librería</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=2439" target="_blank" rel="noopener">&#9654; 40:39</a></div><p>En la librería de recepción se declara el UART que se usa y se crea la estructura con el handle, el periférico y el <b>tamaño del buffer</b> (100 datos alcanza para casi todo; para la nube quizá 500 o 1000). Si se usa otro puerto se agrega otra estructura.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#include &quot;UARTRX.h&quot;
+#include &quot;string.h&quot;
+#include &quot;stdio.h&quot;
+#include &quot;stdlib.h&quot;
+
+//DEFINE LOS USART  A USAR
+extern UART_HandleTypeDef huart1;
+
+//inciar uart de recepcion por interrupcion  y tamaño del buffer
+UARTRXS UARTRX1 = {&amp;huart1,USART1,100};</code></pre></div><div class="uno"><figure class="cap"><a href="img/2480.webp" target="_blank"><img src="img/2480.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.5</span><h3>El callback débil (weak)</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=2577" target="_blank" rel="noopener">&#9654; 42:57</a></div><p>En el driver de la HAL, <b>HAL_UARTEx_RxEventCallback</b> está declarado como <b>__weak</b>: si se crea una función igual en otro .c, se usa esa. La librería la redefine: al llegar la trama deshabilita la recepción, guarda el número de datos y pone <b>flag_rx = 1</b>.</p><p>Los datos no se procesan ahí dentro: una interrupción debe salir rápido.</p><div class="dos"><figure class="cap"><a href="img/2700.webp" target="_blank"><img src="img/2700.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/2790.webp" target="_blank"><img src="img/2790.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.6</span><h3>En el main</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=2850" target="_blank" rel="noopener">&#9654; 47:30</a></div><p>Antes del while se inicia la recepción por IDLE y DMA. En el while, si la bandera está en 1, se procesa la trama (primero se puede hacer eco con uartx_write_text) y se vuelve a habilitar el DMA con uartRX_DMA_Re_init.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>uartRX_it_idle_dma_init( &amp;UARTRX1);
+
+// en el while:
+if (UARTRX1.flag_rx==1)
+  {
+    // uartx_write_text(&amp;huart1, UARTRX1.trama_rx);
+    procesa_rx(); //procedimeinto donde se procesan los datos
+    uartRX_DMA_Re_init(&amp;UARTRX1);
+  }</code></pre></div><div class="dos"><figure class="cap"><a href="img/2900.webp" target="_blank"><img src="img/2900.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/2970.webp" target="_blank"><img src="img/2970.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure><figure class="cap"><a href="img/3420.webp" target="_blank"><img src="img/3420.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Órdenes y comandos</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Órdenes puntuales con strstr</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=3278" target="_blank" rel="noopener">&#9654; 54:38</a></div><p>En procesa_rx se busca un texto dentro de la trama con <b>strstr</b>: led1_on prende el LED, led1_off lo apaga y derecha pone los motores a girar con PWM_valor.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void  procesa_rx(){
+    char procesa[100];
+    if (strstr(UARTRX1.trama_rx,&quot;led1_on&quot;)) HAL_GPIO_WritePin(LED5_GPIO_Port, LED5_Pin, // ...
+    else if (strstr(UARTRX1.trama_rx,&quot;led1_off&quot;)) HAL_GPIO_WritePin(LED5_GPIO_Port, // ...
+    else if (strstr(UARTRX1.trama_rx,&quot;derecha&quot;))
+    {
+        PWM_valor(&amp;PWM1, 0);//canal y valor
+        PWM_valor(&amp;PWM2, 90);//canal y valor
+    }
+    // ...
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/3560.webp" target="_blank"><img src="img/3560.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Comandos con parámetro</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=4077" target="_blank" rel="noopener">&#9654; 67:57</a></div><p>Un comando tiene inicio, valor y fin, por ejemplo <b>servo=30/</b>. <b>strtok</b> con la trama y "=" toma lo que sigue al igual; luego strtok con 0 y "/" deja solo el número. Ese texto se pasa a número con <b>atoi</b> (o <b>atof</b> si es flotante; Proteus no simula bien atof).</p><p>La variable debe tener el tipo adecuado: el ángulo puede ser negativo, por eso int16_t.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>else if (strstr(UARTRX1.trama_rx,&quot;servo=&quot;))
+    {
+        strcpy(procesa, strtok(UARTRX1.trama_rx, &quot;=&quot;));
+        strcpy(procesa, strtok(0, &quot;/&quot;));  //captura hasta el /
+        //pasa la cadena a  numero
+        int16_t servo=atoi(procesa);
+        SERVO_ANG(&amp;SERVO1,servo);
+    }</code></pre></div><div class="uno"><figure class="cap"><a href="img/4300.webp" target="_blank"><img src="img/4300.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Velocidad del motor</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=4412" target="_blank" rel="noopener">&#9654; 73:32</a></div><p>Se copia el mismo bloque para <b>der=</b>: el valor capturado va a uno de los motores con PWM_valor y el otro queda en 0, para cambiar la velocidad del giro.</p><div class="uno"><figure class="cap"><a href="img/4460.webp" target="_blank"><img src="img/4460.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.4</span><h3>Probar con Hércules</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=4527" target="_blank" rel="noopener">&#9654; 75:27</a></div><p>Con la simulación corriendo se envía derecha, luego servo=-90/ (o el ángulo que se quiera) y der=30/: el servo va al ángulo y el robot gira más lento. El comando debe llevar su fin (/).</p><div class="uno"><figure class="cap"><a href="img/4570.webp" target="_blank"><img src="img/4570.webp" alt="Clase 2025-II: interrupción por timer, por flanco (EXTI) y recepción serial por interrupción con DMA; órdenes puntuales y comandos con parámetro en STM32" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.5</span><h3>Laboratorio</h3><a class="min" href="https://youtu.be/3LaygrA0ZcM?t=4664" target="_blank" rel="noopener">&#9654; 77:44</a></div><p>Montaje con: LED manejados por la interrupción de un timer, un pulsador con su LED por interrupción externa, un LED que prende y apaga con una orden puntual serial por interrupción (Hércules o terminal Bluetooth) y el actuador del parcial (servo, motor, bomba o motovibrador con PWM) controlado con un <b>comando con parámetro</b>, con su puente H o transistor si lo necesita.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=3LaygrA0ZcM" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
