@@ -1287,15 +1287,6 @@ const CURSOS = {
 ]
 },
 {
-"id": "GgW_t5KkCpY",
-"n": null,
-"t": "Curso STM32 - clase xxx: librerias sensor inercial gy85",
-"d": "Muestra como leer el sensor inercial GY85.",
-"c": [
-"https://github.com/alcidesramos/CODIGOS_LIBSTOCK/tree/main/5898-stm32-gy85-imu"
-]
-},
-{
 "id": "D1Dr36pIfhE",
 "n": 110,
 "t": "Deteccion de nivel de audio de un pc o celular con el STM32",
@@ -1715,20 +1706,6 @@ const CURSOS = {
 "c": [
 "https://github.com/alcidesramos/paso_paso_drv8825"
 ]
-},
-{
-"id": "ZIVC3SkLQPc",
-"n": null,
-"t": "STM32 PWM complementario primera parte alcides",
-"d": "Muestra como crear PWM complementario.",
-"c": []
-},
-{
-"id": "ed8eANpR6QE",
-"n": null,
-"t": "STM32 PWM complementario parte 2",
-"d": "Muestra como trabajar pwm complementario.",
-"c": []
 },
 {
 "id": "P3hEuzVOTYc",
@@ -4173,13 +4150,6 @@ const CURSOS = {
 ]
 },
 {
-"id": "ZhL2ayYHSQE",
-"n": null,
-"t": "Despues de esto, los Hombres de Negro Vendran por mi !!! / The Men in Black will come for me!",
-"d": "Pagina de JLCPCB : 5 Prototypes PCBs for Only $2 Video de fisica con un poco de magia si se quiere....muy buen efecto visual y no muy facil de descubrir. ENLACES Experimentos con…",
-"c": []
-},
-{
 "id": "KTOdbzodLYA",
 "n": null,
 "t": "Lector de tarjetas o tag RFID con PIC y MikroC, metoto hash ( con el RC522)",
@@ -5916,30 +5886,9 @@ const CURSOS = {
 "c": []
 },
 {
-"id": "l9uxnAxFnFQ",
-"n": 13,
-"t": "Charla sobre la impresora 3d",
-"d": "Chala basica del uso de la impresora 3D.",
-"c": []
-},
-{
 "id": "D_D1-Ag334k",
 "n": 14,
 "t": "Piezas para los prototipos en la impresora 3d",
-"d": "",
-"c": []
-},
-{
-"id": "nndqmleZu2M",
-"n": 15,
-"t": "Evaluacion, sustentaciones y prototipos creados",
-"d": "Ver este otro video, que se me olvido anexar.",
-"c": []
-},
-{
-"id": "gq7AfMi8KHw",
-"n": 16,
-"t": "Sustentacion proyecto",
 "d": "",
 "c": []
 }
@@ -6690,14 +6639,6 @@ const CURSOS = {
 "f": "2018-12-16"
 },
 {
-"id": "v1YwXrSGGNw",
-"n": null,
-"t": "Simualción del algoritmo de evasión",
-"d": "",
-"c": [],
-"f": "2021-07-18"
-},
-{
 "id": "3a4sqPcOG_A",
 "n": null,
 "t": "Leer datos serial y graficar con  Matlab app designer",
@@ -6799,14 +6740,6 @@ const CURSOS = {
 "https://drive.google.com/drive/folders/1wImYl9GO2fnLhCkCdgftG6uehYXUP_fw?usp=sharing"
 ],
 "f": "2024-03-28"
-},
-{
-"id": "HDwl-Rn8-HY",
-"n": null,
-"t": "Matlab 3d evasion de obtaculos",
-"d": "",
-"c": [],
-"f": "2024-09-07"
 },
 {
 "id": "R3MppyNEEbU",
@@ -7792,17 +7725,6 @@ const CURSOS = {
 "m": [
 "STM32"
 ]
-},
-{
-"id": "V72mxPIt9GA",
-"n": null,
-"t": "Usar LabVIEW robotic en ultimas version de LabVIEW",
-"d": "Muestra como usar labview robotic en las ultimas versiones de labview.",
-"c": [],
-"f": "2026-01-07",
-"m": [
-"General"
-]
 }
 ],
 "filtros": [
@@ -7998,15 +7920,6 @@ const CURSOS = {
 "f": "2021-04-27"
 },
 {
-"id": "22orsDGwbLc",
-"n": null,
-"t": "Clase en vivo de robotica, algorimo lectura sensorres opticos forma digital",
-"d": "Clase de robotica, algorimo lectura sensorres opticos forma digital.",
-"c": [],
-"s": "clases-en-vivo-y-competencias",
-"f": "2021-09-14"
-},
-{
 "id": "XL3LvGMzJos",
 "n": null,
 "t": "Segunda competencia virtual de robot seguidor de linea velocista proteus",
@@ -8135,48 +8048,6 @@ const CURSOS = {
 "c": [],
 "s": "instalacion-y-novedades",
 "f": "2026-01-08"
-},
-{
-"id": "Fv5knrcy4OA",
-"n": null,
-"t": "Como instalar Proteus 9.1 sp4  2026",
-"d": "",
-"c": [],
-"s": "instalacion-y-novedades",
-"f": "2026-08-07"
-},
-{
-"id": "E_MM42r0HpQ",
-"n": null,
-"t": "Instalación  en windows proteus 9.1sp4 2026",
-"d": "",
-"c": [
-"https://drive.google.com/file/d/1PnUZTRZ4NFiWq2Gsk3kTV3_HKlPcVPyL/view"
-],
-"s": "instalacion-y-novedades",
-"f": "2026-08-07"
-},
-{
-"id": "26hd1R47RRA",
-"n": null,
-"t": "Instalación  en windows proteus 9.2 sp1 2026",
-"d": "",
-"c": [
-"https://drive.google.com/drive/folders/1w9773LlQr_HbLv4OoOIxSN2OLUT63iNP"
-],
-"s": "instalacion-y-novedades",
-"f": "2026-10-24"
-},
-{
-"id": "_tPncsvDuE8",
-"n": null,
-"t": "Proteus 9.2 sp1 portable",
-"d": "",
-"c": [
-"https://drive.google.com/drive/folders/1ASklESTqODjcYPNz9_5Bu67BYeCx_ffW"
-],
-"s": "instalacion-y-novedades",
-"f": "2026-10-24"
 },
 {
 "id": "EejmO1m56Y0",
