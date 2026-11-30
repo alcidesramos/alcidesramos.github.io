@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo enviar valores numéricos por el puerto serial del STM32 armando el texto con sprintf, verlos en Proteus con un terminal virtual y un COMPIM, y mostrarlos en el celular por Bluetooth con la app Bluetooth Electronics: un termómetro, un LED que se prende con una condición y un medidor de presión.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/KVWkZ0AXhMI/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales · Paso a paso">
+  <meta property="og:description" content="Cómo enviar valores numéricos por el puerto serial del STM32 armando el texto con sprintf, verlos en Proteus con un terminal virtual y un COMPIM, y mostrarlos en el celular por Bluetooth con la app Bluetooth Electronics: un termómetro, un LED que se prende con una condición y un medidor de presión.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/KVWkZ0AXhMI/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/KVWkZ0AXhMI/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>UART y Bluetooth: <span>datos</span> al celular</h1>
+    <p class="lead">Clase del semestre 2024-II (la primera parte se grabó sin audio). Sobre el proyecto con el USART1 en la BlackPill se crea una variable que va subiendo y se envía como texto por el serial con sprintf y la librería del curso. En Proteus se ve en un terminal virtual y, con un COMPIM, sale por un cable USB-serial hacia un módulo Bluetooth. En el celular primero se usa Serial Bluetooth Terminal y después Bluetooth Electronics, donde se arma un panel con un termómetro, un LED RGB y un medidor que reciben cada dato por una letra. Se ve la importancia de un retardo después de cada envío y, al final, cómo los programas de puertos serie virtuales conectan Proteus con Hercules, LabVIEW o Python.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=KVWkZ0AXhMI" target="_blank" rel="noopener">&#9654; Ver el video completo (77:24)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/3800.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la BlackPill, Virtual Terminal y COMPIM</li><li>Librería UART del curso (uartx_write_text)</li><li>Módulo Bluetooth y cable USB-serial</li><li>Celular con Serial Bluetooth Terminal y Bluetooth Electronics</li><li>Un programa de puertos serie virtuales y Hercules</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Envío</a><a href="#f2">2 · Proteus</a><a href="#f3">3 · App</a><a href="#f4">4 · Virtuales</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Enviar un valor por el serial</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Punto de partida</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=1000" target="_blank" rel="noopener">&#9654; 16:40</a></div><p>Se parte del proyecto con el <b>USART1</b> configurado en la BlackPill y la librería del curso para escribir texto por el puerto serial. En Proteus está el micro con el puerto listo para conectarle instrumentos.</p><div class="uno"><figure class="cap"><a href="img/1000.webp" target="_blank"><img src="img/1000.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Una variable que cambia</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=1700" target="_blank" rel="noopener">&#9654; 28:20</a></div><p>Para simular un sensor se declara una variable <b>float voltaje</b> y en el while se le suma 0.1 en cada vuelta. Así hay un valor distinto para enviar todo el tiempo.</p><div class="uno"><figure class="cap"><a href="img/1700.webp" target="_blank"><img src="img/1700.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Armar el texto con sprintf</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=1870" target="_blank" rel="noopener">&#9654; 31:10</a></div><p>El serial envía texto, así que el número se convierte con <b>sprintf</b> en un arreglo <code>char texto[]</code>. Con <code>%.1f</code> se escribe con un decimal y <code>\r\n</code> hace el salto de línea. Luego se envía con <code>uartx_write_text</code>.</p><p>Para que sprintf acepte flotantes hay que activar el soporte de <b>float con printf</b> en las propiedades del proyecto; si no, el número no aparece.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>voltaje = voltaje+0.1;
+sprintf(texto,&quot;Volt=%.1f\r\n&quot;,voltaje);
+uartx_write_text(&amp;huart1, texto);</code></pre></div><div class="uno"><figure class="cap"><a href="img/1870.webp" target="_blank"><img src="img/1870.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Simular y sacar el dato por Bluetooth</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Terminal virtual</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=1900" target="_blank" rel="noopener">&#9654; 31:40</a></div><p>En Proteus se conecta un <b>Virtual Terminal</b> al TX del micro a la misma velocidad para ver lo que se envía.</p><div class="uno"><figure class="cap"><a href="img/1950.webp" target="_blank"><img src="img/1950.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>COMPIM hacia el módulo</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=1936" target="_blank" rel="noopener">&#9654; 32:16</a></div><p>El <b>COMPIM</b> es como un puerto serial de los viejos: une la simulación con un puerto real del computador. Aquí no se cruza (TX con TX) y se pone en el COM del <b>cable USB-serial</b> que alimenta el módulo Bluetooth, con la misma velocidad en el lado físico y en el virtual.</p><p>En el montaje real, ojo con los pines de señal del módulo: máximo <b>3.3 V</b>, así que si se conecta a 5 V se usa un divisor de resistencias.</p><div class="uno"><figure class="cap"><a href="img/2000.webp" target="_blank"><img src="img/2000.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Ver los datos</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=2168" target="_blank" rel="noopener">&#9654; 36:08</a></div><p>Al correr la simulación el terminal muestra <code>Volt=</code> con el valor subiendo. En el celular, la app <b>Serial Bluetooth Terminal</b> funciona como un terminal: primero se empareja el módulo (clave 1234) y luego llegan los mismos textos.</p><div class="uno"><figure class="cap"><a href="img/2280.webp" target="_blank"><img src="img/2280.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Panel en Bluetooth Electronics</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Armar el panel</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=2414" target="_blank" rel="noopener">&#9654; 40:14</a></div><p>La app <b>Bluetooth Electronics</b> (Bluetooth clásico) permite armar un panel: a la derecha están los botones, interruptores, indicadores y gráficas. Se agrega un <b>termómetro</b> y se le pone la letra de recepción <b>T</b> y el rango de 0 a 100. Un texto con la misma letra muestra el valor numérico.</p><div class="uno"><figure class="cap"><a href="img/2420.webp" target="_blank"><img src="img/2420.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Formato del dato</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=2557" target="_blank" rel="noopener">&#9654; 42:37</a></div><p>La app espera cada dato entre asteriscos: <code>*T</code> + valor + <code>*</code>, sin <code>\r\n</code>. Por eso se cambia el sprintf al formato <code>"*T%.1f*"</code>.</p><div class="uno"><figure class="cap"><a href="img/2640.webp" target="_blank"><img src="img/2640.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>LED que se prende</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=2772" target="_blank" rel="noopener">&#9654; 46:12</a></div><p>Se agrega un <b>LED RGB</b> con su letra de recepción (L). Para prenderlo en rojo se envía <code>*LR255G0B0*</code> y para apagarlo <code>*LR0G0B0*</code>. En el código, si el voltaje pasa de 50 se envía uno y si no el otro.</p><div class="uno"><figure class="cap"><a href="img/2560.webp" target="_blank"><img src="img/2560.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Retardo después de cada envío</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=2958" target="_blank" rel="noopener">&#9654; 49:18</a></div><p>Después de cada escritura se deja un <b>pequeño retardo</b> (5 a 10 ms) para que el celular procese. Sin él se bombardea el buffer y la app deja de actualizar; al final del while se deja un retardo más grande.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>sprintf(texto,&quot;*T%.1f*&quot;,voltaje);
+uartx_write_text(&amp;huart1, texto);
+HAL_Delay(10);
+if(voltaje&gt;50)uartx_write_text(&amp;huart1, &quot;*LR255G0B0*&quot;);
+else uartx_write_text(&amp;huart1, &quot;*LR0G0B0*&quot;);</code></pre></div><div class="uno"><figure class="cap"><a href="img/2900.webp" target="_blank"><img src="img/2900.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.5</span><h3>Resultado</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=3798" target="_blank" rel="noopener">&#9654; 63:18</a></div><p>Con la simulación corriendo el termómetro del celular sube y el LED se prende cuando el valor pasa de 50 y se apaga cuando vuelve a empezar.</p></article><article class="paso"><div class="paso-cab"><span class="num">3.6</span><h3>Agregar la presión</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=3831" target="_blank" rel="noopener">&#9654; 63:51</a></div><p>Para el laboratorio se agrega otra variable, <b>presión</b>, que sube de 10 en 10, y en el panel un <b>medidor</b> con la letra <b>P</b> y su rango. Cada dato lleva su propia letra; no se puede repetir.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>voltaje = voltaje+0.1;
+sprintf(texto,&quot;*T%.1f*&quot;,voltaje);
+uartx_write_text(&amp;huart1, texto);
+HAL_Delay(10);
+if(voltaje&gt;50)uartx_write_text(&amp;huart1, &quot;*LR255G0B0*&quot;);
+else uartx_write_text(&amp;huart1, &quot;*LR0G0B0*&quot;);
+HAL_Delay(120);
+presion = presion+10;
+sprintf(texto, &quot;*P%.1f*&quot;,presion);
+uartx_write_text(&amp;huart1, texto);
+HAL_Delay(10);</code></pre></div><div class="dos"><figure class="cap"><a href="img/3800.webp" target="_blank"><img src="img/3800.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure><figure class="cap"><a href="img/3900.webp" target="_blank"><img src="img/3900.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Puertos serie virtuales</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Comunicar Proteus con otra aplicación</h3><a class="min" href="https://youtu.be/KVWkZ0AXhMI?t=4305" target="_blank" rel="noopener">&#9654; 71:45</a></div><p>Hay programas que crean <b>puertos serie virtuales</b> (por ejemplo HHD Virtual Serial Port Tools, gratuito, o VSPE): se crea una pareja, como COM1 y COM2, y lo que entra por uno sale por el otro.</p><p>El COMPIM de Proteus se pone en un puerto de la pareja y en el otro se abre <b>Hercules</b>, un monitor serial sencillo para Windows, a la misma velocidad. Igual se puede conectar con LabVIEW o con Python para procesar los datos.</p><div class="uno"><figure class="cap"><a href="img/4440.webp" target="_blank"><img src="img/4440.webp" alt="Clase 2024-II: comunicación UART en STM32 con sprintf, envío de valores a una app Bluetooth (termómetro, LED y medidor de presión), simulación en Proteus con COMPIM y puertos serie virtuales" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=KVWkZ0AXhMI" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
