@@ -36,12 +36,14 @@
         <span class="clase-fallback" aria-hidden="true"><span>${esc(grupoDe[v.slug] || '')}</span></span>
         <img src="img/cursos/${v.id}.jpg" alt="" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='https://i.ytimg.com/vi/${v.id}/mqdefault.jpg'}else{this.remove()}">
         <span class="play" aria-hidden="true"></span>
+        ${(window.PASOS && window.PASOS[v.id]) ? '<span class="insignia-pasos">Paso a paso</span>' : ''}
       </a>
       <div class="clase-cuerpo">
         <ul class="tags"><li>${esc(v.curso)}</li></ul>
         <h3>${esc(v.t)}</h3>
         ${v.d ? `<p>${esc(v.d.length > 180 ? v.d.slice(0, 180) + '…' : v.d)}</p>` : ''}
         <div class="clase-acciones">
+          ${(window.PASOS && window.PASOS[v.id]) ? `<a class="btn-mini btn-pasos" href="pasos/${v.id}/">Ver paso-paso</a>` : ''}
           <a class="btn-mini btn-video" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Ver video</a>
           <a class="btn-mini btn-codigo" href="cursos.html#${v.slug}">Ver el curso</a>
           ${(v.c || []).filter((u, i) => u && (i === 0 || /_2026\b/i.test(u))).slice(0, 2).map((u, i) => `<a class="btn-mini btn-codigo" href="${esc(u)}" target="_blank" rel="noopener">${i ? 'Código_2026' : 'Código'}</a>`).join('')}
