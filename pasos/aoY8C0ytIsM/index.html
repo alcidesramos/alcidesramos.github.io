@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Qué es el PWM y para qué sirve, cómo se manejan dos motores DC con un puente H L298 y un servo con generadores de pulso en Proteus, y luego cómo generar esas señales con el TIM1 del STM32 sin librerías: prescaler para contar microsegundos, periodo de 20 000 (50 Hz) y el ancho de pulso escrito directo en los registros CCR.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/aoY8C0ytIsM/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus · Paso a paso">
+  <meta property="og:description" content="Qué es el PWM y para qué sirve, cómo se manejan dos motores DC con un puente H L298 y un servo con generadores de pulso en Proteus, y luego cómo generar esas señales con el TIM1 del STM32 sin librerías: prescaler para contar microsegundos, periodo de 20 000 (50 Hz) y el ancho de pulso escrito directo en los registros CCR.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/aoY8C0ytIsM/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/aoY8C0ytIsM/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>PWM sin librerías: <span>motores</span> y servos</h1>
+    <p class="lead">Clase del semestre 2025-I. Empieza con recomendaciones para mandar a fabricar la PCB (Gerber en formato RS274X, capas, material FR4 y lista de materiales). Luego se explica la modulación por ancho de pulso: frecuencia fija y ancho variable para entregar más o menos energía, con aplicaciones en motores, servos, LED RGB, DAC, fuentes conmutadas e inversores. En Proteus se prueban dos motores con generadores de pulso y un osciloscopio, se agrega el puente H L298 para controlar giro y velocidad, y un servo a 50 Hz con pulsos de 1 a 2 ms. Después se configura el TIM1 con tres canales PWM: prescaler 16 − 1 para contar microsegundos y periodo 20 000 para 50 Hz. Se arrancan los canales con HAL_TIM_PWM_Start y el ancho se escribe en TIM1->CCR1, CCR2 y CCR3. Termina con el robot tortuga de Proteus.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=aoY8C0ytIsM" target="_blank" rel="noopener">&#9654; Ver el video completo (71:15)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/3800.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la STM32F401, generadores de pulso, osciloscopio, puente H L298, dos motores DC y un servomotor</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Teoría</a><a href="#f2">2 · Proteus</a><a href="#f3">3 · Timer</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>PCB y teoría del PWM</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Mandar a fabricar la PCB</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=34" target="_blank" rel="noopener">&#9654; 0:34</a></div><p>Antes de enviar la PCB: que todo encaje, que el socket del micro no quede en espejo (mirror) y que no falten conexiones. Se exportan los <b>Gerber</b> (una capa por archivo: pistas de arriba y de abajo, huecos, serigrafía…) en formato RS274X como un solo zip, que es lo que piden los fabricantes. Se recomienda material FR4 (fibra de vidrio). La lista de materiales (BOM) también se puede exportar de Proteus.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Qué es el PWM</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=738" target="_blank" rel="noopener">&#9654; 12:18</a></div><p><b>Modulación por ancho de pulso</b>: en una ventana de tiempo fija (la frecuencia) se cambia cuánto tiempo la señal está en alto. Con 90 % en alto se entrega más energía que con 10 %.</p><p>Para motores DC la frecuencia debe ser de al menos 50 Hz; el límite superior depende del transistor y del motor, y en frecuencias audibles el motor puede chillar. Los servos usan 50 Hz fijos y el ancho de pulso da la <b>posición</b> (normalmente de 1 a 2 ms). Otras aplicaciones: LED RGB, DAC, modulación, fuentes conmutadas e inversores.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Probar en Proteus</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Motores con generadores de pulso</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=1454" target="_blank" rel="noopener">&#9654; 24:14</a></div><p>Se ponen dos motores con un <b>generador de pulso</b> cada uno: voltaje bajo 0, alto 12 V, una frecuencia y el ancho en porcentaje (por ejemplo 80 % y 20 %). Con un osciloscopio se ve el pulso de cada uno y un motor gira más rápido que el otro; por la inercia el motor no frena de golpe.</p><div class="dos"><figure class="cap"><a href="img/1510.webp" target="_blank"><img src="img/1510.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/1590.webp" target="_blank"><img src="img/1590.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Puente H L298</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=1629" target="_blank" rel="noopener">&#9654; 27:09</a></div><p>El micro no se conecta directo al motor. Para controlar solo la velocidad basta un transistor; para velocidad y giro se usa un <b>puente H</b>. El L298 maneja dos motores: VS es el voltaje de los motores, VCC el de control (5 V) y SENSA/SENSB van a tierra (o a resistencias para medir corriente). Se recomienda comprar el módulo, no el integrado suelto.</p><p>IN1 a IN4 fijan el sentido (10 gira, 01 gira al otro lado, 00 o 11 frena) y por <b>ENA y ENB</b> entra el PWM que da la velocidad.</p><div class="dos"><figure class="cap"><a href="img/1960.webp" target="_blank"><img src="img/1960.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/2090.webp" target="_blank"><img src="img/2090.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/2230.webp" target="_blank"><img src="img/2230.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Servomotor</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=2259" target="_blank" rel="noopener">&#9654; 37:39</a></div><p>El servo tiene alimentación (4,5 a 6 V en la mayoría), tierra y señal. Con un generador de pulso a <b>50 Hz</b> y el ancho en tiempo: 1 ms es −90°, 1,5 ms es 0° y 2 ms es 90°. Los ESC de motores brushless (drones, patinetas) se manejan con la misma señal.</p><div class="uno"><figure class="cap"><a href="img/2570.webp" target="_blank"><img src="img/2570.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>PWM con el timer, sin librerías</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Elegir el timer</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=2606" target="_blank" rel="noopener">&#9654; 43:26</a></div><p>Hay que saber a qué frecuencia trabaja el micro (en la simulación, 16 MHz). La mayoría de los timers tienen <b>cuatro canales PWM</b> y cuentan hasta 65 535 (16 bits) o mucho más (32 bits). Se usa el <b>TIM1</b>: Clock Source → Internal Clock y Channel1, 2 y 3 en <b>PWM Generation CHx</b> (CHxN es el pulso complementario). Quedan en PA8, PA9 y PA10.</p><div class="uno"><figure class="cap"><a href="img/2840.webp" target="_blank"><img src="img/2840.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Prescaler y periodo</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=2882" target="_blank" rel="noopener">&#9654; 48:02</a></div><p>El <b>prescaler</b> es un divisor de frecuencia. Con 16 MHz, prescaler <b>16 − 1</b> hace que el timer cuente cada microsegundo (se resta 1 porque cuenta desde cero).</p><p>Para 50 Hz (20 ms) el <b>Counter Period</b> es <b>20 000</b>. En cada canal, Pulse es el ancho inicial: el 100 % equivale a 20 000.</p><div class="dos"><figure class="cap"><a href="img/3010.webp" target="_blank"><img src="img/3010.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/3140.webp" target="_blank"><img src="img/3140.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Arrancar y dar el ancho</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=3200" target="_blank" rel="noopener">&#9654; 53:20</a></div><p>Antes del while se arranca cada canal con HAL_TIM_PWM_Start. El ancho de pulso se escribe directo en el registro <b>CCR</b> de cada canal: 15 000 (75 %) y 4000 para los motores, y 2000 (2 ms, 90°) para el servo.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>HAL_TIM_PWM_Start(&amp;htim1, TIM_CHANNEL_1);
+
+HAL_TIM_PWM_Start(&amp;htim1, TIM_CHANNEL_2);
+
+HAL_TIM_PWM_Start(&amp;htim1, TIM_CHANNEL_3);
+
+TIM1-&gt;CCR1=15000;
+TIM1-&gt;CCR2=4000;
+TIM1-&gt;CCR3=2000;</code></pre></div><div class="uno"><figure class="cap"><a href="img/3520.webp" target="_blank"><img src="img/3520.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Conectar en Proteus</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=3575" target="_blank" rel="noopener">&#9654; 59:35</a></div><p>Se pone el micro, se carga el .hex y se reemplazan los generadores de pulso por terminales P1, P2 y S1 en PA8, PA9 y PA10. La dirección se deja fija con IN1 a IN4. En el osciloscopio se ven los dos anchos distintos y el servo va a 90°.</p><div class="dos"><figure class="cap"><a href="img/3640.webp" target="_blank"><img src="img/3640.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/3800.webp" target="_blank"><img src="img/3800.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.5</span><h3>Mover el servo</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=3815" target="_blank" rel="noopener">&#9654; 63:35</a></div><p>En el while se cambia el CCR3 para llevar el servo de un extremo a otro; igual se puede cambiar la velocidad de los motores.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>while (1)
+{
+  TIM1-&gt;CCR3=2000;
+  HAL_Delay(500);
+
+  TIM1-&gt;CCR3=1000;
+  HAL_Delay(500);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/3880.webp" target="_blank"><img src="img/3880.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.6</span><h3>Robot tortuga</h3><a class="min" href="https://youtu.be/aoY8C0ytIsM?t=3958" target="_blank" rel="noopener">&#9654; 65:58</a></div><p>Proteus trae un ejemplo con un robot (turtle) con dos llantas: cada una tiene sus entradas de dirección y su entrada de velocidad, para practicar con el puente H y el PWM.</p><div class="uno"><figure class="cap"><a href="img/4170.webp" target="_blank"><img src="img/4170.webp" alt="Clase 2025-I: PWM en STM32 sin librerías (timer, prescaler, periodo y registros CCR) para motores DC con puente H L298 y servomotores, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=aoY8C0ytIsM" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
