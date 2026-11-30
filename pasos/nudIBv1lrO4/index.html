@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Segunda parte del módulo WiFi DT-06: la Black Pill recibe por el puerto serial (DMA e interrupción IDLE) las órdenes que llegan por WiFi y prende o apaga un LED, primero desde Hercules como cliente TCP y luego desde una app de botones TCP en el celular.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/nudIBv1lrO4/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus · Paso a paso">
+  <meta property="og:description" content="Segunda parte del módulo WiFi DT-06: la Black Pill recibe por el puerto serial (DMA e interrupción IDLE) las órdenes que llegan por WiFi y prende o apaga un LED, primero desde Hercules como cliente TCP y luego desde una app de botones TCP en el celular.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/nudIBv1lrO4/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/nudIBv1lrO4/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Control por <span>WiFi</span> con el DT-06</h1>
+    <p class="lead">Con el DT-06 ya configurado como servidor TCP (video anterior), se crea un proyecto para la STM32F401 Black Pill y su simulación en Proteus. Se activa el USART1 a 9600 con DMA de recepción y su interrupción, y el pin del LED de la tarjeta. Con las librerías de recepción por DMA e IDLE y de pines del curso se configura el puerto y el tamaño del buffer, se arranca la recepción antes del while y un procedimiento procesa_rx busca las órdenes con strstr. En Proteus el módulo se reemplaza por un COMPIM. Desde Hercules, conectado como cliente TCP al módulo, se prende y apaga el LED. Luego se usa una app de botones TCP/UDP en el celular: se configura la IP y el puerto del módulo, dos botones con sus comandos, el modo on/off con un solo botón y un slider para valores.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=nudIBv1lrO4" target="_blank" rel="noopener">&#9654; Ver el video completo (18:43)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1040.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la STM32F401 Black Pill, LED y COMPIM</li><li>Módulo WiFi DT-06 configurado como servidor TCP</li><li>Librerías del curso: recepción serial por DMA e IDLE y pin_out</li><li>Hercules</li><li>Celular con una app de botones TCP/UDP</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Configuración</a><a href="#f2">2 · Órdenes</a><a href="#f3">3 · Celular</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Proyecto y puerto serial</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Proyecto y simulación</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>La idea es dar órdenes por WiFi desde el celular o el computador: primero órdenes puntuales (prender un LED, mover un motor) y después con valores. Se crea el proyecto para la STM32F401 (Black Pill) y en Proteus se pone la Black Pill de 3,3 V con su reset.</p><div class="uno"><figure class="cap"><a href="img/100.webp" target="_blank"><img src="img/100.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>USART1 con DMA e interrupción</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=120" target="_blank" rel="noopener">&#9654; 2:00</a></div><p>El módulo va al micro cruzado: TX del micro con RX del módulo y viceversa. Se activa el USART1 en modo asíncrono a <b>9600</b> (la velocidad con que se configuró el módulo; en la vida real se puede subir). Se agrega el <b>DMA de recepción</b> para recibir los datos por paquetes y se habilita la <b>interrupción</b> del USART1. También se nombra el pin del LED de la tarjeta.</p><div class="dos"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/165.webp" target="_blank"><img src="img/165.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/185.webp" target="_blank"><img src="img/185.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Librerías</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=187" target="_blank" rel="noopener">&#9654; 3:07</a></div><p>Se crea la carpeta de librerías con la de <b>recepción serial por DMA</b> (no se va a transmitir) y la de <b>pines</b> para prender y apagar. En el main se incluyen junto con stdint, stdio y string.</p><div class="uno"><figure class="cap"><a href="img/300.webp" target="_blank"><img src="img/300.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Recibir y procesar órdenes</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Configurar la librería</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=325" target="_blank" rel="noopener">&#9654; 5:25</a></div><p>En el .h de la librería se indica el puerto (USART1 y huart1), el nombre de la trama y el <b>tamaño del buffer</b>. Antes del while se arranca la recepción por DMA. Cuando llega la información se da la interrupción, los datos quedan en trama_rx y se pone una bandera en 1, que se lee en el while para procesar.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#define trama_rx      trama_rx
+#define uartdatosreg  USART1
+#define uartdatos     huart1
+#define trama_size    100</code></pre></div><div class="uno"><figure class="cap"><a href="img/360.webp" target="_blank"><img src="img/360.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Procesar las órdenes</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=390" target="_blank" rel="noopener">&#9654; 6:30</a></div><p>En el while, cuando la bandera está activa, se llama a <b>procesa_rx</b>. Ahí se busca la orden en la trama con <b>strstr</b>: si llega la de prender se prende el LED, y con else if la de apagar. En la tarjeta original el LED se prende con 0; aquí se dejó al revés, que es lo más común.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void procesa_rx()
+{
+  if(strstr(trama_rx,&quot;LED1ON&quot;)) PIN_ON(LED);
+  else if(strstr(trama_rx,&quot;LED1OFF&quot;)) PIN_OFF(LED);
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/480.webp" target="_blank"><img src="img/480.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>LED y COMPIM en Proteus</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=491" target="_blank" rel="noopener">&#9654; 8:11</a></div><p>Se pone el LED con su resistencia. Como el módulo está conectado al computador por un cable USB serial, crea un puerto COM, y en Proteus se usa un <b>COMPIM</b> en ese puerto: TX con TX y RX con RX (en la simulación no es cruzado; en la vida real el módulo va directo al micro y cruzado). Se configura a 9600 y se carga el .hex.</p><div class="uno"><figure class="cap"><a href="img/600.webp" target="_blank"><img src="img/600.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Probar con Hercules</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=624" target="_blank" rel="noopener">&#9654; 10:24</a></div><p>El módulo quedó como <b>servidor TCP</b> en el puerto 200. En Hercules se usa la pestaña de cliente TCP para conectarse al módulo, y al escribir la orden de prender o apagar el LED cambia en Proteus.</p><div class="uno"><figure class="cap"><a href="img/700.webp" target="_blank"><img src="img/700.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>App en el celular</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>App de botones TCP</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=692" target="_blank" rel="noopener">&#9654; 11:32</a></div><p>Quien sabe programar puede hacer su propio cliente TCP en Android Studio o App Inventor; aquí se usa una app de botones TCP/UDP ya hecha. Ya no está en la tienda por ser antigua, así que se instala desde el enlace que se comparte, permitiendo apps de origen desconocido.</p><p>En preferencias se pone la <b>IP del módulo</b>, el puerto 200 y el modo TCP (no UDP), y en visibilidad se dejan solo los botones que se necesitan.</p><div class="uno"><figure class="cap"><a href="img/960.webp" target="_blank"><img src="img/960.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Botones de prender y apagar</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=823" target="_blank" rel="noopener">&#9654; 13:43</a></div><p>Se les da nombre a los botones (ON y OFF) y a cada uno el <b>comando</b> que envía al presionarlo: la orden de prender y la de apagar. Con eso el LED se prende y se apaga desde el celular.</p><div class="dos"><figure class="cap"><a href="img/1000.webp" target="_blank"><img src="img/1000.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/910.webp" target="_blank"><img src="img/910.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Un solo botón on/off</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=926" target="_blank" rel="noopener">&#9654; 15:26</a></div><p>La app tiene varios controles (A, B, C…). Activando el <b>modo on/off</b> en el control A, el comando del otro estado se toma del control B. Se deja visible un solo botón: su comando en A es prender y en B es apagar. Así un solo botón prende y apaga.</p><div class="uno"><figure class="cap"><a href="img/1040.webp" target="_blank"><img src="img/1040.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Slider para valores</h3><a class="min" href="https://youtu.be/nudIBv1lrO4?t=1068" target="_blank" rel="noopener">&#9654; 17:48</a></div><p>La app también tiene una barra (slider) para mandar valores, por ejemplo la velocidad de un motor. Así se pueden tener órdenes digitales con botones y valores análogos con el slider.</p><div class="uno"><figure class="cap"><a href="img/1080.webp" target="_blank"><img src="img/1080.webp" alt="Control por WiFi con el módulo DT-06 y la STM32 (Black Pill): recepción serial por DMA e IDLE, órdenes desde Hercules y desde una app TCP en el celular, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=nudIBv1lrO4" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
