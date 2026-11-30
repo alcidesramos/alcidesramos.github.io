@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo se configura el reloj del STM32, cómo hacer un juego de luces primero pin por pin con HAL y luego escribiendo todo el puerto con el registro ODR, cómo usar procedimientos con parámetros, qué tipo de variable elegir según el rango y cómo sacar un número a un display de 7 segmentos.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/_xAogrk9ivs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus · Paso a paso">
+  <meta property="og:description" content="Cómo se configura el reloj del STM32, cómo hacer un juego de luces primero pin por pin con HAL y luego escribiendo todo el puerto con el registro ODR, cómo usar procedimientos con parámetros, qué tipo de variable elegir según el rango y cómo sacar un número a un display de 7 segmentos.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/_xAogrk9ivs/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/_xAogrk9ivs/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Puertos, <span>procedimientos</span> y 7 segmentos</h1>
+    <p class="lead">Clase del semestre 2024-II cuyo audio original salió mal; el video se narró después mirando lo que se hizo. Con cuatro LEDs se ve el árbol de reloj (interno de 16 MHz, cristal externo de 25 MHz y PLL hasta 84 MHz), un juego de luces con HAL_GPIO_WritePin y la versión más óptima con el registro ODR del puerto. Luego el código se organiza en procedimientos sube y baja con parámetros de retardo, se repasan los tipos de variables y sus rangos, y se conecta un display de 7 segmentos sacando el código de cada número por el puerto.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=_xAogrk9ivs" target="_blank" rel="noopener">&#9654; Ver el video completo (24:36)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1330.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la BlackPill, 4 LEDs con resistencias y un display de 7 segmentos</li><li>Programa de ayuda para códigos de 7 segmentos</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Reloj</a><a href="#f2">2 · Luces</a><a href="#f3">3 · Procedimientos</a><a href="#f4">4 · 7 segmentos</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El reloj del micro</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Reloj interno y PLL</h3><a class="min" href="https://youtu.be/_xAogrk9ivs?t=66" target="_blank" rel="noopener">&#9654; 1:06</a></div><p>En <b>Clock Configuration</b> se ve que por defecto el micro usa el reloj interno (<b>HSI</b>) de 16 MHz, que es como trabaja Proteus. Pasando por el <b>PLL</b> (multiplicadores y divisores) puede llegar a 84 MHz.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Cristal externo</h3><a class="min" href="https://youtu.be/_xAogrk9ivs?t=166" target="_blank" rel="noopener">&#9654; 2:46</a></div><p>Para aplicaciones donde la precisión importa (comunicaciones rápidas) se usa el cristal: en <b>System Core → RCC</b> se pone <b>High Speed Clock (HSE)</b> en Crystal/Ceramic Resonator. En Clock Configuration aparece el cristal de 25 MHz de la tarjeta y se puede elegir como fuente. También se puede habilitar el de 32 kHz (LSE).</p><div class="dos"><figure class="cap"><a href="img/180.webp" target="_blank"><img src="img/180.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/220.webp" target="_blank"><img src="img/220.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Juego de luces</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Con HAL</h3><a class="min" href="https://youtu.be/_xAogrk9ivs?t=303" target="_blank" rel="noopener">&#9654; 5:03</a></div><p>Con los LEDs en PA0 a PA3 como salida, el juego de luces se hace prendiendo uno por uno con <code>HAL_GPIO_WritePin</code> y un retardo. Para Proteus se genera el .hex en las propiedades del proyecto.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>HAL_GPIO_WritePin(led0_GPIO_Port, led0_Pin, 1);
+HAL_Delay(500);
+// ... igual con los otros LEDs</code></pre></div><div class="uno"><figure class="cap"><a href="img/330.webp" target="_blank"><img src="img/330.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Con el registro ODR</h3><a class="min" href="https://youtu.be/_xAogrk9ivs?t=431" target="_blank" rel="noopener">&#9654; 7:11</a></div><p>HAL maneja un pin a la vez. Si las señales están en el mismo puerto, se escribe todo el puerto con su registro de salida: <code>GPIOA-></code> y Ctrl + espacio muestra los registros; <b>ODR</b> recibe el valor en binario, hexadecimal o decimal. Así cada LED se apaga al prender el siguiente.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>GPIOA-&gt;ODR=0b0001;
+HAL_Delay(200);
+GPIOA-&gt;ODR=0b0010;
+HAL_Delay(200);
+GPIOA-&gt;ODR=0b0100;
+HAL_Delay(200);
+GPIOA-&gt;ODR=0b1000;
+HAL_Delay(200);</code></pre></div><div class="dos"><figure class="cap"><a href="img/610.webp" target="_blank"><img src="img/610.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/740.webp" target="_blank"><img src="img/740.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Procedimientos y variables</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Procedimientos</h3><a class="min" href="https://youtu.be/_xAogrk9ivs?t=600" target="_blank" rel="noopener">&#9654; 10:00</a></div><p>Para repetir un efecto sin copiar el código se crea un <b>procedimiento</b> arriba del main (entre USER CODE BEGIN 0 y END 0): <code>void sube()</code> con el código entre llaves, y otro <code>baja</code>. Si no se llaman no hacen nada; en el while se llaman las veces que se quiera y se ahorra memoria de programa.</p></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Tipos de variables</h3><a class="min" href="https://youtu.be/_xAogrk9ivs?t=767" target="_blank" rel="noopener">&#9654; 12:47</a></div><p>Se elige el tipo según el rango: <code>uint8_t</code> de 0 a 255 (por ejemplo, alumnos en un aula), <code>uint16_t</code> hasta 65535, <code>uint32_t</code> y <code>uint64_t</code> para valores más grandes, y sus versiones con signo. <code>float</code> tiene 7 dígitos de precisión y <code>double</code> 15; los flotantes se usan solo cuando hace falta y no se comparan con ==.</p><div class="uno"><figure class="cap"><a href="img/790.webp" target="_blank"><img src="img/790.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Parámetros</h3><a class="min" href="https://youtu.be/_xAogrk9ivs?t=971" target="_blank" rel="noopener">&#9654; 16:11</a></div><p>El procedimiento puede recibir parámetros: <code>sube(uint16_t del)</code> usa <code>del</code> como retardo, así cada llamada va a una velocidad distinta. Se pueden poner varios, por ejemplo un segundo retardo de apagado entre efectos.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void sube(uint16_t del)
+{
+  GPIOA-&gt;ODR=0b0001;
+  HAL_Delay(del);
+  GPIOA-&gt;ODR=0b0010;
+  HAL_Delay(del);
+  // ...
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/980.webp" target="_blank"><img src="img/980.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Display de 7 segmentos</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Conexión</h3><a class="min" href="https://youtu.be/_xAogrk9ivs?t=1144" target="_blank" rel="noopener">&#9654; 19:04</a></div><p>Se nombran los pines del display en el .ioc y se conecta en Proteus desde PA0. Cada segmento debería llevar su resistencia; como truco se puede poner una sola en el común (se ve un poco más opaco). En Proteus debe ser de 22 a 30 Ω.</p></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Sacar un número</h3><a class="min" href="https://youtu.be/_xAogrk9ivs?t=1278" target="_blank" rel="noopener">&#9654; 21:18</a></div><p>Con el programa de ayuda se indica qué bit es cada segmento (el bit 0 es la a, el 6 la g) y se marca el número; da el valor para escribir en el ODR. Queda de actividad mostrar mensajes o conteos en el display con procedimientos.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>GPIOA-&gt;ODR=0b01011011;</code></pre></div><div class="dos"><figure class="cap"><a href="img/1330.webp" target="_blank"><img src="img/1330.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/1420.webp" target="_blank"><img src="img/1420.webp" alt="Clase 2024-II: reloj del STM32 (HSI, HSE y PLL), juego de luces con HAL y con el registro ODR, procedimientos con parámetros, tipos de variables y display de 7 segmentos, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=_xAogrk9ivs" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
