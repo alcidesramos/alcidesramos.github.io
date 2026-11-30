@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Clase de repaso en forma de quiz grupal: con el robot tortuga de Proteus se mueve el servo con un for, luego con un slider desde el celular por Bluetooth, se crean procedimientos para adelante, atrás, derecha e izquierda manejados con botones de la app, y se agrega la velocidad con PWM.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/epFQJteRK60/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM · Paso a paso">
+  <meta property="og:description" content="Clase de repaso en forma de quiz grupal: con el robot tortuga de Proteus se mueve el servo con un for, luego con un slider desde el celular por Bluetooth, se crean procedimientos para adelante, atrás, derecha e izquierda manejados con botones de la app, y se agrega la velocidad con PWM.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/epFQJteRK60/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/epFQJteRK60/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Quiz grupal: <span>robot</span> por Bluetooth</h1>
+    <p class="lead">Clase del semestre 2024-II planteada como un quiz grupal para repasar lo visto. Se copia el robot tortuga de los ejemplos de Proteus y se prueba su servo con un generador de pulso a 50 Hz. Retos: mover el servo de −90 a 90 con un for, moverlo con un slider desde la app Bluetooth Electronics, crear procedimientos de dirección para los dos motores (adelante, atrás, derecha, izquierda y parar) manejados con botones del celular, y controlar la velocidad con PWM desde otro slider. En el camino se dan recomendaciones: órdenes de al menos tres caracteres, un canal PWM por grupo de motores que se mueven igual y cuidado con los pines de cada canal.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=epFQJteRK60" target="_blank" rel="noopener">&#9654; Ver el video completo (81:42)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/3800.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la STM32F401 Black Pill, el robot tortuga (ejemplo Virtual Turtle), generador de pulso, osciloscopio y COMPIM</li><li>Librerías del curso: servos, PWM y recepción serial por DMA e IDLE</li><li>Celular con la app Bluetooth Electronics</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Servo</a><a href="#f2">2 · Celular</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El servo del robot</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>El reto</h3><a class="min" href="https://youtu.be/epFQJteRK60?t=33" target="_blank" rel="noopener">&#9654; 0:33</a></div><p>La clase es un taller que resuelve todo el grupo, con puntos extra por cada reto cumplido. En Proteus se abre el proyecto de ejemplo del robot tortuga (File → Open Sample Project, buscar <b>Turtle</b>) y se copia solo el robot a un proyecto nuevo. Arriba tiene un <b>servo</b> y abajo las entradas de los dos motores.</p><div class="uno"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Probar el servo con un generador</h3><a class="min" href="https://youtu.be/epFQJteRK60?t=172" target="_blank" rel="noopener">&#9654; 2:52</a></div><p>En la entrada del servo se pone un generador de <b>pulso</b>: de 0 a 3,3 V como el micro, <b>50 Hz</b> y el ancho en tiempo (2 ms para 90°). Con un osciloscopio se ve el pulso. Con 1 ms no se movía con 3,3 V y con 5 V sí; en la simulación se sube a 5 V, en la vida real funciona con 3,3 V.</p><div class="dos"><figure class="cap"><a href="img/230.webp" target="_blank"><img src="img/230.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure><figure class="cap"><a href="img/380.webp" target="_blank"><img src="img/380.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Mover el servo con un for</h3><a class="min" href="https://youtu.be/epFQJteRK60?t=398" target="_blank" rel="noopener">&#9654; 6:38</a></div><p>Primer reto: un programa con la librería de servos que lleve el servo de un lado al otro y regrese. Se declaran los servos en servos.c con su timer y canal, se inicializan y en el while se recorre el ángulo con dos for.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>for (int i=-90;i&lt;=90;i+=10)
+{
+  SERVO_ANG(&amp;SERVO1,i);
+  HAL_Delay(50);
+}
+for (int i=90;i&gt;=-90;i-=10)
+{
+  SERVO_ANG(&amp;SERVO1,i);
+  HAL_Delay(50);
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/900.webp" target="_blank"><img src="img/900.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure><figure class="cap"><a href="img/1200.webp" target="_blank"><img src="img/1200.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Control desde el celular</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Servo con un slider</h3><a class="min" href="https://youtu.be/epFQJteRK60?t=1372" target="_blank" rel="noopener">&#9654; 22:52</a></div><p>Segundo reto: mover el servo desde el celular. Se agrega la recepción serial por DMA e IDLE y un <b>COMPIM</b> en el puerto del Bluetooth del computador. En la app Bluetooth Electronics un slider manda la orden con el nombre (SERV), el valor y un carácter final; en el micro se captura el valor con strtok, se pasa a número con atoi y se le da a SERVO_ANG. Conviene probar primero con Hercules.</p><div class="dos"><figure class="cap"><a href="img/1900.webp" target="_blank"><img src="img/1900.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure><figure class="cap"><a href="img/2100.webp" target="_blank"><img src="img/2100.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Dirección de los motores</h3><a class="min" href="https://youtu.be/epFQJteRK60?t=2219" target="_blank" rel="noopener">&#9654; 36:59</a></div><p>Tercer reto: mover el carro adelante, atrás, a la derecha y a la izquierda, por ahora sin velocidad. Cada llanta tiene tres entradas: dos de dirección y una de PWM, que por ahora se deja en 1. Con estados lógicos se prueba qué combinación hace girar cada llanta y hacia dónde: si gira la llanta derecha, el carro voltea a la izquierda.</p><div class="dos"><figure class="cap"><a href="img/2300.webp" target="_blank"><img src="img/2300.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure><figure class="cap"><a href="img/2420.webp" target="_blank"><img src="img/2420.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Procedimientos de movimiento</h3><a class="min" href="https://youtu.be/epFQJteRK60?t=2428" target="_blank" rel="noopener">&#9654; 40:28</a></div><p>Se configuran como salidas los pines de los motores (M1 a M4) y se hace un procedimiento por movimiento: adelante, atrás, derecha, izquierda y parar. Se pudo fraccionar mejor (uno por motor y sentido) y combinarlos. Antes de pasar al celular se prueban en el main con retardos de un par de segundos para que se noten.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void adelante()
+{
+  HAL_GPIO_WritePin(M1_GPIO_Port, M1_Pin, 0);
+  // ... M2, M3 y M4 con 0 o 1 según el sentido de cada llanta
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/2500.webp" target="_blank"><img src="img/2500.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure><figure class="cap"><a href="img/2950.webp" target="_blank"><img src="img/2950.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure><figure class="cap"><a href="img/3700.webp" target="_blank"><img src="img/3700.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure><figure class="cap"><a href="img/3100.webp" target="_blank"><img src="img/3100.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Botones en el celular</h3><a class="min" href="https://youtu.be/epFQJteRK60?t=3200" target="_blank" rel="noopener">&#9654; 53:20</a></div><p>En procesa_rx cada orden llama a su procedimiento. Las órdenes deben tener al menos <b>tres caracteres</b>: con un solo dígito, el ruido en la línea puede convertir un 1 en un 2 y hacer otra cosa. En la app se pone un joystick de botones, y al soltar el botón se manda la orden de parar. En la práctica, al girar se da un pequeño retardo (20 a 30 ms) y se para, para que el carro sea fácil de manejar.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>if (strstr(trama_rx,&quot;ade&quot;)) adelante();
+else if (strstr(trama_rx,&quot;atr&quot;)) atras();
+else if (strstr(trama_rx,&quot;der&quot;)) derch();
+else if (strstr(trama_rx,&quot;izq&quot;)) izq();
+else if (strstr(trama_rx,&quot;stop&quot;)) stop();
+else if (strstr(trama_rx,&quot;SERV&quot;))
+{
+  // ... captura el valor con strtok
+  int16_t ang=atoi(procesa);
+  SERVO_ANG(&amp;SERVO1, ang);
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/4000.webp" target="_blank"><img src="img/4000.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure><figure class="cap"><a href="img/3800.webp" target="_blank"><img src="img/3800.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Velocidad con PWM</h3><a class="min" href="https://youtu.be/epFQJteRK60?t=3848" target="_blank" rel="noopener">&#9654; 64:08</a></div><p>Último reto: la dirección con los botones y la velocidad con otro slider. Si las dos llantas van a la misma velocidad basta un <b>canal PWM</b> para las dos; para girar mejor se suma velocidad a un motor y se resta al otro, con dos canales. No se recomienda cambiar un motor de canal: un canal por cada motor o grupo de motores que se mueven igual.</p><p>Un error común: conectar el motor en un pin distinto al del canal PWM configurado. Al final se mencionan otras apps para el celular, como Virtuino.</p><div class="uno"><figure class="cap"><a href="img/4500.webp" target="_blank"><img src="img/4500.webp" alt="Clase 2024-II: quiz grupal con la STM32 y el robot tortuga de Proteus: servo con un for y desde el celular, dirección de los motores con botones Bluetooth y velocidad con PWM" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=epFQJteRK60" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
