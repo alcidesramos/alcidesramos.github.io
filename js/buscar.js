@@ -30,24 +30,43 @@
   const AREAS = { naval: 'Naval y defensa', industria: 'Industria e IoT', biomedica: 'Biomédica', aula: 'Con mis estudiantes' };
   let limiteVideos = 24, ultimo = '';
 
+  // Tarjeta de video igual a la de cursos.js (mismos botones y orden) + "Ver el curso".
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const fecha = (f) => { if (!f) return ''; const [y, m, d] = f.split('-'); return `${+d} ${MESES[+m - 1]} ${y}`; };
+  function textoCodigo(u) {
+    if (/CODIGOS_LIBSTOCK/i.test(u)) return 'Libstock';
+    if (/github\.com/.test(u)) return 'Código en GitHub';
+    if (/libstock/.test(u)) return 'Código en Libstock';
+    if (/drive\.google/.test(u)) return 'Programas en Drive';
+    if (/wokwi/.test(u)) return 'Abrir en Wokwi';
+    return 'Descargar código';
+  }
   function tVideo(v) {
+    const insignia = v.n ? `Clase ${v.n}` : v.f ? fecha(v.f) : '';
+    const etiquetas = [v.curso, ...(v.g || []), ...(v.m || []).filter((m) => m !== 'General')];
+    const enl = (v.c || []).slice(0, 2);
+    const nombres = enl.map((u, i) => (i && /_2026\b/i.test(u) ? 'Código_2026' : textoCodigo(u)));
+    if (nombres.length === 2 && nombres[0] === nombres[1]) { nombres[0] += ' 1'; nombres[1] += ' 2'; }
+    const codigos = enl.map((u, i) => `<a class="btn-mini btn-codigo" href="${esc(u)}" target="_blank" rel="noopener">${nombres[i]}</a>`).join('');
+    const pasos = window.PASOS && window.PASOS[v.id];
     return `<article class="clase">
       <a class="clase-img" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="Ver video: ${esc(v.t)}">
         <span class="clase-fallback" aria-hidden="true"><span>${esc(grupoDe[v.slug] || '')}</span></span>
-        <img src="img/cursos/${v.id}.jpg" alt="" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='https://i.ytimg.com/vi/${v.id}/mqdefault.jpg'}else{this.remove()}">
+        <img src="${(window.MINIATURAS && window.MINIATURAS[v.id]) || `img/cursos/${v.id}.jpg`}" alt="" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='https://i.ytimg.com/vi/${v.id}/mqdefault.jpg'}else{this.remove()}">
         <span class="play" aria-hidden="true"></span>
-        ${(window.PASOS && window.PASOS[v.id]) ? '<span class="insignia-pasos">Paso a paso</span>' : ''}
+        ${pasos ? '<span class="insignia-pasos">Paso a paso</span>' : ''}
+        ${insignia ? `<span class="insignia">${insignia}</span>` : ''}
       </a>
       <div class="clase-cuerpo">
-        <ul class="tags"><li>${esc(v.curso)}</li></ul>
+        ${etiquetas.length ? `<ul class="tags">${etiquetas.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
         <h3>${esc(v.t)}</h3>
-        ${v.d ? `<p>${esc(v.d.length > 180 ? v.d.slice(0, 180) + '…' : v.d)}</p>` : ''}
+        ${v.d ? `<p>${esc(v.d)}</p>` : ''}
         <div class="clase-acciones">
-          ${(window.PASOS && window.PASOS[v.id]) ? `<a class="btn-mini btn-pasos" href="pasos/${v.id}/">Ver paso-paso</a>` : ''}
+          ${pasos ? `<a class="btn-mini btn-pasos" href="pasos/${v.id}/">Ver paso-paso</a>` : ''}
           <a class="btn-mini btn-video" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Ver video</a>
+          ${codigos}
+          ${v.a ? `<a class="btn-mini btn-codigo" href="${esc(v.a)}" target="_blank" rel="noopener">Descargar archivos</a>` : ''}
           <a class="btn-mini btn-codigo" href="cursos.html#${v.slug}">Ver el curso</a>
-          ${(v.c || []).filter((u, i) => u && (i === 0 || /_2026\b/i.test(u))).slice(0, 2).map((u, i) => `<a class="btn-mini btn-codigo" href="${esc(u)}" target="_blank" rel="noopener">${i ? 'Código_2026' : 'Código'}</a>`).join('')}
-          ${v.a ? `<a class="btn-mini btn-codigo" href="${esc(v.a)}" target="_blank" rel="noopener">Archivos</a>` : ''}
         </div>
       </div>
     </article>`;
