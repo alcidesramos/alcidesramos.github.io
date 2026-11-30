@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2024-II: requisitos del proyecto de la asignatura con STM32 (sensores, actuadores, comunicación inalámbrica, apps de celular y PC), contenido de la exposición y entregas de segundo y tercer corte · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Qué debe tener el proyecto final de la materia con un microcontrolador de 32 bits, qué debe llevar la exposición de la idea y qué se entrega en el segundo y en el tercer corte.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/y5YMVulMEKk/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2024-II: requisitos del proyecto de la asignatura con STM32 (sensores, actuadores, comunicación inalámbrica, apps de celular y PC), contenido de la exposición y entregas de segundo y tercer corte · Paso a paso">
+  <meta property="og:description" content="Qué debe tener el proyecto final de la materia con un microcontrolador de 32 bits, qué debe llevar la exposición de la idea y qué se entrega en el segundo y en el tercer corte.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/y5YMVulMEKk/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/y5YMVulMEKk/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Proyecto de la asignatura: <span>requisitos</span></h1>
+    <p class="lead">Clase virtual del semestre 2024-II, después del primer parcial. Se comenta cómo les fue y se presenta la metodología de segundo y tercer corte: cada grupo elige un proyecto real y lo desarrolla hasta el final. Se muestran ideas de semestres anteriores y los requisitos mínimos: micro de 32 bits, sensores, actuadores, alimentación, comunicación inalámbrica y aplicaciones de monitoreo y control en el celular y en el computador. Luego se explica qué debe tener la exposición de la idea y qué se entrega en cada corte.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=y5YMVulMEKk" target="_blank" rel="noopener">&#9654; Ver el video completo (26:41)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1000.webp" alt="Clase 2024-II: requisitos del proyecto de la asignatura con STM32 (sensores, actuadores, comunicación inalámbrica, apps de celular y PC), contenido de la exposición y entregas de segundo y tercer corte"></figure>
+    <ul class="materiales"><li>Una idea de proyecto para el grupo (máximo tres personas)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Proyecto</a><a href="#f2">2 · Exposición</a><a href="#f3">3 · Entregas</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>El proyecto</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Elegir un proyecto</h3><a class="min" href="https://youtu.be/y5YMVulMEKk?t=314" target="_blank" rel="noopener">&#9654; 5:14</a></div><p>En segundo y tercer corte cada grupo desarrolla un proyecto hasta el final. La idea es que piensen y diseñen la solución, como les tocará fuera de la universidad; el profesor asesora.</p><p>Ideas de otros semestres: invernaderos, un guante que mueve una mano robótica, brazos que clasifican cajas por color, controles de acceso con tarjeta, un juego manejado desde celulares, un dispensador que llena un vaso con los mililitros exactos o una silla controlada. Un robot de otra materia también sirve si cumple los requisitos.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Qué debe tener</h3><a class="min" href="https://youtu.be/y5YMVulMEKk?t=870" target="_blank" rel="noopener">&#9654; 14:30</a></div><p>Requisitos mínimos:</p><p>• Microcontrolador de <b>32 bits</b> (BlackPill, BluePill u otro), programado con las herramientas del fabricante y con el código protegido.</p><p>• Mínimo <b>2 sensores</b> y <b>2 actuadores</b> (si solo tiene un actuador, se agrega otro sensor).</p><p>• Sistema de alimentación, normalmente con regulador.</p><p>• <b>Comunicación inalámbrica</b>: Bluetooth, WiFi o módem de radiofrecuencia.</p><p>• Aplicación de <b>monitoreo y control en el celular</b>.</p><p>• Aplicación de <b>monitoreo y control en el PC</b> (LabVIEW, Python, Java u otro).</p><div class="dos"><figure class="cap"><a href="img/1000.webp" target="_blank"><img src="img/1000.webp" alt="Clase 2024-II: requisitos del proyecto de la asignatura con STM32 (sensores, actuadores, comunicación inalámbrica, apps de celular y PC), contenido de la exposición y entregas de segundo y tercer corte" loading="lazy"></a></figure><figure class="cap"><a href="img/900.webp" target="_blank"><img src="img/900.webp" alt="Clase 2024-II: requisitos del proyecto de la asignatura con STM32 (sensores, actuadores, comunicación inalámbrica, apps de celular y PC), contenido de la exposición y entregas de segundo y tercer corte" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>La exposición de la idea</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Contenido</h3><a class="min" href="https://youtu.be/y5YMVulMEKk?t=999" target="_blank" rel="noopener">&#9654; 16:39</a></div><p>La exposición de la próxima clase debe tener introducción, objetivo, justificación, <b>diagrama de bloques</b>, <b>selección de componentes</b> y <b>diagrama de flujo del firmware</b>.</p><p>En el diagrama de bloques va la función de cada parte, no la referencia. En la selección se hace una <b>tabla comparativa</b> con mínimo dos opciones (ojalá tres) de cada sensor, actuador y módulo de comunicación, y se justifica la elección por voltaje, torque, precisión u otra característica.</p><div class="uno"><figure class="cap"><a href="img/1150.webp" target="_blank"><img src="img/1150.webp" alt="Clase 2024-II: requisitos del proyecto de la asignatura con STM32 (sensores, actuadores, comunicación inalámbrica, apps de celular y PC), contenido de la exposición y entregas de segundo y tercer corte" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Grupos</h3><a class="min" href="https://youtu.be/y5YMVulMEKk?t=1201" target="_blank" rel="noopener">&#9654; 20:01</a></div><p>Los grupos son de máximo tres personas y pueden armarse de nuevo. Si alguien sale de un grupo no puede entrar a otro que ya tenga tres.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Entregas por corte</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Segundo corte: monitoreo de sensores</h3><a class="min" href="https://youtu.be/y5YMVulMEKk?t=1302" target="_blank" rel="noopener">&#9654; 21:42</a></div><p>Se entrega la adquisición de datos de los sensores enviada al celular y al PC, montada en protoboard, junto con el <b>diseño esquemático</b>, el <b>diseño del PCB</b> y la vista <b>3D</b> con los componentes (en Proteus, Altium, Eagle u otro). Los actuadores todavía no.</p><p>Tener el diseño listo en este corte da tiempo para fabricar la placa, que puede tardar dos o tres semanas si se manda a hacer afuera.</p><div class="uno"><figure class="cap"><a href="img/1320.webp" target="_blank"><img src="img/1320.webp" alt="Clase 2024-II: requisitos del proyecto de la asignatura con STM32 (sensores, actuadores, comunicación inalámbrica, apps de celular y PC), contenido de la exposición y entregas de segundo y tercer corte" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Tercer corte: proyecto completo</h3><a class="min" href="https://youtu.be/y5YMVulMEKk?t=1432" target="_blank" rel="noopener">&#9654; 23:52</a></div><p>El proyecto completo con actuadores, en <b>baquelita</b> (hecha o mandada a fabricar), dentro de una <b>caja</b> y presentable, con el cableado ordenado.</p><div class="uno"><figure class="cap"><a href="img/1520.webp" target="_blank"><img src="img/1520.webp" alt="Clase 2024-II: requisitos del proyecto de la asignatura con STM32 (sensores, actuadores, comunicación inalámbrica, apps de celular y PC), contenido de la exposición y entregas de segundo y tercer corte" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Conocer cada componente</h3><a class="min" href="https://youtu.be/y5YMVulMEKk?t=1465" target="_blank" rel="noopener">&#9654; 24:25</a></div><p>Aunque se usen librerías, de cada sensor hay que saber si es analógico o digital, qué protocolo usa y a qué velocidad se comunica. Las próximas clases tratan sensores, y en el canal hay videos de varios de ellos.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=y5YMVulMEKk" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
