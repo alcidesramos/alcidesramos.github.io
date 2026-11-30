@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo generar sonido con un pin del STM32: una señal cuadrada hecha con retardos en microsegundos usando el contador DWT, una función que toca una frecuencia durante un tiempo para armar melodías, y cómo conectar el parlante con un transistor en saturación o un Darlington.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/ES5YYIypZIA/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus · Paso a paso">
+  <meta property="og:description" content="Cómo generar sonido con un pin del STM32: una señal cuadrada hecha con retardos en microsegundos usando el contador DWT, una función que toca una frecuencia durante un tiempo para armar melodías, y cómo conectar el parlante con un transistor en saturación o un Darlington.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/ES5YYIypZIA/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/ES5YYIypZIA/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Tonos y melodías: <span>sonido</span> con el STM32</h1>
+    <p class="lead">Clase del semestre 2024-II. Empieza con el rango de frecuencias que escucha el ser humano y los usos de frecuencias más altas (ultrasonido, radio, WiFi) y sus riesgos. En Proteus se escucha una señal cuadrada de 1 kHz de un generador en un parlante. Luego en el STM32 se crean dos procedimientos con el contador DWT para retardos en microsegundos, se genera la misma señal con un pin y después la función Sound_play que, con frecuencia y duración, permite armar melodías para el parcial. Termina con el circuito para conectar un parlante: transistor NPN en saturación, diodo de protección y Darlington (TIP122).</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=ES5YYIypZIA" target="_blank" rel="noopener">&#9654; Ver el video completo (75:40)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/3360.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la BlackPill, speaker, generador de pulsos y osciloscopio</li><li>Transistor NPN o Darlington (TIP122), resistencias y diodo para el montaje real</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Concepto</a><a href="#f2">2 · Retardos</a><a href="#f3">3 · Melodías</a><a href="#f4">4 · Transistor</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Sonido y frecuencia</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Lo que escuchamos</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=0" target="_blank" rel="noopener">&#9654; 0:00</a></div><p>El ser humano escucha de unos <b>20 Hz a 20 kHz</b>, y con la edad el límite alto baja. Por encima está el ultrasonido (ecografías, sonar, ahuyentadores), luego la radio AM y FM, y en los gigahercios el microondas, el Bluetooth y el WiFi. A mayor frecuencia, menor longitud de onda y menos capacidad de atravesar muros.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Una señal de 1 kHz</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=1047" target="_blank" rel="noopener">&#9654; 17:27</a></div><p>1 kHz es un periodo de 1 ms: medio periodo en alto y medio en bajo, es decir <b>500 µs</b> en cada estado. Es lo mismo que prender y apagar un LED, pero con tiempos tan cortos que se escucha.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Probar en Proteus</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=1151" target="_blank" rel="noopener">&#9654; 19:11</a></div><p>Se pone un <b>SPEAKER</b> (cualquiera que salga por la tarjeta de sonido) con un generador de <b>pulsos</b> de 0 a 5 V y 1 kHz, y un osciloscopio para ver la señal. Al dar Play se escucha el tono.</p><div class="dos"><figure class="cap"><a href="img/1240.webp" target="_blank"><img src="img/1240.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/1360.webp" target="_blank"><img src="img/1360.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Retardos en microsegundos</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Pin para el parlante</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=1551" target="_blank" rel="noopener">&#9654; 25:51</a></div><p>Se crea el proyecto y un pin se pone como salida con el nombre <b>parlante</b>.</p><div class="uno"><figure class="cap"><a href="img/1600.webp" target="_blank"><img src="img/1600.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Contador DWT</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=1654" target="_blank" rel="noopener">&#9654; 27:34</a></div><p>La HAL solo trae retardos en milisegundos, así que se usan dos procedimientos con el contador interno <b>DWT</b>. <code>delay_us_init</code> lo habilita y calcula cuántos ciclos (<code>pasos</code>) dura un microsegundo según la frecuencia del micro; <code>delay_us</code> pone el contador en cero y espera hasta llegar al retardo pedido.</p><p>La variable <code>uint32_t pasos</code> se declara arriba, y <code>delay_us_init()</code> se llama una sola vez antes del while.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void delay_us_init()
+{
+  CoreDebug-&gt;DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+  DWT-&gt;CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+  pasos=(HAL_RCC_GetHCLKFreq()/1000000);//lee el cristal pasa a us
+}
+
+//retardo por debbuger
+void delay_us(uint32_t reta)
+{
+  DWT-&gt;CYCCNT=0;
+  while( DWT-&gt;CYCCNT&lt;=pasos*reta);//multiplica por us
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/1760.webp" target="_blank"><img src="img/1760.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Señal cuadrada con el pin</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=2137" target="_blank" rel="noopener">&#9654; 35:37</a></div><p>En el while se saca un 1, se esperan 500 µs, se saca un 0 y se esperan otros 500 µs: una señal de 1 kHz. (Lo más eficiente es hacerlo con un timer, pero esta es la forma básica.)</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>HAL_GPIO_WritePin(parlante_GPIO_Port, parlante_Pin, 1);
+delay_us(500);
+HAL_GPIO_WritePin(parlante_GPIO_Port, parlante_Pin, 0);
+delay_us(500);</code></pre></div><div class="uno"><figure class="cap"><a href="img/3300.webp" target="_blank"><img src="img/3300.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Simular</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=2434" target="_blank" rel="noopener">&#9654; 40:34</a></div><p>En Proteus se pone la BlackPill a 3.3 V con el parlante en el pin y se carga el .hex. En la simulación el sonido depende del computador; en la realidad sale bien.</p><div class="uno"><figure class="cap"><a href="img/2740.webp" target="_blank"><img src="img/2740.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Melodías</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Función Sound_play</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=2794" target="_blank" rel="noopener">&#9654; 46:34</a></div><p><code>Sound_play</code> recibe la <b>frecuencia</b> y la <b>duración</b> en milisegundos. Calcula medio periodo en microsegundos (<code>500000/frec</code>) y cuántas veces repetir el ciclo para durar el tiempo pedido (<code>frec*dura/1000</code>).</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void Sound_play(uint32_t frec,uint32_t dura)
+{
+  uint32_t dela=500000/frec;//  la mitad de un mega
+  uint32_t repe=frec*dura/1000;// calcula cuantas veces se repite
+  while(repe--)
+  {
+  HAL_GPIO_WritePin(parlante_GPIO_Port, parlante_Pin, 1);
+  delay_us(dela);
+  HAL_GPIO_WritePin(parlante_GPIO_Port, parlante_Pin, 0);
+  delay_us(dela);
+  }
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/2900.webp" target="_blank"><img src="img/2900.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Armar una melodía</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=2925" target="_blank" rel="noopener">&#9654; 48:45</a></div><p>Un procedimiento llama varias veces a Sound_play cambiando frecuencia y duración; con <code>HAL_Delay</code> se dejan silencios. En el parcial se combinan melodías con juegos de luces y mensajes en el display.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void sonido1(){
+  Sound_play(440, 300);
+  Sound_play(600, 300);
+  Sound_play(4000, 300);
+  HAL_Delay(500);
+  Sound_play(880, 300);
+  // ...
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/3600.webp" target="_blank"><img src="img/3600.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/3360.webp" target="_blank"><img src="img/3360.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Conectar el parlante</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Con transistor</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=3409" target="_blank" rel="noopener">&#9654; 56:49</a></div><p>Un pin del micro no da más de unos 20 mA y un parlante es de 4 u 8 Ω: conectarlo directo quema el pin. Se usa un <b>transistor NPN</b> como interruptor: la base con una resistencia al micro, el emisor a tierra y el parlante entre el colector y una fuente externa (no la de 5 V del USB de la tarjeta).</p><p>El parlante es una carga inductiva: se le pone un <b>diodo en inversa</b> para proteger el transistor del voltaje que genera al cortar la corriente.</p></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Saturación</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=3794" target="_blank" rel="noopener">&#9654; 63:14</a></div><p>Para que funcione como interruptor el transistor debe estar en <b>saturación</b> (voltaje colector-emisor casi cero). Con Ib = (3.3 − 0.7)/Rb y Ic = β·Ib se calcula si satura. En la simulación, con la carga pequeña, no satura.</p><div class="uno"><figure class="cap"><a href="img/3900.webp" target="_blank"><img src="img/3900.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Las opciones de los libros</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=4062" target="_blank" rel="noopener">&#9654; 67:42</a></div><p>Bajar la resistencia de base satura, pero el micro no entrega tanta corriente. Subir la de colector también satura, pero la carga es el parlante y no se puede cambiar.</p><div class="dos"><figure class="cap"><a href="img/4100.webp" target="_blank"><img src="img/4100.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/4170.webp" target="_blank"><img src="img/4170.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.4</span><h3>Darlington</h3><a class="min" href="https://youtu.be/ES5YYIypZIA?t=4264" target="_blank" rel="noopener">&#9654; 71:04</a></div><p>Dos transistores en configuración <b>Darlington</b> multiplican sus betas, así con poca corriente de base se satura la carga. Ya se venden hechos, como el <b>TIP122</b>; sirve también para motores, relés y solenoides.</p><div class="dos"><figure class="cap"><a href="img/4380.webp" target="_blank"><img src="img/4380.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/4510.webp" target="_blank"><img src="img/4510.webp" alt="Clase 2024-II: creación de tonos y melodías con STM32, retardos en microsegundos con el contador DWT, función Sound_play y manejo de un parlante con transistor en saturación y Darlington, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=ES5YYIypZIA" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
