@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo crear el primer proyecto en STM32CubeIDE para la STM32F401, poner un pin como salida con nombre, prender un LED y hacerlo titilar con las funciones HAL, generar el .hex y probarlo en Proteus con la BlackPill.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/BnKbncsPquo/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus · Paso a paso">
+  <meta property="og:description" content="Cómo crear el primer proyecto en STM32CubeIDE para la STM32F401, poner un pin como salida con nombre, prender un LED y hacerlo titilar con las funciones HAL, generar el .hex y probarlo en Proteus con la BlackPill.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/BnKbncsPquo/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/BnKbncsPquo/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Primer programa: <span>LEDs</span> con STM32</h1>
+    <p class="lead">Clase presencial del semestre 2024-II. Se abre STM32CubeIDE, se inicia sesión con la cuenta de ST y se crea un proyecto para la STM32F401CCU6 (la que simula Proteus), marcándola como favorita. En el configurador gráfico se pone PC13 como salida con un nombre, se genera el código y se ubica el main. Con la capa HAL se prende un LED antes del while y se hace titilar otro en el while con HAL_Delay. Se habilita el .hex, se arma el circuito con la BlackPill, resistencias y LEDs en Proteus a 3.3 V, y se ve cómo remapear un pin. Queda de tarea hacer cuatro juegos de luces.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=BnKbncsPquo" target="_blank" rel="noopener">&#9654; Ver el video completo (57:10)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/3070.webp" alt="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus"></figure>
+    <ul class="materiales"><li>STM32CubeIDE con cuenta de ST</li><li>Proteus con la BlackPill, LEDs y resistencias de 220 Ω</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Proyecto</a><a href="#f2">2 · Pin</a><a href="#f3">3 · Código</a><a href="#f4">4 · Proteus</a><a href="#f5">5 · Titilar</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Crear el proyecto</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Abrir la IDE</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=1" target="_blank" rel="noopener">&#9654; 0:01</a></div><p>Al abrir STM32CubeIDE pide la carpeta de trabajo (workspace). La ventana Information Center se puede cerrar. Hay que iniciar sesión con la cuenta de ST (<b>myST</b>); si no aparece un nombre arriba, no deja usar todas las opciones.</p></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Elegir el micro</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=281" target="_blank" rel="noopener">&#9654; 4:41</a></div><p><b>File → New → STM32 Project</b>. En Commercial Part Number se busca <b>STM32F401CCU6</b>, el que simula Proteus. Con la estrellita queda en favoritos y luego basta filtrar por favoritos. A la derecha está la información del micro: memoria, velocidad, hoja de datos.</p><div class="uno"><figure class="cap"><a href="img/430.webp" target="_blank"><img src="img/430.webp" alt="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Nombre y carpeta</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=456" target="_blank" rel="noopener">&#9654; 7:36</a></div><p>El nombre del proyecto no debe tener espacios, tildes, ñ ni caracteres especiales (se puede usar guion bajo). Se recomienda quitar la ubicación por defecto y elegir una carpeta vacía propia; la ruta tampoco debe tener tildes ni ñ. Se elige C y Finish.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Configurar el pin</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>PC13 como salida</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=741" target="_blank" rel="noopener">&#9654; 12:21</a></div><p>Se abre el configurador gráfico con el chip. Los pines de alimentación, BOOT y reset no se usan. El LED de la BlackPill está en <b>PC13</b> (se puede buscar escribiendo su nombre): clic sobre el pin y <b>GPIO_Output</b>. GPIO significa entradas y salidas de propósito general.</p><div class="uno"><figure class="cap"><a href="img/900.webp" target="_blank"><img src="img/900.webp" alt="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Darle un nombre</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=926" target="_blank" rel="noopener">&#9654; 15:26</a></div><p>Clic derecho sobre el pin → <b>Enter User Label</b> y se escribe un nombre, por ejemplo <code>led1</code>. Cada vez que se cambia la configuración gráfica se guarda o se da al engranaje para generar el código.</p><div class="uno"><figure class="cap"><a href="img/1010.webp" target="_blank"><img src="img/1010.webp" alt="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Ubicar el main</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=1000" target="_blank" rel="noopener">&#9654; 16:40</a></div><p>Se abre el main.c generado. El .ioc es la parte gráfica y el main está en <b>Core → Src → main.c</b>. Con Ctrl + y Ctrl − se cambia el tamaño de la letra. El código propio va entre los comentarios <b>USER CODE BEGIN</b> y <b>END</b>, si no se borra al regenerar.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Programar el LED</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>La capa HAL</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=1243" target="_blank" rel="noopener">&#9654; 20:43</a></div><p>En el main, lo que va antes del while es como el setup de Arduino y el while(1) es el loop. <b>HAL</b> (capa de abstracción de hardware) son librerías del fabricante para manejar el micro fácilmente. Se escribe <code>HAL_GPIO_</code> y con <b>Ctrl + espacio</b> la IDE muestra las funciones.</p></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Prender el LED</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=1515" target="_blank" rel="noopener">&#9654; 25:15</a></div><p><code>HAL_GPIO_WritePin</code> recibe el puerto, el pin y el estado; con el nombre del pin se usan <code>led1_GPIO_Port</code> y <code>led1_Pin</code>. Con Ctrl + clic se puede ir a la definición.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>HAL_GPIO_WritePin(led1_GPIO_Port, led1_Pin, 1);</code></pre></div><div class="uno"><figure class="cap"><a href="img/1560.webp" target="_blank"><img src="img/1560.webp" alt="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Generar el .hex</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=1653" target="_blank" rel="noopener">&#9654; 27:33</a></div><p>Proteus necesita el .hex: clic derecho en el proyecto → <b>Properties → C/C++ Build → Settings → MCU Post build outputs</b> y se marca la conversión a Intel Hex (y binario si se quiere). Luego se compila con el martillo.</p></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Simular en Proteus</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Circuito</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=1866" target="_blank" rel="noopener">&#9654; 31:06</a></div><p>Se busca la BlackPill, una resistencia de 220 Ω y un LED. Para no tirar cables se usan terminales con el mismo nombre; con clic derecho → <b>Highlight net</b> se verifica la conexión. VDD, VBAT y reset van a Power.</p><div class="uno"><figure class="cap"><a href="img/2510.webp" target="_blank"><img src="img/2510.webp" alt="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Micro a 3.3 V</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=2464" target="_blank" rel="noopener">&#9654; 41:04</a></div><p>En <b>Design → Configure Power Rails</b> se indica que el VDD del micro es de <b>3.3 V</b> (y se agrega VDDA para la parte analógica). Se guarda el diseño en la carpeta del proyecto y con doble clic en el micro se carga el .hex de la carpeta Debug.</p></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Probar</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=2705" target="_blank" rel="noopener">&#9654; 45:05</a></div><p>Al dar Play el LED no prendió: estaba conectado al positivo, así que prende con un 0. En la BlackPill el LED de PC13 también está así.</p></article></div></section><section class="fase" id="f5"><div class="contenedor"><span class="etiqueta">Fase 5</span><h2>Hacer titilar un LED</h2><article class="paso"><div class="paso-cab"><span class="num">5.1</span><h3>En el while</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=2817" target="_blank" rel="noopener">&#9654; 46:57</a></div><p>Se crea otro pin de salida con su nombre. Para que titile, el código va dentro del while: se apaga, se espera con <code>HAL_Delay</code> en milisegundos, se prende y se espera.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>HAL_GPIO_WritePin(led1_GPIO_Port, led1_Pin, 0);
+
+while (1)
+{
+  HAL_GPIO_WritePin(led2_GPIO_Port, led2_Pin, 0);
+  HAL_Delay(1000);
+  HAL_GPIO_WritePin(led2_GPIO_Port, led2_Pin, 1);
+  HAL_Delay(1000);
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/3200.webp" target="_blank"><img src="img/3200.webp" alt="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/3070.webp" target="_blank"><img src="img/3070.webp" alt="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">5.2</span><h3>Remapear un pin</h3><a class="min" href="https://youtu.be/BnKbncsPquo?t=3155" target="_blank" rel="noopener">&#9654; 52:35</a></div><p>Un LED sin resistencia dañó un pin en la simulación. Para moverlo sin borrar la configuración, se mantiene <b>Ctrl</b> y se arrastra el pin: el configurador muestra a dónde se puede llevar. Luego engranaje, compilar y Play.</p><p>Tarea: cuatro juegos de luces con LEDs, que servirán para ver procedimientos.</p><div class="uno"><figure class="cap"><a href="img/3170.webp" target="_blank"><img src="img/3170.webp" alt="Clase 2024-II: primer proyecto en STM32CubeIDE, configurar un pin de salida, prender y hacer titilar LEDs con HAL, generar el .hex y simular la BlackPill en Proteus" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=BnKbncsPquo" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
