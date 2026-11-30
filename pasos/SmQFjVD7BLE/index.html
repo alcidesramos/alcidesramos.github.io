@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Cómo recibir datos por el puerto serial con interrupción (DMA + detección de línea en reposo) usando las librerías del curso, y cómo procesar la trama: órdenes puntuales con strstr para prender y apagar un LED, y valores numéricos con strtok y atoi para cambiar el ancho de pulso de un PWM desde el celular por Bluetooth.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/SmQFjVD7BLE/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus · Paso a paso">
+  <meta property="og:description" content="Cómo recibir datos por el puerto serial con interrupción (DMA + detección de línea en reposo) usando las librerías del curso, y cómo procesar la trama: órdenes puntuales con strstr para prender y apagar un LED, y valores numéricos con strtok y atoi para cambiar el ancho de pulso de un PWM desde el celular por Bluetooth.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/SmQFjVD7BLE/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/SmQFjVD7BLE/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Interrupción serial: <span>control</span> por Bluetooth</h1>
+    <p class="lead">Clase del semestre 2025-I, grabada sin alumnos. Parte del proyecto de interrupciones por timer y por flanco de la clase anterior y agrega la interrupción por recepción serial. Se configura el USART1 a 9600 con DMA de recepción y su interrupción en el NVIC con prioridades. Se explica la detección de línea en reposo (IDLE): cuando deja de llegar la trama, el micro genera la interrupción. Con las librerías UARTRX y UART_INT_DMA_IDLE se declara el puerto y el tamaño del buffer, se activa la recepción antes del while y en el while se revisa la bandera. En Proteus, con un COMPIM y un puerto virtual, Hercules recibe el eco de la trama. Luego un procedimiento procesa_rx prende y apaga un LED con órdenes puntuales y cambia el PWM con un valor entre un token y un carácter final, primero desde Hercules y después desde la app Bluetooth Electronics del celular. Termina con el laboratorio de la semana.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=SmQFjVD7BLE" target="_blank" rel="noopener">&#9654; Ver el video completo (28:54)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/1585.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la STM32F401, LED, COMPIM y osciloscopio</li><li>Librerías del curso: UARTRX y UART_INT_DMA_IDLE</li><li>Un programa de puertos serie virtuales y Hercules</li><li>Celular con la app Bluetooth Electronics (en el montaje real, un módulo Bluetooth)</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Configuración</a><a href="#f2">2 · Librerías</a><a href="#f3">3 · Órdenes</a><a href="#f4">4 · Bluetooth</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Configurar el puerto serial con interrupción</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Punto de partida</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=1" target="_blank" rel="noopener">&#9654; 0:01</a></div><p>Se parte del proyecto de la clase anterior: un LED que titila cada 100 ms y otro cada segundo con interrupción por timer, y un pulsador que con interrupción por flanco cambia otro LED. Ahora se agrega la <b>interrupción por recepción serial</b>, que es la que sirve para darle órdenes al proyecto.</p><div class="uno"><figure class="cap"><a href="img/20.webp" target="_blank"><img src="img/20.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>USART1 con DMA</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=68" target="_blank" rel="noopener">&#9654; 1:08</a></div><p>En el .ioc se activa el <b>USART1</b> (queda en PB6 y PB7) a 9600 baudios. Igual que en la clase del ADC, se activa el <b>DMA de recepción (RX)</b> para guardar en un buffer todo lo que llega.</p><div class="dos"><figure class="cap"><a href="img/80.webp" target="_blank"><img src="img/80.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/110.webp" target="_blank"><img src="img/110.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.3</span><h3>Interrupción y prioridades</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=99" target="_blank" rel="noopener">&#9654; 1:39</a></div><p>En <b>NVIC</b> se activa la interrupción global del USART1. Se pueden ordenar las prioridades: la serial en 0 (la más prioritaria), la externa en 2 y la del timer en 7.</p><div class="uno"><figure class="cap"><a href="img/140.webp" target="_blank"><img src="img/140.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.4</span><h3>Detección de línea en reposo</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=163" target="_blank" rel="noopener">&#9654; 2:43</a></div><p>El micro tiene <b>IDLE line detect</b>: mientras llegan los caracteres de una palabra la línea está activa, y cuando se queda quieta un momento (depende de los baudios) se genera la interrupción para procesar los datos que llegaron.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Librerías de recepción</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Agregar las librerías</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=195" target="_blank" rel="noopener">&#9654; 3:15</a></div><p>De la carpeta de librerías se copian <b>UART_INT_DMA_IDLE.c</b> (solo tiene .c porque es el procedimiento de la interrupción y se llama solo), <b>UARTRX</b> para la recepción y la de transmisión de siempre. En el main se incluye la de transmisión y UARTRX.h.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Declarar el puerto y el buffer</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=259" target="_blank" rel="noopener">&#9654; 4:19</a></div><p>En UARTRX.c una estructura dice qué puerto se usa: el handle, el USART y el <b>tamaño del buffer</b>, que es la trama más larga que se va a procesar (100, o 50 o 20 para ahorrar memoria). Hay variables para varios puertos: UARTRX1, UARTRX2…</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>extern UART_HandleTypeDef huart1;
+
+UARTRXS UARTRX1 = {&amp;huart1,USART1,100};</code></pre></div><div class="uno"><figure class="cap"><a href="img/280.webp" target="_blank"><img src="img/280.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>El callback de la interrupción</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=327" target="_blank" rel="noopener">&#9654; 5:27</a></div><p>HAL_UARTEx_RxEventCallback se llama automáticamente en cada interrupción y llama a uartRX_INTERRUPT. Ahí, si la interrupción es del puerto configurado, se detiene el DMA, se guarda cuántos datos llegaron y se pone la <b>bandera</b> en 1. Se podría procesar ahí mismo, pero si se demora mucho se descuida el main; por eso se activa la bandera y se procesa en el main.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+{
+  uartRX_INTERRUPT(huart,Size);
+}
+
+// en UARTRX.c
+if ((UARTRX1.flag_rx==0)&amp;&amp; (huart-&gt;Instance == UARTRX1.usa // ...
+{
+  HAL_UART_DMAStop(UARTRX1.huart); //para la recepcion
+  UARTRX1.num_datos=size;
+  UARTRX1.flag_rx=1;
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/330.webp" target="_blank"><img src="img/330.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/420.webp" target="_blank"><img src="img/420.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Activar y leer la bandera</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=461" target="_blank" rel="noopener">&#9654; 7:41</a></div><p>Antes del while se llama a uartRX_it_idle_dma_init para activar la interrupción por DMA e IDLE de ese puerto (se repite la línea por cada puerto). En el while se revisa la bandera: por ahora se devuelve la trama que llegó y se vuelve a activar la recepción.</p><p>El programa tenía retardos largos, que no se aconsejan si se leen interrupciones, así que se pone otro while(1) arriba para dejar el viejo solo de estudio.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>uartRX_it_idle_dma_init(&amp;UARTRX1);
+
+while (1)
+{
+  if (UARTRX1.flag_rx==1)
+  {
+    uartx_write_text(&amp;huart1, UARTRX1.trama_rx);
+    procesa_rx(); //procedimiento donde se procesan
+    uartRX_DMA_Re_init(&amp;UARTRX1);
+  }
+}</code></pre></div><div class="dos"><figure class="cap"><a href="img/470.webp" target="_blank"><img src="img/470.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/600.webp" target="_blank"><img src="img/600.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Probar y procesar órdenes</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Eco con Hercules</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=623" target="_blank" rel="noopener">&#9654; 10:23</a></div><p>En Proteus se asignan PB6 (TX) y PB7 (RX) y se pone un <b>COMPIM</b>: RX con RX y TX con TX, porque no es cruzado. Con un programa de puertos serie virtuales (gratuito) se comunica con Hercules a 9600. Al principio no responde porque el TX estaba mal conectado; corregido, todo lo que se escribe vuelve, y los LED siguen titilando.</p><div class="dos"><figure class="cap"><a href="img/640.webp" target="_blank"><img src="img/640.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/730.webp" target="_blank"><img src="img/730.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Órdenes puntuales</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=792" target="_blank" rel="noopener">&#9654; 13:12</a></div><p>Se agrega un LED4 en PB12. En el procedimiento <b>procesa_rx</b> se busca una subcadena en la trama con <b>strstr</b>: si llega la orden de prender, se prende; si llega la de apagar, se apaga. Las demás órdenes van con <b>else if</b> para no gastar tiempo revisando las otras cuando una ya se cumplió. Hay que escribir la orden tal cual, con mayúsculas o minúsculas. Desde Hercules se prende y apaga el LED mientras lo demás sigue funcionando.</p><div class="dos"><figure class="cap"><a href="img/1000.webp" target="_blank"><img src="img/1000.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/1010.webp" target="_blank"><img src="img/1010.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Bluetooth y valores numéricos</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>App Bluetooth Electronics</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=1066" target="_blank" rel="noopener">&#9654; 17:46</a></div><p>El celular se conecta por Bluetooth al computador y en Proteus el COMPIM se pone en ese puerto; en el montaje real el micro va directo a un <b>módulo Bluetooth</b>. En la app Bluetooth Electronics se pone un switch que manda la orden de prender al encenderse y la de apagar al apagarse; se conecta (Bluetooth clásico) y con el switch se prende y apaga el LED.</p></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Valores numéricos</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=1272" target="_blank" rel="noopener">&#9654; 21:12</a></div><p>Para cambiar un valor (velocidad, set point, ancho de pulso) la orden lleva un nombre, un <b>token</b> de inicio (=), el valor y un <b>carácter final</b> (el punto, un asterisco o el que se quiera): por ejemplo vel1=50.</p><p>Con <b>strtok</b> se captura desde el igual y luego, sobre lo que quedó, hasta el punto. El texto se pasa a número con <b>atoi</b> (atof para decimales, pero Proteus no lo simula) y se le da al ancho de pulso del PWM1.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>void procesa_rx()
+{
+  char procesa[100];
+  //vel1=valor.
+  if (strstr(UARTRX1.trama_rx,&quot;ledon&quot;)) PIN_ON(LED4);
+  else if (strstr(UARTRX1.trama_rx,&quot;ledoff&quot;)) PIN_OFF(LED4);
+  else if (strstr(UARTRX1.trama_rx,&quot;vel1&quot;))
+  {
+    strcpy(procesa, strtok(UARTRX1.trama_rx, &quot;=&quot;));
+    strcpy(procesa, strtok(0, &quot;.&quot;));
+    //pasa la cadena a numero
+    uint16_t ancho=atoi(procesa);
+    PWM_valor(&amp;PWM1, ancho);
+  }
+}</code></pre></div><div class="uno"><figure class="cap"><a href="img/1420.webp" target="_blank"><img src="img/1420.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Slider para el PWM</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=1437" target="_blank" rel="noopener">&#9654; 23:57</a></div><p>Con un osciloscopio en PA8 se ve el PWM1. En la app se pone un control de 0 a 100 que manda vel1= al inicio y un punto al final. La perilla que gira completa daba saltos, así que se cambia por un slider. Al moverlo el ancho de pulso sube hasta casi el 100 %, y el LED se sigue prendiendo y apagando.</p><div class="dos"><figure class="cap"><a href="img/1560.webp" target="_blank"><img src="img/1560.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/1585.webp" target="_blank"><img src="img/1585.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure><figure class="cap"><a href="img/1600.webp" target="_blank"><img src="img/1600.webp" alt="Clase 2025-I: interrupción serial de recepción en STM32 con DMA e IDLE (librería UARTRX), órdenes puntuales y valores numéricos desde Hercules y una app Bluetooth, simulado en Proteus" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.4</span><h3>Laboratorio</h3><a class="min" href="https://youtu.be/SmQFjVD7BLE?t=1606" target="_blank" rel="noopener">&#9654; 26:46</a></div><p>Para el laboratorio: un LED que titile rápido (100 ms), otro más lento (medio segundo o un segundo), un pulsador con interrupción que prenda y apague un tercer LED, un cuarto LED que se prenda y apague desde el celular, y un actuador del proyecto con PWM (motor DC, servo, motovibrador o bomba) cuya velocidad se cambie desde el celular.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=SmQFjVD7BLE" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
