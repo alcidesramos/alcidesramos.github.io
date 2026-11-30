@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Se pasan los procedimientos de sonido (retardos con el contador del depurador y Sound_play) de main.c a una librería propia sonido.c / sonido.h, se agrega la carpeta a la ruta de includes, se incorpora la librería de LCD con su librería de retardos, se resuelve el conflicto de funciones repetidas y se escribe el primer texto en una LCD 16x4 en Proteus.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/7RIJxcXiGD0/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica · Paso a paso">
+  <meta property="og:description" content="Se pasan los procedimientos de sonido (retardos con el contador del depurador y Sound_play) de main.c a una librería propia sonido.c / sonido.h, se agrega la carpeta a la ruta de includes, se incorpora la librería de LCD con su librería de retardos, se resuelve el conflicto de funciones repetidas y se escribe el primer texto en una LCD 16x4 en Proteus.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/7RIJxcXiGD0/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/7RIJxcXiGD0/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261121a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../index.html"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../index.html">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#stm32-vivo">&larr; Volver al curso</a>
+    <span class="etiqueta">// Clases en vivo de STM32 · Paso a paso</span>
+    <h1>Crear y usar <span>librerías</span>: sonido y LCD</h1>
+    <p class="lead">Clase del semestre 2025-I. Primero se rehace el parlante con procedimientos en main.c. Luego se explica qué es una librería en C (el .c con el código y el .h con las cabeceras) y se crea la carpeta Librerias con sonido.c y sonido.h, enlazadas con main.h, a donde se mueven la variable y los procedimientos. Se agrega la carpeta a la ruta de includes del proyecto. Después se copian las librerías de LCD y de retardos (delays), se declaran los pines de la LCD en el .ioc y aparece un conflicto: las funciones de retardo quedan repetidas en sonido y en delays; se quitan de sonido y se incluye delays. Con Lcd_Init, Lcd_Cmd y Lcd_Text se escribe un texto, se conecta la LCD en Proteus (control, datos a 4 bits, contraste y luz de fondo) y se deja la tarea.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=7RIJxcXiGD0" target="_blank" rel="noopener">&#9654; Ver el video completo (72:14)</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/3900.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica"></figure>
+    <ul class="materiales"><li>STM32CubeIDE</li><li>Proteus con la STM32F401, un parlante y una LCD alfanumérica (LM041L)</li><li>Librerías lcd y delays del profesor</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Sonido</a><a href="#f2">2 · Librería</a><a href="#f3">3 · LCD</a><a href="#f4">4 · Proteus</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Sonido con procedimientos</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Proyecto y procedimientos</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=141" target="_blank" rel="noopener">&#9654; 2:21</a></div><p>Proyecto nuevo con la STM32F401 y un pin de salida llamado <b>parlante</b>. Se pegan arriba del main los procedimientos de la clase de sonido: el retardo en microsegundos con el contador del depurador y Sound_play.</p><p>Antes del while se inicializa el retardo (si no, no suena) y en el while se tocan notas con Sound_play(frecuencia, duración) y pausas con HAL_Delay.</p><div class="uno"><figure class="cap"><a href="img/420.webp" target="_blank"><img src="img/420.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Simular</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=529" target="_blank" rel="noopener">&#9654; 8:49</a></div><p>En Proteus se conecta el parlante, se carga el .hex en el micro y se pone la frecuencia de 16 MHz. Al dar play suenan las notas.</p><div class="uno"><figure class="cap"><a href="img/650.webp" target="_blank"><img src="img/650.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Crear una librería</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>Qué es una librería</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=675" target="_blank" rel="noopener">&#9654; 11:15</a></div><p>Una librería agrupa procedimientos y variables que hacen una tarea. En C tiene un <b>.c</b> con el código y un <b>.h</b> (header, cabecera) con los nombres de los procedimientos y los define; en el proyecto se incluye el .h.</p><p>Se crea una carpeta para las librerías: clic derecho en Core → New → Folder, por ejemplo <b>Librerias</b>, y ahí van el .c y el .h juntos para llevarlos fácil a otro proyecto.</p></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>sonido.c y sonido.h</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=983" target="_blank" rel="noopener">&#9654; 16:23</a></div><p>Con File → New se crean el Source File <b>sonido.c</b> y el Header File <b>sonido.h</b> dentro de la carpeta.</p><div class="uno"><figure class="cap"><a href="img/1000.webp" target="_blank"><img src="img/1000.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.3</span><h3>Enlazar con main.h</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=1049" target="_blank" rel="noopener">&#9654; 17:29</a></div><p>En sonido.h se incluye <b>main.h</b>: así la librería ve todo lo configurado (pines, HAL). Muchas librerías de terceros fallan porque su .h no está enlazado con el del proyecto. En la primera línea de sonido.c se incluye sonido.h.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#ifndef LIBRERIAS_SONIDO_H_
+#define LIBRERIAS_SONIDO_H_
+
+#include &quot;main.h&quot;
+
+#endif /* LIBRERIAS_SONIDO_H_ */</code></pre></div><div class="uno"><figure class="cap"><a href="img/1100.webp" target="_blank"><img src="img/1100.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.4</span><h3>Mover el código</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=1188" target="_blank" rel="noopener">&#9654; 19:48</a></div><p>Se cortan de main.c la variable y los procedimientos y se pegan en sonido.c. Luego, por cada procedimiento, se copia su primera línea en sonido.h terminada en punto y coma (el prototipo).</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>#include &quot;sonido.h&quot;
+uint32_t pasos;
+
+//retardos usando el timer de debuguer
+void delay_us_init()
+{
+    CoreDebug-&gt;DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+    DWT-&gt;CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+    pasos=( HAL_RCC_GetHCLKFreq()/1000000);//le el cristal
+}
+
+//retardo por debbuger
+void delay_us_dwt(uint32_t reta)
+{
+
+DWT-&gt;CYCCNT=0;
+while( DWT-&gt;CYCCNT&lt;=pasos*reta);//multiplica por us
+}
+// ...</code></pre></div><div class="uno"><figure class="cap"><a href="img/1280.webp" target="_blank"><img src="img/1280.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.5</span><h3>Incluirla y agregar la ruta</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=1342" target="_blank" rel="noopener">&#9654; 22:22</a></div><p>En main.c, entre USER CODE BEGIN Includes y END, se escribe #include "sonido.h". Para que el IDE encuentre el .h: clic derecho en la carpeta Librerias → <b>Add/remove include path</b> y aceptar. Se compila y sigue sonando igual.</p><div class="uno"><figure class="cap"><a href="img/1430.webp" target="_blank"><img src="img/1430.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.6</span><h3>Ventajas</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=1530" target="_blank" rel="noopener">&#9654; 25:30</a></div><p>El main queda más limpio, la librería se reutiliza en otros proyectos y permite migrar rápido entre plataformas (por ejemplo de PIC a STM32 con pequeños ajustes). La desventaja: al mezclar librerías de terceros pueden aparecer conflictos, y hay que saber resolverlos.</p></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>Librería de LCD y conflictos</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>LCD alfanumérica</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=1630" target="_blank" rel="noopener">&#9654; 27:10</a></div><p>Solo muestra caracteres, en filas y columnas: 16x2 (la más económica), 16x4, 20x4. La OLED, que sí hace dibujos, queda de investigación.</p></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Copiar las librerías</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=1797" target="_blank" rel="noopener">&#9654; 29:57</a></div><p>Se copian lcd.c y lcd.h a la carpeta. lcd.h incluye <b>delays.h</b>, así que también se copian delays.c y delays.h. Al abrir delays.c se ve que tiene funciones iguales a las de sonido: habrá conflicto.</p><div class="uno"><figure class="cap"><a href="img/1880.webp" target="_blank"><img src="img/1880.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>Pines en el .ioc</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=1901" target="_blank" rel="noopener">&#9654; 31:41</a></div><p>La librería necesita seis pines de salida: <b>LCD_RS</b>, el enable y <b>LCD_D4 a LCD_D7</b>, con los nombres exactos que usa la librería (un espacio de más da error).</p><div class="uno"><figure class="cap"><a href="img/1960.webp" target="_blank"><img src="img/1960.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.4</span><h3>Resolver el conflicto</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=2098" target="_blank" rel="noopener">&#9654; 34:58</a></div><p>Al compilar, las funciones de retardo y la variable pasos están repetidas en sonido.c y en delays.c. Como delays sirve para cualquier cosa, se quitan de sonido y en sonido se incluye delays.h. main.c también incluye delays.h, y antes del while se llama delay_us_dwt_init().</p><div class="uno"><figure class="cap"><a href="img/2420.webp" target="_blank"><img src="img/2420.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.5</span><h3>Iniciar la LCD</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=2382" target="_blank" rel="noopener">&#9654; 39:42</a></div><p>Se incluye lcd.h. <b>Lcd_Init</b> configura la pantalla y sus pines; luego comandos con Lcd_Cmd: _LCD_CLEAR borra y _LCD_CURSOR_OFF apaga el cursor que titila (opcional).</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>delay_us_dwt_init();
+Lcd_Init();
+Lcd_Cmd(_LCD_CLEAR);
+Lcd_Cmd(_LCD_CURSOR_OFF);</code></pre></div><div class="uno"><figure class="cap"><a href="img/2600.webp" target="_blank"><img src="img/2600.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.6</span><h3>Escribir texto</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=2586" target="_blank" rel="noopener">&#9654; 43:06</a></div><p><b>Lcd_Text(fila, columna, "texto")</b>. Si el texto es fijo, se escribe antes del while. Para un solo carácter está Lcd_Chr.</p><div class="codigo"><button class="copiar" type="button">Copiar</button><pre><code>Lcd_Text(1, 5, &quot;Estudien&quot;);</code></pre></div><div class="uno"><figure class="cap"><a href="img/3700.webp" target="_blank"><img src="img/3700.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>LCD en Proteus</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>Buscar la LCD</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=2734" target="_blank" rel="noopener">&#9654; 45:34</a></div><p>En la librería de Proteus: Optoelectronics → Alphanumeric LCDs. Se usa una 16x4 (LM041L) o la 16x2.</p><div class="uno"><figure class="cap"><a href="img/2780.webp" target="_blank"><img src="img/2780.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>Conexiones</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=2853" target="_blank" rel="noopener">&#9654; 47:33</a></div><p>Pin 1 a tierra y pin 2 a 5 V (en Proteus no hace falta). Pin 3 (VEE) es el contraste: un potenciómetro de 10 k o, ya con experiencia, una resistencia de 220 o 330 Ω a tierra. RS y E van al micro y <b>RW a tierra</b>.</p><p>Los pines de datos van de D0 a D7, pero la librería trabaja a <b>4 bits</b>: solo D4 a D7 al micro. Los pines 15 y 16 son la luz de fondo: conviene poner 220 Ω en el 16 antes de tierra.</p><p>En Proteus se ponen terminales en los pines del micro; los nombres obligatorios son los del programa.</p><div class="dos"><figure class="cap"><a href="img/3100.webp" target="_blank"><img src="img/3100.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure><figure class="cap"><a href="img/3500.webp" target="_blank"><img src="img/3500.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.3</span><h3>Simular</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=3485" target="_blank" rel="noopener">&#9654; 58:05</a></div><p>Al dar play aparece el texto en la fila y columna indicadas; luego se prueba Lcd_Chr para un carácter.</p><div class="uno"><figure class="cap"><a href="img/3900.webp" target="_blank"><img src="img/3900.webp" alt="Clase 2025-I: crear librerías en C para STM32, usar librerías de terceros, resolver conflictos entre librerías y primer texto en una LCD alfanumérica" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.4</span><h3>Tarea</h3><a class="min" href="https://youtu.be/7RIJxcXiGD0?t=3905" target="_blank" rel="noopener">&#9654; 65:05</a></div><p>1) Dos <b>caracteres personalizados</b> (carita, avioncito…). 2) Investigar <b>sprintf</b> y mostrar "Contador =" con un número que sube de 0 a 20 y se repite, al lado del texto. 3) Lo mismo con la LCD por <b>I2C</b> (tarjeta expansora de puerto); en simulación funciona mejor con la Blue Pill. La OLED no se simula con la F401.</p></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=7RIJxcXiGD0" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261121a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
