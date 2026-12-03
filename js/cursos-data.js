@@ -5912,7 +5912,7 @@ const CURSOS = {
 },
 "ia": {
 "titulo": "Cosas con la IA",
-"desc": "Cómo uso la inteligencia artificial en el trabajo y en clase: calificar con IA, la IA de Proteus 9.2, armar circuitos en Wokwi y crear aplicaciones con Claude como agente de ingeniería inversa.",
+"desc": "Cómo uso la inteligencia artificial en el trabajo y en clase: calificar con IA, la IA de Proteus 9.2, armar circuitos en Wokwi, crear aplicaciones con Claude como agente de ingeniería inversa, GitHub Copilot con STM32 en VS Code y la cámara con IA HuskyLens.",
 "lista": "PLcGw1xGMXD8k",
 "videos": [
 {
@@ -5956,6 +5956,30 @@ const CURSOS = {
 "https://github.com/alcidesramos/ESP32_DEBUUGER_IA"
 ],
 "f": "2026-10-11"
+},
+{
+"id": "LaaKAjiSKBI",
+"n": null,
+"t": "Mi primera impresion de GitHub copilot en visual studio code , aplicado a STM32 en c",
+"d": "",
+"c": [],
+"f": "2026-08-08"
+},
+{
+"id": "dTywiiegBTg",
+"n": null,
+"t": "GitHub copilot version paga en visual studio code",
+"d": "",
+"c": [],
+"f": "2026-08-08"
+},
+{
+"id": "DRzf4v0ARnk",
+"n": null,
+"t": "HuskyLens parte1  analisis de la configuracion basica de la camara IA HuskyLens",
+"d": "Muestra como configura la comunicación con la cámara.",
+"c": [],
+"f": "2023-12-09"
 }
 ]
 },

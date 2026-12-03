@@ -49,7 +49,7 @@ a { color: var(--led); }
 .menu .pronto { opacity: .55; }
 .boton-menu { display: none; background: none; border: 1px solid var(--borde); color: var(--texto); border-radius: 8px; padding: 6px 10px; font: inherit; }
 
-@media (max-width: 1300px) {
+@media (max-width: 1360px) {
   .boton-menu { display: block; }
   .menu {
     position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
@@ -327,7 +327,7 @@ nav a, header nav li a { white-space: nowrap; }
 .buscador-inicio input { flex: 1; font: inherit; font-size: 15.5px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--borde); background: rgba(11,29,24,.85); color: var(--texto); }
 .buscador-inicio input:focus { outline: 2px solid var(--led); outline-offset: 1px; }
 .menu a, .marca { white-space: nowrap; }
-@media (min-width: 1301px) { .txt-buscar { display: none; } }
+@media (min-width: 1361px) { .txt-buscar { display: none; } }
 .res-gh-estado { color: var(--suave); }
 .res-gh-estado a { color: var(--led); display: inline-block; margin-top: 8px; }
 .res-gh-llevar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--tarjeta); border: 1px solid rgba(227,162,83,.5); border-radius: var(--radio); padding: 14px 18px; margin-bottom: 26px; }
@@ -338,3 +338,10 @@ nav a, header nav li a { white-space: nowrap; }
 /* Boton y sello "paso a paso" en las tarjetas de clase */
 .btn-pasos { background: var(--led); border-color: var(--led); color: var(--fondo); }
 .clase-img .insignia-pasos { position: absolute; right: 8px; bottom: 8px; font: 600 12px var(--mono); background: var(--led); color: var(--fondo); padding: 2px 8px; border-radius: 6px; }
+
+/* Menú con Clases en vivo e IA (2026-12-03): barra más ancha y enlaces más compactos en escritorio */
+@media (min-width: 1361px) {
+  .barra .contenedor { width: min(1600px, 100% - 32px); }
+  .menu { gap: 2px; }
+  .menu a { padding: 8px 10px; font-size: 14px; }
+}
