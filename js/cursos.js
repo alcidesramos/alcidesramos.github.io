@@ -14,6 +14,7 @@
   let actual = null, micro = 'Todos';
 
   function textoCodigo(u) {
+    if (/mixelpixx\/Konnect/i.test(u)) return 'Descargar plugin Konnect';
     if (/CODIGOS_LIBSTOCK/i.test(u)) return 'Libstock';
     if (/github\.com/.test(u)) return 'Código en GitHub';
     if (/libstock/.test(u)) return 'Código en Libstock';
@@ -70,7 +71,7 @@
       <h2 class="titulo-seccion">${esc(c.titulo)}</h2>
       <p class="intro">${esc(c.desc)}</p>
       <div class="curso-datos"><span><b>${c.videos.length}</b> ${c.videos.length === 1 ? 'video' : 'videos'}</span><span><b>${conCodigo}</b> con código</span>
-      <a class="btn btn-sec" href="https://www.youtube.com/playlist?list=${c.lista}" target="_blank" rel="noopener">Ver la lista en YouTube</a></div>`;
+      ${c.lista ? `<a class="btn btn-sec" href="https://www.youtube.com/playlist?list=${c.lista}" target="_blank" rel="noopener">Ver la lista en YouTube</a>` : ''}</div>`;
     micro = 'Todos';
     $('filtro-micro').innerHTML = c.filtros ? ['Todos', ...c.filtros].map((m) =>
       `<button type="button" data-micro="${m}" aria-pressed="${m === micro}">${m}</button>`).join('') : '';

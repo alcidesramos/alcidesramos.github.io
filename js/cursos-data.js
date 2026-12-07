@@ -62,7 +62,8 @@ const CURSOS = {
 "electronica-analoga",
 "digitales",
 "proteus",
-"pcb-proteus"
+"pcb-proteus",
+"kicad"
 ]
 },
 {
@@ -5912,9 +5913,19 @@ const CURSOS = {
 },
 "ia": {
 "titulo": "Cosas con la IA",
-"desc": "Cómo uso la inteligencia artificial en el trabajo y en clase: calificar con IA, la IA de Proteus 9.2, armar circuitos en Wokwi, crear aplicaciones con Claude como agente de ingeniería inversa, GitHub Copilot con STM32 en VS Code y la cámara con IA HuskyLens.",
+"desc": "Cómo uso la inteligencia artificial en el trabajo y en clase: calificar con IA, la IA de Proteus 9.2, armar circuitos en Wokwi, crear aplicaciones con Claude como agente de ingeniería inversa, GitHub Copilot con STM32 en VS Code, la cámara con IA HuskyLens y KiCad conectado a la IA con el plugin Konnect.",
 "lista": "PLcGw1xGMXD8k",
 "videos": [
+{
+"id": "xjcoys3YFOA",
+"n": null,
+"t": "Usando la IA con KiCad: tú ordenas, ella trabaja y tú validas. Símbolo, huella, ruteo y modelo 3D",
+"d": "Conecto KiCad 10 con la IA usando el plugin Konnect: le pido el símbolo, la huella y el modelo 3D de la Black Pill, un LED con resistencia de 330 Ω, y que rutee la PCB. Luego reviso y valido lo que hizo.",
+"c": [
+"https://github.com/mixelpixx/Konnect/releases"
+],
+"f": "2026-12-05"
+},
 {
 "id": "5jksNVMw5tA",
 "n": null,
@@ -8182,6 +8193,23 @@ const CURSOS = {
 "t": "Diseño esquemático y PCB en Proteus (parte i)",
 "d": "Muestra basado en una shield para Arduino como diseñar una pcb desde cero es la primera parte.",
 "c": []
+}
+]
+},
+"kicad": {
+"titulo": "KiCad",
+"desc": "Diseño de esquemáticos y PCB con KiCad, el programa libre de diseño electrónico: símbolos, huellas, modelos 3D y ruteo, ahora también con ayuda de la IA.",
+"lista": "",
+"videos": [
+{
+"id": "xjcoys3YFOA",
+"n": null,
+"t": "Usando la IA con KiCad: tú ordenas, ella trabaja y tú validas. Símbolo, huella, ruteo y modelo 3D",
+"d": "Conecto KiCad 10 con la IA usando el plugin Konnect: le pido el símbolo, la huella y el modelo 3D de la Black Pill, un LED con resistencia de 330 Ω, y que rutee la PCB. Luego reviso y valido lo que hizo.",
+"c": [
+"https://github.com/mixelpixx/Konnect/releases"
+],
+"f": "2026-12-05"
 }
 ]
 }
