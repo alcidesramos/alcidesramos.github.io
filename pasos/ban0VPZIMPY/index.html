@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA · Paso a paso · Alcides Ramos Zambrano</title>
+  <meta name="description" content="Repito en Altium Designer lo que hice en KiCad: con Claude y un MCP gratuito la IA crea el símbolo, el footprint y el modelo 3D de la Black Pill, arma el circuito con un LED y una resistencia de 330 Ω y rutea la PCB. Con un skill lo hizo en menos de 15 minutos.">
+  <link rel="canonical" href="https://alcidesramoszambrano.com/pasos/ban0VPZIMPY/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alcides Ramos Zambrano">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA · Paso a paso">
+  <meta property="og:description" content="Repito en Altium Designer lo que hice en KiCad: con Claude y un MCP gratuito la IA crea el símbolo, el footprint y el modelo 3D de la Black Pill, arma el circuito con un LED y una resistencia de 330 Ω y rutea la PCB. Con un skill lo hizo en menos de 15 minutos.">
+  <meta property="og:url" content="https://alcidesramoszambrano.com/pasos/ban0VPZIMPY/">
+  <meta property="og:image" content="https://i.ytimg.com/vi/ban0VPZIMPY/hqdefault.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/estilos.css?v=20261203a">
+  <link rel="stylesheet" href="../../css/pasos.css?v=1">
+</head>
+<body class="pap">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="../../"><span class="chip">AR</span> Alcides Ramos</a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="../../">Inicio</a></li>
+      <li><a href="../../trayectoria.html">Quién soy</a></li>
+      <li><a href="../../cursos.html" aria-current="page">Cursos</a></li>
+      <li><a href="../../cursos.html#stm32-vivo">Clases en vivo</a></li>
+      <li><a href="../../cursos.html#ia">IA</a></li>
+      <li><a href="../../github.html">Código</a></li>
+      <li><a href="../../github.html#librerias">Librerías</a></li>
+      <li><a href="../../buscar.html">Buscar</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="pap-cab">
+  <div class="contenedor">
+    <a class="volver" href="../../cursos.html#ia">&larr; Volver al curso</a>
+    <span class="etiqueta">// Cosas con la IA · Paso a paso</span>
+    <h1>La IA trabajando en <span>Altium</span></h1>
+    <p class="lead">altium-mcp es un servidor MCP gratuito que conecta Altium Designer con Claude. Se instala como extensión en la aplicación de escritorio de Claude y, con Altium abierto, le paso el mismo prompt que usé en KiCad: símbolo, huella y modelo 3D de la Black Pill, más un LED con resistencia de 330 Ω a tierra. La IA crea las librerías, el esquemático y la PCB con su ruteo y plano de tierra, y en algunos pasos toma el control del computador para dar clics en Altium. La primera prueba tardó unas 2 horas y media; después la convertí en un <b>skill</b> y en el video lo hizo en menos de 15 minutos. Al final hablo de cuándo vale la pena usar la IA y por qué hay que saber hacerlo a mano.</p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="https://www.youtube.com/watch?v=ban0VPZIMPY" target="_blank" rel="noopener">&#9654; Ver el video completo (11:14)</a>
+      <a class="btn btn-sec" href="https://github.com/coffeenmusic/altium-mcp/releases" target="_blank" rel="noopener">Descargar archivos</a>
+      <a class="btn btn-sec" href="#f1">Empezar el paso a paso</a>
+    </div>
+    <figure class="portada"><img src="img/500.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA"></figure>
+    <ul class="materiales"><li>Altium Designer (en el video, AD26)</li><li>altium-mcp, servidor MCP gratuito (archivo <b>altium-mcp.dxt</b>): <a href="https://github.com/coffeenmusic/altium-mcp/releases" target="_blank" rel="noopener">github.com/coffeenmusic/altium-mcp/releases</a></li><li>Python 3.10 a 3.14 instalado (lo usa el MCP)</li><li>Aplicación de escritorio de Claude (plan de pago) u otra IA que use MCP</li><li>Datos de la tarjeta Black Pill STM32F401/F411: pines, dimensiones y modelo 3D .step</li><li>LED y resistencia de 330 Ω</li></ul>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Fases"><div class="contenedor"><a href="#f1">1 · Instalar</a><a href="#f2">2 · Pedir</a><a href="#f3">3 · Trabajo</a><a href="#f4">4 · Revisar</a><a href="#f5">5 · Skill</a></div></nav>
+
+<main><section class="fase" id="f1"><div class="contenedor"><span class="etiqueta">Fase 1</span><h2>Instalar el MCP de Altium</h2><article class="paso"><div class="paso-cab"><span class="num">1.1</span><h3>Agregar la extensión en Claude</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=12" target="_blank" rel="noopener">&#9654; 0:12</a></div><p>En la aplicación de escritorio de Claude se entra a <b>Configuración → Aplicación de escritorio → Extensiones</b>, luego <b>Configuración avanzada</b> y <b>Instalar extensión</b>, y se escoge el archivo <b>altium-mcp.dxt</b>. Al terminar aparece <b>altium-mcp</b> en la lista de extensiones instaladas.</p><p>El archivo se descarga de <a href="https://github.com/coffeenmusic/altium-mcp/releases" target="_blank" rel="noopener">github.com/coffeenmusic/altium-mcp/releases</a>. Necesita Python 3.10 a 3.14 en el computador.</p><div class="uno"><figure class="cap"><a href="img/25.webp" target="_blank"><img src="img/25.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">1.2</span><h3>Gratis o el oficial de Altium</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=45" target="_blank" rel="noopener">&#9654; 0:45</a></div><p>Altium ya sacó un MCP propio, pero pide una licencia aparte. Este es gratuito y lo hizo otra persona (no es de Altium). Funciona igual con Altium instalado, incluso con la versión de prueba.</p><p>Es un poco más lento que el de KiCad: KiCad trabaja con órdenes de texto y aquí, en algunos pasos, la IA tiene que entrar a Altium y dar clics.</p></article></div></section><section class="fase" id="f2"><div class="contenedor"><span class="etiqueta">Fase 2</span><h2>Darle la orden a la IA</h2><article class="paso"><div class="paso-cab"><span class="num">2.1</span><h3>El mismo prompt de KiCad</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=95" target="_blank" rel="noopener">&#9654; 1:35</a></div><p>Con Altium abierto (sin proyecto o con uno vacío) le paso el mismo prompt que usé en KiCad:</p><p><i>Tengo abierto Altium, quiero hacer un símbolo y una huella de la Black Pill incluyendo su modelo 3D. Además agrégale una resistencia de 330 ohmios a un LED que va a tierra, y a la tierra de la tarjeta también.</i></p><p>Y le agrego dos líneas: <i>usa el skill altium-blackpill-led</i> y <i>usa una carpeta nueva para todo</i>. Como no digo el pin del LED, usa PA5, el mismo de KiCad.</p><div class="uno"><figure class="cap"><a href="img/120.webp" target="_blank"><img src="img/120.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">2.2</span><h3>Sin skill: darle los archivos y esperar</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=138" target="_blank" rel="noopener">&#9654; 2:18</a></div><p>Si todavía no tienes el skill, solo le das la orden con los archivos de la tarjeta (datasheet, imagen de pines y el .step) y esperas lo que se demore. Con eso hace el símbolo, el footprint y el 3D.</p><p>La primera vez tarda mucho porque va probando y corrigiendo errores.</p><div class="uno"><figure class="cap"><a href="img/190.webp" target="_blank"><img src="img/190.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f3"><div class="contenedor"><span class="etiqueta">Fase 3</span><h2>La IA trabajando en Altium</h2><article class="paso"><div class="paso-cab"><span class="num">3.1</span><h3>Librerías y esquemático</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=215" target="_blank" rel="noopener">&#9654; 3:35</a></div><p>Crea el proyecto en una carpeta nueva, la librería de símbolos (Black Pill de 40 pines, resistencia y LED), la de footprints con su modelo 3D y el esquemático con la tarjeta, la resistencia, el LED y las tierras.</p><div class="uno"><figure class="cap"><a href="img/245.webp" target="_blank"><img src="img/245.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.2</span><h3>Toma el control del computador</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=300" target="_blank" rel="noopener">&#9654; 5:00</a></div><p>En algunos pasos (pasar los componentes al PCB, definir el borde de la placa) la IA toma el control del computador y da clics en Altium por uno.</p><p class="ojo">Mientras la IA maneja el computador no hay que tocar el mouse: si se mueve, el clic falla y toca repetirlo.</p><div class="uno"><figure class="cap"><a href="img/385.webp" target="_blank"><img src="img/385.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">3.3</span><h3>No reemplaza hacerlo a mano</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=268" target="_blank" rel="noopener">&#9654; 4:28</a></div><p>Para algo nuevo, como un símbolo o un footprint con muchos pines, se puede dejar trabajando y volver a revisar. Para algo sencillo, como poner un LED, es más rápido hacerlo uno. Hay que saber cómo se crean las cosas sin la IA y revisar siempre lo que hizo.</p></article></div></section><section class="fase" id="f4"><div class="contenedor"><span class="etiqueta">Fase 4</span><h2>Revisar el resultado</h2><article class="paso"><div class="paso-cab"><span class="num">4.1</span><h3>PCB y vista 3D</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=495" target="_blank" rel="noopener">&#9654; 8:15</a></div><p>La PCB queda con la Black Pill, R1 y el LED, la pista de PA5 a la resistencia y de la resistencia al LED, y el plano de tierra abajo. Con la tecla <b>3</b> (o <b>View → 3D Layout Mode</b>) se ve en 3D y con la <b>2</b> se vuelve a 2D.</p><div class="uno"><figure class="cap"><a href="img/500.webp" target="_blank"><img src="img/500.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">4.2</span><h3>El esquemático</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=510" target="_blank" rel="noopener">&#9654; 8:30</a></div><p>La IA sacó los pines de la Black Pill del datasheet e hizo las conexiones: PA5 → resistencia de 330 Ω → LED → tierra, y los dos pines GND de la tarjeta a tierra.</p><div class="uno"><figure class="cap"><a href="img/525.webp" target="_blank"><img src="img/525.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA" loading="lazy"></a></figure></div></article></div></section><section class="fase" id="f5"><div class="contenedor"><span class="etiqueta">Fase 5</span><h2>El skill: que la IA aprenda</h2><article class="paso"><div class="paso-cab"><span class="num">5.1</span><h3>Guardar lo aprendido como skill</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=445" target="_blank" rel="noopener">&#9654; 7:25</a></div><p>Cuando la primera prueba por fin salió bien, le pedí que guardara el procedimiento como <b>skill</b>: los pasos que funcionaron y los errores que no debe repetir. Claude muestra una tarjeta con el skill y se le da <b>Guardar</b> (o <b>Actualizar</b> si ya existe).</p><p>Después basta con decirle <i>hazlo usando el skill</i> y lo hace mucho más rápido.</p><div class="uno"><figure class="cap"><a href="img/485.webp" target="_blank"><img src="img/485.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA" loading="lazy"></a></figure></div></article><article class="paso"><div class="paso-cab"><span class="num">5.2</span><h3>De 2 horas y media a menos de 15 minutos</h3><a class="min" href="https://youtu.be/ban0VPZIMPY?t=616" target="_blank" rel="noopener">&#9654; 10:16</a></div><p>La primera prueba tardó unas 2 horas y media. Con el skill, la del video tomó menos de 15 minutos. A la IA hay que enseñarle y darle habilidades; después se vuelve un compañero que hace el circuito y el ruteo más rápido.</p><p>En un próximo video: conectar la IA con JLCPCB para sacar los Gerber, cotizar y mandar a fabricar la PCB.</p><div class="uno"><figure class="cap"><a href="img/625.webp" target="_blank"><img src="img/625.webp" alt="Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA" loading="lazy"></a></figure></div></article></div></section></main>
+
+<footer>
+  <div class="contenedor">
+    <span>MSc. Alcides Ramos Zambrano · Cartagena, Colombia</span>
+    <a href="https://www.youtube.com/watch?v=ban0VPZIMPY" target="_blank" rel="noopener">Ver en YouTube</a>
+  </div>
+</footer>
+
+<script src="../../js/menu.js?v=20261203a"></script>
+<script>
+document.querySelectorAll('.copiar').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('code').innerText;
+    var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+<script data-goatcounter="https://alcidesramos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

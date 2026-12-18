@@ -15,6 +15,7 @@
 
   function textoCodigo(u) {
     if (/mixelpixx\/Konnect/i.test(u)) return 'Descargar plugin Konnect';
+    if (/coffeenmusic\/altium-mcp/i.test(u)) return 'Descargar MCP de Altium';
     if (/CODIGOS_LIBSTOCK/i.test(u)) return 'Libstock';
     if (/github\.com/.test(u)) return 'Código en GitHub';
     if (/libstock/.test(u)) return 'Código en Libstock';

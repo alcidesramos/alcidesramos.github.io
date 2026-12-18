@@ -63,7 +63,8 @@ const CURSOS = {
 "digitales",
 "proteus",
 "pcb-proteus",
-"kicad"
+"kicad",
+"altium"
 ]
 },
 {
@@ -5913,9 +5914,19 @@ const CURSOS = {
 },
 "ia": {
 "titulo": "Cosas con la IA",
-"desc": "Cómo uso la inteligencia artificial en el trabajo y en clase: calificar con IA, la IA de Proteus 9.2, armar circuitos en Wokwi, crear aplicaciones con Claude como agente de ingeniería inversa, GitHub Copilot con STM32 en VS Code, la cámara con IA HuskyLens y KiCad conectado a la IA con el plugin Konnect.",
+"desc": "Cómo uso la inteligencia artificial en el trabajo y en clase: calificar con IA, la IA de Proteus 9.2, armar circuitos en Wokwi, crear aplicaciones con Claude como agente de ingeniería inversa, GitHub Copilot con STM32 en VS Code, la cámara con IA HuskyLens KiCad conectado a la IA con el plugin Konnect y Altium Designer con Claude y un MCP.",
 "lista": "PLcGw1xGMXD8k",
 "videos": [
+{
+"id": "ban0VPZIMPY",
+"n": null,
+"t": "Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA",
+"d": "Conecto Altium Designer con Claude usando un MCP gratuito (altium-mcp) y le paso el mismo prompt de KiCad: símbolo, footprint y modelo 3D de la Black Pill, un LED con resistencia de 330 Ω y el ruteo de la PCB. Con un skill lo hizo en menos de 15 minutos.",
+"c": [
+"https://github.com/coffeenmusic/altium-mcp/releases"
+],
+"f": "2026-12-17"
+},
 {
 "id": "xjcoys3YFOA",
 "n": null,
@@ -8210,6 +8221,23 @@ const CURSOS = {
 "https://github.com/mixelpixx/Konnect/releases"
 ],
 "f": "2026-12-05"
+}
+]
+},
+"altium": {
+"titulo": "Altium Designer",
+"desc": "Diseño de esquemáticos y PCB con Altium Designer: símbolos, footprints, modelos 3D y ruteo, también con ayuda de la IA.",
+"lista": "",
+"videos": [
+{
+"id": "ban0VPZIMPY",
+"n": null,
+"t": "Claude + MCP en Altium: símbolo, footprint, circuito y ruteo con IA",
+"d": "Conecto Altium Designer con Claude usando un MCP gratuito (altium-mcp) y le paso el mismo prompt de KiCad: símbolo, footprint y modelo 3D de la Black Pill, un LED con resistencia de 330 Ω y el ruteo de la PCB. Con un skill lo hizo en menos de 15 minutos.",
+"c": [
+"https://github.com/coffeenmusic/altium-mcp/releases"
+],
+"f": "2026-12-17"
 }
 ]
 }
